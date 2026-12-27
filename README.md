@@ -18,10 +18,14 @@ pnpm dev      # docs site at http://localhost:5173, rebuilds as you edit
 pnpm check    # everything CI runs: formatting, lint, build, types and tests
 ```
 
-| Folder        | What it holds                                                     |
-| ------------- | ----------------------------------------------------------------- |
-| `packages/ui` | The library                                                       |
-| `apps/docs`   | The docs site, which uses the built library the way any app would |
+| Folder                  | What it holds                                                               |
+| ----------------------- | --------------------------------------------------------------------------- |
+| `packages/ui`           | The library                                                                 |
+| `apps/docs`             | The docs site, which uses the built library the way any app would           |
+| `examples/game-backlog` | A small app that uses `loadoutui` from npm, not the code in this repository |
+
+Start the example with `pnpm --filter game-backlog dev`, at http://localhost:5174. After a release, move
+it to the new version to try that out.
 
 ## How theming works
 

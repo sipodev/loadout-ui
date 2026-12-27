@@ -1,0 +1,74 @@
+import axe from "axe-core";
+import { beforeEach, expect, it } from "vitest";
+import { userEvent } from "vitest/browser";
+import { render } from "vitest-browser-react";
+import { themes } from "loadoutui/themes";
+
+import { App } from "./app";
+import "./styles.css";
+
+beforeEach(() => {
+  localStorage.clear();
+  Object.assign(document.documentElement, { lang: "en" });
+  Object.assign(document.documentElement.dataset, { theme: "retro", palette: "console" });
+  document.body.className = "bg-background font-body text-foreground";
+});
+
+it("adds a game with the keyboard and remembers it", async () => {
+  const screen = await render(<App />);
+  const add = screen.getByRole("button", { name: "Add game" });
+  (add.element() as HTMLElement).focus();
+  await userEvent.keyboard("{Enter}");
+  await expect.element(screen.getByRole("textbox", { name: "Title" })).toHaveFocus();
+
+  await userEvent.keyboard("Copper Skies{Enter}");
+  const platform = screen.getByRole("combobox", { name: "Platform" });
+  await expect.element(platform).toHaveFocus();
+  await expect.element(platform).toHaveAccessibleDescription("Pick a platform.");
+  await userEvent.keyboard("{Enter}");
+  await expect.element(screen.getByRole("option", { name: "PC" })).toHaveFocus();
+  await userEvent.keyboard("{Enter}");
+  await expect.element(platform).toHaveFocus();
+  await screen.getByRole("textbox", { name: "Title" }).click();
+  await userEvent.keyboard("{Enter}");
+
+  await expect.element(screen.getByRole("dialog")).not.toBeInTheDocument();
+  await expect.element(screen.getByRole("heading", { name: "Copper Skies" })).toBeVisible();
+  await expect.element(add).toHaveFocus();
+  await screen.unmount();
+  const again = await render(<App />);
+  await again.getByRole("tab", { name: "Up next (2)" }).click();
+  await expect.element(again.getByRole("heading", { name: "Copper Skies" })).toBeVisible();
+});
+
+it("doesn't accept the same game twice", async () => {
+  const screen = await render(<App />);
+  await screen.getByRole("button", { name: "Edit Tiny Orbit" }).click();
+  const title = screen.getByRole("textbox", { name: "Title" });
+  await expect.element(title).toHaveValue("Tiny Orbit");
+  await title.fill("lantern keep");
+  await screen.getByRole("button", { name: "Save changes" }).click();
+  await expect.element(title).toHaveAccessibleDescription("This game is already on your list.");
+  await expect.element(title).toHaveFocus();
+});
+
+it("moves and removes games without losing focus", async () => {
+  const screen = await render(<App />);
+  await screen.getByRole("button", { name: "Mark finished" }).first().click();
+  await expect.element(screen.getByText("Lantern Keep moved to Finished.")).toBeVisible();
+  await expect.element(screen.getByRole("tabpanel")).toHaveFocus();
+
+  await screen.getByRole("button", { name: "Remove Tiny Orbit" }).click();
+  await screen.getByRole("button", { name: "Remove game" }).click();
+  await expect.element(screen.getByText(/not playing anything/)).toBeVisible();
+  await expect.element(screen.getByRole("dialog")).not.toBeInTheDocument();
+  await expect.element(screen.getByRole("tabpanel")).toHaveFocus();
+});
+
+it.each(themes.map(({ id }) => id))("has no accessibility problems in %s", async (theme) => {
+  document.documentElement.dataset.theme = theme;
+  delete document.documentElement.dataset.palette;
+  const screen = await render(<App />);
+  await expect.element(screen.getByRole("heading", { level: 1 })).toBeVisible();
+  expect((await axe.run(document)).violations).toEqual([]);
+});

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Game backlog</title>
+    <link rel="icon" href="data:," />
+    <script>
+      // Sets the saved look before the first paint. A new visitor gets the retro theme.
+      let look = { theme: "retro", palette: "console" };
+      try {
+        look = JSON.parse(localStorage.getItem("look")) || look;
+      } catch {}
+      Object.assign(document.documentElement.dataset, look);
+    </script>
+  </head>
+  <body class="bg-background font-body text-foreground">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

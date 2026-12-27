@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Checkbox, FormActions, FormSubmit, Input } from "loadoutui";
-import { HookForm, HookFormField } from "loadoutui/hook-form";
+import { checkboxProps, HookForm, HookFormField } from "loadoutui/hook-form";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -70,11 +70,7 @@ export default function SignUpExample() {
         {(field) => <Input {...field} type="password" autoComplete="new-password" />}
       </HookFormField>
       <HookFormField control={control} name="terms">
-        {({ value, onChange, ref }) => (
-          <Checkbox checked={value} onCheckedChange={onChange} ref={ref}>
-            I accept the terms
-          </Checkbox>
-        )}
+        {(field) => <Checkbox {...checkboxProps(field)}>I accept the terms</Checkbox>}
       </HookFormField>
       <FormActions>
         <FormSubmit>Create account</FormSubmit>

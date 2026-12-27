@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, FormActions, FormSubmit, Input, Select, Textarea } from "loadoutui";
-import { HookForm, HookFormField } from "loadoutui/hook-form";
+import { HookForm, HookFormField, selectProps } from "loadoutui/hook-form";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -97,15 +97,7 @@ function TicketStep({
   return (
     <HookForm form={form} onSubmit={onNext} aria-label="Your ticket">
       <HookFormField control={form.control} name="ticket" label="Ticket">
-        {({ value, onChange, ref }) => (
-          <Select
-            items={tickets}
-            placeholder="Pick a ticket"
-            value={value ?? null}
-            onValueChange={onChange}
-            ref={ref}
-          />
-        )}
+        {(field) => <Select {...selectProps(field)} items={tickets} placeholder="Pick a ticket" />}
       </HookFormField>
       <HookFormField
         control={form.control}

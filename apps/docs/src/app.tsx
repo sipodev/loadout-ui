@@ -7,6 +7,7 @@ import { ButtonPage } from "./pages/button";
 import { DialogPage } from "./pages/dialog";
 import { FieldPage } from "./pages/field";
 import { FormPage } from "./pages/form";
+import { HeadingPage } from "./pages/heading";
 import { InputPage } from "./pages/input";
 import { TabsPage } from "./pages/tabs";
 import { TextareaPage } from "./pages/textarea";
@@ -33,6 +34,7 @@ const sections = [
       { path: "/components/checkbox", title: "Checkbox", element: <CheckboxPage /> },
       { path: "/components/dialog", title: "Dialog", element: <DialogPage /> },
       { path: "/components/field", title: "Field", element: <FieldPage /> },
+      { path: "/components/heading", title: "Heading", element: <HeadingPage /> },
       { path: "/components/input", title: "Input", element: <InputPage /> },
       { path: "/components/select", title: "Select", element: <SelectPage /> },
       { path: "/components/tabs", title: "Tabs", element: <TabsPage /> },

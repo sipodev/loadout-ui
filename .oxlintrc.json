@@ -6,6 +6,7 @@
     "react/react-in-jsx-scope": "off",
     "react/rules-of-hooks": "error",
     "import/no-unassigned-import": "off",
+    "jsx-a11y/heading-has-content": "off",
     "jsx-a11y/no-noninteractive-tabindex": ["error", { "tags": ["section"] }]
   },
   "ignorePatterns": ["**/dist"]

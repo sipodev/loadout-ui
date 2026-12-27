@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Select } from "component-library";
+import { Select } from "loadoutui";
 
 type Order = "name" | "date" | "size";
 

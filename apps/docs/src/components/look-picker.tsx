@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Select } from "component-library";
-import { themes, type ThemeId } from "component-library/themes";
+import { Select } from "loadoutui";
+import { themes, type ThemeId } from "loadoutui/themes";
 
 function savedThemeId(): ThemeId {
   const saved = document.documentElement.dataset.theme;

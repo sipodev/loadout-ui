@@ -1,4 +1,4 @@
-import { ButtonLink } from "component-library";
+import { ButtonLink } from "loadoutui";
 import { Link } from "react-router";
 
 export default function LinkExample() {

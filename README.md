@@ -1,4 +1,4 @@
-# Component library
+# Loadout UI
 
 React components with multiple themes, built on [Base UI](https://base-ui.com) and
 [Tailwind CSS](https://tailwindcss.com). It ships three themes (Basic, Retro game and Terminal) with
@@ -13,7 +13,7 @@ You need Node 22 or later and pnpm.
 
 ```sh
 pnpm install
-pnpm --filter component-library exec playwright install chromium
+pnpm --filter loadoutui exec playwright install chromium
 pnpm dev      # docs site at http://localhost:5173, rebuilds as you edit
 pnpm check    # everything CI runs: formatting, lint, build, types and tests
 ```

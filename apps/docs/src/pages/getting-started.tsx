@@ -12,15 +12,15 @@ export function GettingStartedPage() {
           the file that <InlineCode>pnpm pack</InlineCode> makes in{" "}
           <InlineCode>packages/ui</InlineCode>.
         </Text>
-        <CodeBlock label="Install command" code="pnpm add ./component-library-0.0.0.tgz" />
+        <CodeBlock label="Install command" code="pnpm add ./loadoutui-0.0.0.tgz" />
       </Section>
       <Section title="Add the styles">
         <Text>Import these in your main CSS file, with Tailwind first.</Text>
         <CodeBlock
           label="CSS imports"
           code={`@import "tailwindcss";
-@import "component-library/styles.css";
-@import "component-library/fonts/basic.css";`}
+@import "loadoutui/styles.css";
+@import "loadoutui/fonts/basic.css";`}
         />
         <Text>
           Then give the page the theme's colours and font. Add these classes to{" "}
@@ -34,7 +34,7 @@ export function GettingStartedPage() {
       <Section title="Use a component">
         <CodeBlock
           label="Component code"
-          code={`import { Button } from "component-library";
+          code={`import { Button } from "loadoutui";
 
 export function SaveButton() {
   return <Button onClick={() => alert("Saved")}>Save changes</Button>;

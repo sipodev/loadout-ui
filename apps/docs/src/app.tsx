@@ -59,7 +59,7 @@ export function App() {
 
   useEffect(() => {
     const page = pages.find((candidate) => candidate.path === pathname);
-    document.title = page ? `${page.title} | Component library` : "Component library";
+    document.title = page ? `${page.title} | Loadout UI` : "Loadout UI";
     window.scrollTo(0, 0);
   }, [pathname]);
 
@@ -77,7 +77,7 @@ export function App() {
             to="/"
             className="focus-ring font-display text-base font-(weight:--ui-display-weight) tracking-(--ui-display-tracking)"
           >
-            Component library
+            Loadout UI
           </NavLink>
           <LookPicker />
         </div>

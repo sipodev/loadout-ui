@@ -1,4 +1,4 @@
-import { Field, Textarea } from "component-library";
+import { Field, Textarea } from "loadoutui";
 
 export default function BasicExample() {
   return (

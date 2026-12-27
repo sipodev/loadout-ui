@@ -9,7 +9,7 @@ import {
   DialogTrigger,
   Field,
   Input,
-} from "component-library";
+} from "loadoutui";
 
 export default function FormExample() {
   const [open, setOpen] = useState(false);

@@ -1,5 +1,5 @@
-import { themes } from "component-library/themes";
-import { Button } from "component-library";
+import { themes } from "loadoutui/themes";
+import { Button } from "loadoutui";
 
 import { CodeBlock, InlineCode, Page, Section, Text } from "../components/prose";
 
@@ -21,7 +21,7 @@ export function ThemingPage() {
         />
         <Text>
           Load the matching font file too, such as{" "}
-          <InlineCode>component-library/fonts/retro.css</InlineCode>.
+          <InlineCode>loadoutui/fonts/retro.css</InlineCode>.
         </Text>
       </Section>
       <Section title="All looks">
@@ -52,7 +52,7 @@ export function ThemingPage() {
         </Text>
         <CodeBlock
           label="Theme list code"
-          code={`import { themes } from "component-library/themes";
+          code={`import { themes } from "loadoutui/themes";
 
 themes.map((theme) => theme.palettes.map((palette) => palette.label));`}
         />
@@ -61,9 +61,9 @@ themes.map((theme) => theme.palettes.map((palette) => palette.label));`}
         <CodeBlock
           label="Single theme imports"
           code={`@import "tailwindcss";
-@import "component-library/core.css";
-@import "component-library/themes/terminal.css";
-@import "component-library/fonts/terminal.css";`}
+@import "loadoutui/core.css";
+@import "loadoutui/themes/terminal.css";
+@import "loadoutui/fonts/terminal.css";`}
         />
       </Section>
       <Section title="Use the theme in your own code">

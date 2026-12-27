@@ -35,8 +35,8 @@ export function AdvancedFormPage() {
     >
       <Section title="Install">
         <Text>
-          These parts come from <InlineCode>component-library/hook-form</InlineCode>, so apps that
-          don't use them don't need the extra packages.
+          These parts come from <InlineCode>loadoutui/hook-form</InlineCode>, so apps that don't use
+          them don't need the extra packages.
         </Text>
         <CodeBlock
           label="Install command"

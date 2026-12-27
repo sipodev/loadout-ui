@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Button } from "component-library";
+import { Button } from "loadoutui";
 
 export default function Loading() {
   const [saving, setSaving] = useState(false);

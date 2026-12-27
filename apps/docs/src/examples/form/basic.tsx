@@ -1,14 +1,5 @@
 import { useState } from "react";
-import {
-  Checkbox,
-  Field,
-  Form,
-  FormActions,
-  FormSubmit,
-  Input,
-  Select,
-  Textarea,
-} from "component-library";
+import { Checkbox, Field, Form, FormActions, FormSubmit, Input, Select, Textarea } from "loadoutui";
 
 const topics = [
   { value: "billing", label: "Billing" },

@@ -1,4 +1,4 @@
-import { Tab, Tabs, TabsList, TabsPanel } from "component-library";
+import { Tab, Tabs, TabsList, TabsPanel } from "loadoutui";
 
 export default function BasicExample() {
   return (

@@ -1,4 +1,4 @@
-import { Input, Label } from "component-library";
+import { Input, Label } from "loadoutui";
 
 export default function LabelOnlyExample() {
   return (

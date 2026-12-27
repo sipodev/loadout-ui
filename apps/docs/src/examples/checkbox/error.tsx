@@ -1,4 +1,4 @@
-import { Checkbox, Field } from "component-library";
+import { Checkbox, Field } from "loadoutui";
 
 export default function ErrorExample() {
   return (

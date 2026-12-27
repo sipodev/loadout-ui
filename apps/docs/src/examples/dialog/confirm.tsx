@@ -7,7 +7,7 @@ import {
   DialogFooter,
   DialogTitle,
   DialogTrigger,
-} from "component-library";
+} from "loadoutui";
 
 export default function ConfirmExample() {
   return (

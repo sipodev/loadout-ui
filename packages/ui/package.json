@@ -1,5 +1,5 @@
 {
-  "name": "component-library",
+  "name": "loadoutui",
   "version": "0.0.0",
   "private": true,
   "description": "Accessible React components with multiple themes, built on Base UI and Tailwind CSS.",

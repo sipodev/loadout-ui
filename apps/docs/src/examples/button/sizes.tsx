@@ -1,4 +1,4 @@
-import { Button } from "component-library";
+import { Button } from "loadoutui";
 
 export default function Sizes() {
   return (

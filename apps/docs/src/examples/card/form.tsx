@@ -8,7 +8,7 @@ import {
   Field,
   Input,
   Textarea,
-} from "component-library";
+} from "loadoutui";
 
 export default function FormExample() {
   return (

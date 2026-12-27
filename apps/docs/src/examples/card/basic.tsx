@@ -6,7 +6,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "component-library";
+} from "loadoutui";
 
 export default function BasicExample() {
   return (

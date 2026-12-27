@@ -1,4 +1,4 @@
-import { Field, Input } from "component-library";
+import { Field, Input } from "loadoutui";
 
 export default function ErrorExample() {
   return (

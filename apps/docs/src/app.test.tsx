@@ -42,7 +42,7 @@ it("changes and remembers the theme and palette", async () => {
     .element(screen.getByRole("combobox", { name: "Palette" }))
     .toHaveTextContent("Handheld");
   expect(document.documentElement.dataset.palette).toBe("handheld");
-  expect(JSON.parse(localStorage.getItem("look") ?? "")).toEqual({
+  expect(JSON.parse(localStorage.getItem("loadoutui-look") ?? "")).toEqual({
     theme: "retro",
     palette: "handheld",
   });

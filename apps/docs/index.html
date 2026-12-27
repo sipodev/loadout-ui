@@ -11,7 +11,7 @@
       try {
         Object.assign(
           document.documentElement.dataset,
-          JSON.parse(localStorage.getItem("look") || "{}"),
+          JSON.parse(localStorage.getItem("loadoutui-look") || "{}"),
         );
       } catch {}
     </script>

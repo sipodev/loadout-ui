@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
-
-const heading =
-  "font-display font-(weight:--ui-display-weight) tracking-(--ui-display-tracking) leading-tight";
+import { Heading } from "loadoutui";
 
 export function Page({
   title,
@@ -14,7 +12,7 @@ export function Page({
 }) {
   return (
     <article className="max-w-3xl">
-      <h1 className={`${heading} text-3xl`}>{title}</h1>
+      <Heading level={1}>{title}</Heading>
       <p className="mt-3 max-w-prose text-lg text-muted-foreground">{intro}</p>
       {children}
     </article>
@@ -24,7 +22,9 @@ export function Page({
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-12 flex flex-col gap-4">
-      <h2 className={`${heading} text-xl`}>{title}</h2>
+      <Heading level={2} size="md">
+        {title}
+      </Heading>
       {children}
     </section>
   );

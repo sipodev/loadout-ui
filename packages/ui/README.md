@@ -44,7 +44,7 @@ export function ProjectName() {
 }
 ```
 
-Components: Button, Card, Checkbox, Dialog, Field, Form, Input, Label, Select, Tabs and Textarea.
+Components: Button, Card, Checkbox, Dialog, Field, Form, Heading, Input, Label, Select, Tabs and Textarea.
 
 ## Pick a look
 
@@ -61,7 +61,26 @@ Set the theme and palette on the page, and import that theme's fonts, such as
 | `retro`    | `console`, `handheld`, `overworld`, `cga`, `arcade` |
 | `terminal` | `amber`, `green`, `white`, `plasma`, `dos`          |
 
-The same list is available in code as `themes`, from `loadoutui/themes`.
+To let people pick a look, use `setLook`, which also remembers it for their next visit:
+
+```tsx
+import { Select, setLook, useLook } from "loadoutui";
+import { themes } from "loadoutui/themes";
+
+export function ThemePicker() {
+  const { theme } = useLook();
+  return (
+    <Select
+      aria-label="Theme"
+      items={themes.map(({ id, label }) => ({ value: id, label }))}
+      value={theme}
+      onValueChange={(theme) => setLook({ theme })}
+    />
+  );
+}
+```
+
+Call `restoreLook()` before your first render to bring the saved look back.
 
 ## Forms with your own rules
 
@@ -89,6 +108,9 @@ export function NameForm() {
   );
 }
 ```
+
+Spread `selectProps(field)` on a Select and `checkboxProps(field)` on a Checkbox. Both come from
+`loadoutui/hook-form`.
 
 ## Licence
 

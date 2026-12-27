@@ -13,6 +13,7 @@ import { FormSubmit } from "../form/form";
 import { Input } from "../input/input";
 import { Select } from "../select/select";
 import { Textarea } from "../textarea/textarea";
+import { checkboxProps, selectProps } from "./control-props";
 import { HookForm, HookFormField } from "./hook-form";
 
 const plans = [
@@ -53,19 +54,13 @@ function ProjectForm({
         {(field) => <Input {...field} />}
       </HookFormField>
       <HookFormField control={form.control} name="plan" label="Plan">
-        {({ value, onChange, ref }) => (
-          <Select items={plans} value={value ?? null} onValueChange={onChange} ref={ref} />
-        )}
+        {(field) => <Select {...selectProps(field)} items={plans} />}
       </HookFormField>
       <HookFormField control={form.control} name="notes" label="Notes">
         {(field) => <Textarea {...field} />}
       </HookFormField>
       <HookFormField control={form.control} name="terms">
-        {({ value, onChange, ref }) => (
-          <Checkbox checked={value ?? false} onCheckedChange={onChange} ref={ref}>
-            I accept the terms
-          </Checkbox>
-        )}
+        {(field) => <Checkbox {...checkboxProps(field)}>I accept the terms</Checkbox>}
       </HookFormField>
       <FormSubmit>Create</FormSubmit>
     </HookForm>
@@ -137,6 +132,29 @@ it("submits once with checked values, then shows an error from the server", asyn
   await expect.element(name).toHaveAccessibleDescription("Shown to all. This name is taken.");
   await expect.element(name).toHaveFocus();
   await expect.element(create).not.toHaveAttribute("aria-busy");
+});
+
+function DisabledForm() {
+  const { control, ...form } = useForm({
+    disabled: true,
+    defaultValues: { plan: "free", terms: true },
+  });
+  return (
+    <HookForm form={{ control, ...form }} onSubmit={() => {}}>
+      <HookFormField control={control} name="plan" label="Plan">
+        {(field) => <Select {...selectProps(field)} items={plans} />}
+      </HookFormField>
+      <HookFormField control={control} name="terms">
+        {(field) => <Checkbox {...checkboxProps(field)}>Terms</Checkbox>}
+      </HookFormField>
+    </HookForm>
+  );
+}
+
+it("disables every kind of control with the form", async () => {
+  const screen = await render(<DisabledForm />);
+  await expect.element(screen.getByRole("combobox")).toBeDisabled();
+  await expect.element(screen.getByRole("checkbox")).toBeDisabled();
 });
 
 it("supports rows that are added and removed", async () => {

@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, FormActions, FormSubmit, Input, Select } from "loadoutui";
-import { HookForm, HookFormField } from "loadoutui/hook-form";
+import { HookForm, HookFormField, selectProps } from "loadoutui/hook-form";
 import { useFieldArray, useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -63,9 +63,7 @@ export default function RowsExample() {
             label="Access"
             className="w-36"
           >
-            {({ value, onChange, ref }) => (
-              <Select items={roles} value={value} onValueChange={onChange} ref={ref} />
-            )}
+            {(field) => <Select {...selectProps(field)} items={roles} />}
           </HookFormField>
           {fields.length > 1 && (
             <Button

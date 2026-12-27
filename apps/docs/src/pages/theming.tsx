@@ -46,15 +46,54 @@ export function ThemingPage() {
           </div>
         ))}
       </Section>
-      <Section title="Build a theme picker">
+      <Section title="Let people pick a look">
         <Text>
-          The list of themes is exported as plain data, safe to use in a server component.
+          <InlineCode>setLook</InlineCode> changes the look and remembers it in the browser.{" "}
+          <InlineCode>useLook</InlineCode> gives the current one, and{" "}
+          <InlineCode>themes</InlineCode> lists them all.
         </Text>
         <CodeBlock
-          label="Theme list code"
-          code={`import { themes } from "loadoutui/themes";
+          label="Look picker code"
+          code={`import { Select, setLook, useLook } from "loadoutui";
+import { themes } from "loadoutui/themes";
 
-themes.map((theme) => theme.palettes.map((palette) => palette.label));`}
+export function ThemePicker() {
+  const { theme } = useLook();
+  return (
+    <Select
+      aria-label="Theme"
+      items={themes.map(({ id, label }) => ({ value: id, label }))}
+      value={theme}
+      onValueChange={(theme) => setLook({ theme })}
+    />
+  );
+}`}
+        />
+        <Text>
+          Call <InlineCode>restoreLook</InlineCode> before the first render to bring the look back
+          on the next visit. You can give it the look for new visitors.
+        </Text>
+        <CodeBlock
+          label="Restore the look code"
+          code={`import { restoreLook } from "loadoutui";
+
+restoreLook({ theme: "retro" });
+createRoot(root).render(<App />);`}
+        />
+        <Text>
+          If the page shows the wrong colours for a moment while it loads, also add this to the{" "}
+          <InlineCode>{"<head>"}</InlineCode>. It runs before anything is drawn.
+        </Text>
+        <CodeBlock
+          label="Early look script"
+          code={`<script>
+  try {
+    Object.assign(
+      document.documentElement.dataset,
+      JSON.parse(localStorage.getItem("loadoutui-look") || "{}"),
+    );
+  } catch {}
+</script>`}
         />
       </Section>
       <Section title="Ship only the themes you use">

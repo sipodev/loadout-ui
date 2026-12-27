@@ -2,7 +2,8 @@ import { defineConfig } from "tsdown";
 
 export default defineConfig([
   {
-    entry: { index: "src/index.ts" },
+    // Built together so both use the same copy of what they share.
+    entry: { index: "src/index.ts", "hook-form": "src/hook-form.ts" },
     platform: "neutral",
     dts: true,
     publint: true,

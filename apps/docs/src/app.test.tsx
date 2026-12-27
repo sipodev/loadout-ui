@@ -47,3 +47,27 @@ it("changes and remembers the theme and palette", async () => {
     palette: "handheld",
   });
 });
+
+it("walks through the form with several steps", async () => {
+  const screen = await open("/components/advanced-form");
+  const person = screen.getByRole("form", { name: "Your details" });
+  await person.getByRole("button", { name: "Next" }).click();
+  const name = person.getByRole("textbox", { name: "Name" });
+  await expect.element(name).toHaveAccessibleDescription("Enter your name.");
+
+  await name.fill("Ada");
+  await person.getByRole("textbox", { name: "Email" }).fill("ada@example.com");
+  await person.getByRole("button", { name: "Next" }).click();
+
+  const ticket = screen.getByRole("form", { name: "Your ticket" });
+  await ticket.getByRole("textbox").fill("Vegetarian");
+  await ticket.getByRole("button", { name: "Back" }).click();
+  await expect.element(name).toHaveValue("Ada");
+  await person.getByRole("button", { name: "Next" }).click();
+  await expect.element(ticket.getByRole("textbox")).toHaveValue("Vegetarian");
+
+  await ticket.getByRole("combobox", { name: "Ticket" }).click();
+  await screen.getByRole("option", { name: "One day" }).click();
+  await ticket.getByRole("button", { name: "Book ticket" }).click();
+  await expect.element(screen.getByText(/Ada is booked/)).toBeVisible();
+});

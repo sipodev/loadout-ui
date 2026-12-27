@@ -1,0 +1,187 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useFieldArray, useForm } from "react-hook-form";
+import { expect, it, vi } from "vitest";
+import { userEvent } from "vitest/browser";
+import { render } from "vitest-browser-react";
+import { z } from "zod";
+
+import { expectAccessible } from "../../../test/accessibility";
+import { applyLook, looks } from "../../../test/themes";
+import { Button } from "../button/button";
+import { Checkbox } from "../checkbox/checkbox";
+import { FormSubmit } from "../form/form";
+import { Input } from "../input/input";
+import { Select } from "../select/select";
+import { Textarea } from "../textarea/textarea";
+import { HookForm, HookFormField } from "./hook-form";
+
+const plans = [
+  { value: "free", label: "Free" },
+  { value: "team", label: "Team" },
+] as const;
+
+const schema = z.object({
+  name: z.string().trim().min(1, "Enter a name."),
+  plan: z.enum(["free", "team"], "Pick a plan."),
+  notes: z.string().min(3, "Write at least 3 characters."),
+  terms: z.literal(true, "Accept the terms."),
+});
+type Values = z.infer<typeof schema>;
+
+function ProjectForm({
+  onSubmit,
+  takenName,
+}: {
+  onSubmit: (values: Values) => unknown;
+  takenName?: string;
+}) {
+  const form = useForm({
+    resolver: zodResolver(schema),
+    defaultValues: { name: "", notes: "" },
+  });
+  return (
+    <HookForm
+      form={form}
+      onSubmit={async (values) => {
+        await onSubmit(values);
+        if (values.name === takenName) {
+          form.setError("name", { message: "This name is taken." }, { shouldFocus: true });
+        }
+      }}
+    >
+      <HookFormField control={form.control} name="name" label="Name" description="Shown to all.">
+        {(field) => <Input {...field} />}
+      </HookFormField>
+      <HookFormField control={form.control} name="plan" label="Plan">
+        {({ value, onChange, ref }) => (
+          <Select items={plans} value={value ?? null} onValueChange={onChange} ref={ref} />
+        )}
+      </HookFormField>
+      <HookFormField control={form.control} name="notes" label="Notes">
+        {(field) => <Textarea {...field} />}
+      </HookFormField>
+      <HookFormField control={form.control} name="terms">
+        {({ value, onChange, ref }) => (
+          <Checkbox checked={value ?? false} onCheckedChange={onChange} ref={ref}>
+            I accept the terms
+          </Checkbox>
+        )}
+      </HookFormField>
+      <FormSubmit>Create</FormSubmit>
+    </HookForm>
+  );
+}
+
+it("shows the schema's messages and focuses the first problem", async () => {
+  const onSubmit = vi.fn();
+  const screen = await render(<ProjectForm onSubmit={onSubmit} />);
+  await screen.getByRole("button", { name: "Create" }).click();
+
+  const name = screen.getByRole("textbox", { name: "Name" });
+  await expect.element(name).toHaveFocus();
+  await expect.element(name).toHaveAccessibleDescription("Shown to all. Enter a name.");
+  await expect
+    .element(screen.getByRole("combobox", { name: "Plan" }))
+    .toHaveAccessibleDescription("Pick a plan.");
+  await expect
+    .element(screen.getByRole("textbox", { name: "Notes" }))
+    .toHaveAccessibleDescription("Write at least 3 characters.");
+  await expect
+    .element(screen.getByRole("checkbox"))
+    .toHaveAccessibleDescription("Accept the terms.");
+  expect(onSubmit).not.toHaveBeenCalled();
+
+  await name.fill("Website");
+  await expect.element(name).toHaveAccessibleDescription("Shown to all.");
+  await expect.element(name).not.toHaveAttribute("aria-invalid", "true");
+});
+
+it("focuses a select or checkbox when that is the first problem", async () => {
+  const screen = await render(<ProjectForm onSubmit={() => {}} />);
+  const create = screen.getByRole("button", { name: "Create" });
+  await screen.getByRole("textbox", { name: "Name" }).fill("Website");
+  await create.click();
+  const plan = screen.getByRole("combobox", { name: "Plan" });
+  await expect.element(plan).toHaveFocus();
+
+  await plan.click();
+  await screen.getByRole("option", { name: "Team" }).click();
+  await screen.getByRole("textbox", { name: "Notes" }).fill("Hello");
+  await create.click();
+  await expect.element(screen.getByRole("checkbox")).toHaveFocus();
+});
+
+it("submits once with checked values, then shows an error from the server", async () => {
+  let finish!: () => void;
+  const onSubmit = vi.fn(() => new Promise<void>((resolve) => (finish = resolve)));
+  const screen = await render(<ProjectForm onSubmit={onSubmit} takenName="Website" />);
+  const name = screen.getByRole("textbox", { name: "Name" });
+  const create = screen.getByRole("button", { name: "Create" });
+
+  await screen.getByRole("combobox", { name: "Plan" }).click();
+  await screen.getByRole("option", { name: "Team" }).click();
+  await screen.getByRole("textbox", { name: "Notes" }).fill("Hello");
+  await screen.getByText("I accept the terms").click();
+  await name.fill(" Website ");
+  await userEvent.keyboard("{Enter}{Enter}");
+  await expect.element(create).toHaveAttribute("aria-busy", "true");
+  await userEvent.keyboard("{Enter}");
+  expect(onSubmit).toHaveBeenCalledExactlyOnceWith({
+    name: "Website",
+    plan: "team",
+    notes: "Hello",
+    terms: true,
+  });
+
+  finish();
+  await expect.element(name).toHaveAccessibleDescription("Shown to all. This name is taken.");
+  await expect.element(name).toHaveFocus();
+  await expect.element(create).not.toHaveAttribute("aria-busy");
+});
+
+it("supports rows that are added and removed", async () => {
+  const onSubmit = vi.fn();
+  function GuestsForm() {
+    const form = useForm({ defaultValues: { guests: [{ name: "Ada" }] } });
+    const { fields, append, remove } = useFieldArray({ control: form.control, name: "guests" });
+    return (
+      <HookForm form={form} onSubmit={(values) => onSubmit(values)}>
+        {fields.map((row, index) => (
+          <div key={row.id}>
+            <HookFormField
+              control={form.control}
+              name={`guests.${index}.name`}
+              label={`Guest ${index + 1}`}
+            >
+              {(field) => <Input {...field} />}
+            </HookFormField>
+            <Button onClick={() => remove(index)}>Remove {index + 1}</Button>
+          </div>
+        ))}
+        <Button onClick={() => append({ name: "" })}>Add</Button>
+        <FormSubmit>Save</FormSubmit>
+      </HookForm>
+    );
+  }
+  const screen = await render(<GuestsForm />);
+  await screen.getByRole("button", { name: "Add" }).click();
+  const second = screen.getByRole("textbox", { name: "Guest 2" });
+  await expect.element(second).toHaveFocus();
+  await second.fill("Grace");
+  await screen.getByRole("button", { name: "Remove 1" }).click();
+  await expect.element(screen.getByRole("textbox", { name: "Guest 1" })).toHaveValue("Grace");
+  await screen.getByRole("button", { name: "Save" }).click();
+  await expect.poll(() => onSubmit.mock.lastCall).toEqual([{ guests: [{ name: "Grace" }] }]);
+});
+
+it.each(looks)("has no accessibility problems with errors in $theme $palette", async (look) => {
+  applyLook(look);
+  const screen = await render(
+    <main className="bg-background p-4 text-foreground">
+      <ProjectForm onSubmit={() => {}} />
+    </main>,
+  );
+  await screen.getByRole("button", { name: "Create" }).click();
+  await expect.element(screen.getByRole("textbox", { name: "Name" })).toHaveFocus();
+  await expectAccessible(screen.container);
+});

@@ -22,6 +22,12 @@ const props: PropDoc[] = [
     description: "Disables the control inside.",
     default: "false",
   },
+  { name: "name", type: "string", description: "Identifies the value in a Form." },
+  {
+    name: "validate",
+    type: "(value, formValues) => string | null",
+    description: "Checks the value in a Form. Return what is wrong, or nothing.",
+  },
   { name: "className", type: "string", description: "Extra Tailwind classes for the wrapper." },
   { name: "children", type: "ReactNode", description: "One Input, Textarea, Select or Checkbox." },
 ];

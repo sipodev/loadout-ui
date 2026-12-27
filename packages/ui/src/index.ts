@@ -29,6 +29,13 @@ export {
   DialogTrigger,
 } from "./components/dialog/dialog";
 export { Field, type FieldProps } from "./components/field/field";
+export {
+  Form,
+  FormActions,
+  type FormErrors,
+  type FormProps,
+  FormSubmit,
+} from "./components/form/form";
 export { Input, type InputProps } from "./components/input/input";
 export { Label, type LabelProps } from "./components/label/label";
 export { Select, type SelectItem, type SelectProps } from "./components/select/select";

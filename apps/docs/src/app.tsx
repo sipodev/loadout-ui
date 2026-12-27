@@ -2,9 +2,11 @@ import { useEffect } from "react";
 import { NavLink, Route, Routes, useLocation } from "react-router";
 
 import { LookPicker } from "./components/look-picker";
+import { AdvancedFormPage } from "./pages/advanced-form";
 import { ButtonPage } from "./pages/button";
 import { DialogPage } from "./pages/dialog";
 import { FieldPage } from "./pages/field";
+import { FormPage } from "./pages/form";
 import { InputPage } from "./pages/input";
 import { TabsPage } from "./pages/tabs";
 import { TextareaPage } from "./pages/textarea";
@@ -24,7 +26,7 @@ const sections = [
     ],
   },
   {
-    title: "Components",
+    title: "Basic",
     pages: [
       { path: "/components/button", title: "Button", element: <ButtonPage /> },
       { path: "/components/card", title: "Card", element: <CardPage /> },
@@ -35,6 +37,17 @@ const sections = [
       { path: "/components/select", title: "Select", element: <SelectPage /> },
       { path: "/components/tabs", title: "Tabs", element: <TabsPage /> },
       { path: "/components/textarea", title: "Textarea", element: <TextareaPage /> },
+    ],
+  },
+  {
+    title: "Forms",
+    pages: [
+      { path: "/components/form", title: "Form", element: <FormPage /> },
+      {
+        path: "/components/advanced-form",
+        title: "Advanced form",
+        element: <AdvancedFormPage />,
+      },
     ],
   },
 ];

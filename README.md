@@ -42,7 +42,11 @@ An app picks a look with two attributes:
 2. Add `<name>.test.tsx` beside it. Tests run in a real browser. Cover the keyboard, and run axe over
    every look, as `button.test.tsx` does.
 3. Add examples to `apps/docs/src/examples/<name>`, a page to `apps/docs/src/pages`, and the page to
-   the list in `apps/docs/src/app.tsx`.
+   its category in `apps/docs/src/app.tsx`: Basic, or Forms for what is built from basic components.
+
+For something large, such as form state, build on a widely used and maintained package. Give it its own
+entry like `src/hook-form.ts`, so apps that don't use it don't have to install it. Write small things
+yourself.
 
 ## Add a theme or palette
 

@@ -29,6 +29,14 @@ export function MinusIcon(props: ComponentProps<"svg">) {
   );
 }
 
+export function CloseIcon(props: ComponentProps<"svg">) {
+  return (
+    <Icon {...props}>
+      <path d="m3.5 3.5 9 9m0-9-9 9" />
+    </Icon>
+  );
+}
+
 export function ChevronDownIcon(props: ComponentProps<"svg">) {
   return (
     <Icon {...props}>

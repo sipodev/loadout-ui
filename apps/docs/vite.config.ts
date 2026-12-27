@@ -6,8 +6,12 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   // Includes what the linked library imports. Found late, those would make Vite reload and load
-  // React twice.
-  optimizeDeps: { entries: ["index.html", "src/**/*.tsx", "../../packages/ui/dist/*.js"] },
+  // React twice. Vite's cache doesn't notice when the library starts using a new Base UI part, so
+  // this checks on every start.
+  optimizeDeps: {
+    force: true,
+    entries: ["index.html", "src/**/*.tsx", "../../packages/ui/dist/*.js"],
+  },
   test: {
     include: ["src/**/*.test.tsx"],
     browser: {

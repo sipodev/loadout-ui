@@ -3,9 +3,12 @@ import { NavLink, Route, Routes, useLocation } from "react-router";
 
 import { LookPicker } from "./components/look-picker";
 import { ButtonPage } from "./pages/button";
+import { DialogPage } from "./pages/dialog";
 import { FieldPage } from "./pages/field";
 import { InputPage } from "./pages/input";
+import { TabsPage } from "./pages/tabs";
 import { TextareaPage } from "./pages/textarea";
+import { CardPage } from "./pages/card";
 import { CheckboxPage } from "./pages/checkbox";
 import { SelectPage } from "./pages/select";
 import { GettingStartedPage } from "./pages/getting-started";
@@ -24,10 +27,13 @@ const sections = [
     title: "Components",
     pages: [
       { path: "/components/button", title: "Button", element: <ButtonPage /> },
+      { path: "/components/card", title: "Card", element: <CardPage /> },
       { path: "/components/checkbox", title: "Checkbox", element: <CheckboxPage /> },
+      { path: "/components/dialog", title: "Dialog", element: <DialogPage /> },
       { path: "/components/field", title: "Field", element: <FieldPage /> },
       { path: "/components/input", title: "Input", element: <InputPage /> },
       { path: "/components/select", title: "Select", element: <SelectPage /> },
+      { path: "/components/tabs", title: "Tabs", element: <TabsPage /> },
       { path: "/components/textarea", title: "Textarea", element: <TextareaPage /> },
     ],
   },

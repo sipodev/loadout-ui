@@ -1,12 +1,26 @@
 {
   "name": "loadoutui",
-  "version": "0.0.0",
-  "private": true,
-  "description": "Accessible React components with multiple themes, built on Base UI and Tailwind CSS.",
+  "version": "0.1.0",
+  "description": "Accessible React components with basic, retro game and terminal themes, built on Base UI and Tailwind CSS.",
+  "keywords": [
+    "react",
+    "components",
+    "ui",
+    "tailwindcss",
+    "base-ui",
+    "accessible",
+    "themes",
+    "retro",
+    "terminal"
+  ],
+  "license": "MIT",
   "type": "module",
   "files": [
     "dist"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": [
     "**/*.css"
   ],
@@ -33,12 +47,13 @@
     "build": "tsdown",
     "dev": "tsdown --watch --no-clean",
     "typecheck": "tsc",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepublishOnly": "pnpm build"
   },
   "peerDependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-hook-form": "^7.94.0",
+    "react-hook-form": "^7.55.0",
     "tailwindcss": "^4.0.0"
   },
   "peerDependenciesMeta": {

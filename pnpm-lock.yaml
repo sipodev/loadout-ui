@@ -79,6 +79,64 @@ importers:
         specifier: ^2.3.0
         version: 2.3.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.2)
 
+  examples/game-backlog:
+    dependencies:
+      '@hookform/resolvers':
+        specifier: ^7.0.34
+        version: 7.0.34(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)
+      loadoutui:
+        specifier: 0.1.0
+        version: 0.1.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
+      react-hook-form:
+        specifier: ^7.94.0
+        version: 7.94.0(@types/react@19.3.4)(react@19.3.1)
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@tailwindcss/vite':
+        specifier: ^4.3.5
+        version: 4.3.5(vite@8.4.6(jiti@2.7.0))
+      '@types/react':
+        specifier: ^19.3.4
+        version: 19.3.4
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.4)
+      '@vitejs/plugin-react':
+        specifier: ^6.4.0
+        version: 6.4.0(vite@8.4.6(jiti@2.7.0))
+      '@vitest/browser-playwright':
+        specifier: ^5.1.2
+        version: 5.1.2(playwright@1.63.0)(vite@8.4.6(jiti@2.7.0))(vitest@5.1.2)
+      axe-core:
+        specifier: ^4.14.1
+        version: 4.14.1
+      playwright:
+        specifier: 1.63.0
+        version: 1.63.0
+      tailwindcss:
+        specifier: ^4.3.5
+        version: 4.3.5
+      typescript:
+        specifier: ^7.1.2
+        version: 7.1.2
+      vite:
+        specifier: ^8.4.6
+        version: 8.4.6(jiti@2.7.0)
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.6(jiti@2.7.0))
+      vitest-browser-react:
+        specifier: ^2.3.0
+        version: 2.3.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.2)
+
   packages/ui:
     dependencies:
       '@base-ui/react':
@@ -1032,6 +1090,17 @@ packages:
     resolution: {integrity: sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==}
     engines: {node: '>= 12.0.0'}
 
+  loadoutui@0.1.0:
+    resolution: {integrity: sha512-RjV8auGvkazCvX8iGOHlhhPfUKqCbuRfXX9RwIpKktFhazMi3fQLSgYRuEX01/K8CxUQWTwnhwY62VPubPvNyg==}
+    peerDependencies:
+      react: ^19.0.0
+      react-dom: ^19.0.0
+      react-hook-form: ^7.55.0
+      tailwindcss: ^4.0.0
+    peerDependenciesMeta:
+      react-hook-form:
+        optional: true
+
   magic-string@1.5.3:
     resolution: {integrity: sha512-0sEF9Kk18C0lziFk/Dkn8b3q4pCSNp19gNJeWY1FfjMFAjIgq/PgGCq9qzwoTRSVNRkR+lNG0lM7wnsncgmB1w==}
 
@@ -1962,6 +2031,27 @@ snapshots:
       lightningcss-linux-x64-musl: 1.33.0
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
+
+  loadoutui@0.1.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5):
+    dependencies:
+      '@base-ui/react': 1.10.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@fontsource/figtree': 6.0.0
+      '@fontsource/ibm-plex-mono': 6.0.1
+      '@fontsource/jersey-10': 6.0.0
+      '@fontsource/pixelify-sans': 6.0.0
+      '@fontsource/space-grotesk': 6.0.1
+      class-variance-authority: 0.7.1
+      clsx: 2.1.1
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      tailwind-merge: 3.7.3
+      tailwindcss: 4.3.5
+    optionalDependencies:
+      react-hook-form: 7.94.0(@types/react@19.3.4)(react@19.3.1)
+    transitivePeerDependencies:
+      - '@date-fns/tz'
+      - '@types/react'
+      - date-fns
 
   magic-string@1.5.3:
     dependencies:

@@ -12,6 +12,13 @@ export interface FieldProps {
   error?: ReactNode;
   /** Disables the control inside. */
   disabled?: boolean;
+  /** Identifies the value in a Form, and in the errors a Form shows. */
+  name?: string;
+  /** Checks the value in a Form. Return what is wrong, or nothing if the value is fine. */
+  validate?: (
+    value: unknown,
+    formValues: Record<string, unknown>,
+  ) => string | string[] | null | undefined | void;
   className?: string;
   /** One Input, Textarea, Select or Checkbox. */
   children: ReactNode;
@@ -23,6 +30,8 @@ export function Field({
   description,
   error,
   disabled = false,
+  name,
+  validate,
   className,
   children,
 }: FieldProps): ReactElement {
@@ -30,6 +39,8 @@ export function Field({
     <BaseField.Root
       invalid={Boolean(error)}
       disabled={disabled}
+      name={name}
+      validate={validate}
       className={cn("flex flex-col gap-1.5 font-body", className)}
     >
       {label && (
@@ -42,10 +53,13 @@ export function Field({
           {description}
         </BaseField.Description>
       )}
-      {error && (
+      {error ? (
         <BaseField.Error match className="text-sm text-destructive-text">
           {error}
         </BaseField.Error>
+      ) : (
+        // Shows what the Form around it found, and nothing while the value is fine.
+        <BaseField.Error className="text-sm text-destructive-text" />
       )}
     </BaseField.Root>
   );

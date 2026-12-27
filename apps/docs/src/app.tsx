@@ -3,6 +3,11 @@ import { NavLink, Route, Routes, useLocation } from "react-router";
 
 import { LookPicker } from "./components/look-picker";
 import { ButtonPage } from "./pages/button";
+import { FieldPage } from "./pages/field";
+import { InputPage } from "./pages/input";
+import { TextareaPage } from "./pages/textarea";
+import { CheckboxPage } from "./pages/checkbox";
+import { SelectPage } from "./pages/select";
 import { GettingStartedPage } from "./pages/getting-started";
 import { NotFoundPage } from "./pages/not-found";
 import { ThemingPage } from "./pages/theming";
@@ -17,11 +22,18 @@ const sections = [
   },
   {
     title: "Components",
-    pages: [{ path: "/components/button", title: "Button", element: <ButtonPage /> }],
+    pages: [
+      { path: "/components/button", title: "Button", element: <ButtonPage /> },
+      { path: "/components/checkbox", title: "Checkbox", element: <CheckboxPage /> },
+      { path: "/components/field", title: "Field", element: <FieldPage /> },
+      { path: "/components/input", title: "Input", element: <InputPage /> },
+      { path: "/components/select", title: "Select", element: <SelectPage /> },
+      { path: "/components/textarea", title: "Textarea", element: <TextareaPage /> },
+    ],
   },
 ];
 
-const pages = sections.flatMap((section) => section.pages);
+export const pages = sections.flatMap((section) => section.pages);
 
 export function App() {
   const { pathname } = useLocation();

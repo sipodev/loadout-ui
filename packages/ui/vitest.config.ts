@@ -7,6 +7,8 @@ import { defineConfig } from "vitest/config";
 // theme tokens can't be checked in jsdom.
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // Finds every dependency up front. Found late, one would make Vite reload in the middle of a test.
+  optimizeDeps: { entries: ["src/**/*.{ts,tsx}", "test/**/*.ts"] },
   test: {
     testTimeout: 5000,
     expect: { poll: { timeout: 1000 } },

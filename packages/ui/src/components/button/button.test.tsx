@@ -1,8 +1,8 @@
-import axe from "axe-core";
 import { describe, expect, it, vi } from "vitest";
 import { type Locator, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
 
+import { expectAccessible } from "../../../test/accessibility";
 import { applyLook, looks } from "../../../test/themes";
 import { Button, ButtonLink } from "./button";
 
@@ -112,9 +112,7 @@ describe("Button", () => {
         <Button variant="destructive">Destructive</Button>
       </main>,
     );
-    const { violations, passes } = await axe.run(screen.container);
-    expect(violations).toEqual([]);
-    expect(passes.map((rule) => rule.id)).toContain("color-contrast");
+    await expectAccessible(screen.container);
   });
 
   it("shows a focus ring for keyboard users", async () => {

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Select } from "component-library";
 import { themes, type ThemeId } from "component-library/themes";
 
 function savedThemeId(): ThemeId {
@@ -18,7 +19,7 @@ function applyLook(theme: ThemeId, palette: string) {
 const option =
   "relative inline-flex min-h-8 cursor-pointer items-center gap-2 rounded-theme-sm px-2 text-sm hover:bg-muted has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring";
 
-/** Two radio groups: the theme, then the palettes that theme has. */
+/** The theme as a radio group, then a select with the palettes that theme has. */
 export function LookPicker() {
   const [themeId, setThemeId] = useState(savedThemeId);
   const theme = themes.find((candidate) => candidate.id === themeId) ?? themes[0];
@@ -33,7 +34,7 @@ export function LookPicker() {
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
       <fieldset className="flex flex-wrap gap-1">
         <legend className="sr-only">Theme</legend>
         {themes.map(({ id, label, palettes }) => (
@@ -52,30 +53,35 @@ export function LookPicker() {
           </label>
         ))}
       </fieldset>
-      <fieldset className="flex flex-wrap gap-1">
-        <legend className="sr-only">Palette</legend>
-        {theme.palettes.map(({ id, label }) => (
-          <label key={id} title={label} className={`${option} has-checked:bg-muted`}>
-            <input
-              type="radio"
-              name="palette"
-              className="absolute inset-0 cursor-pointer opacity-0"
-              checked={id === palette}
-              onChange={() => pick(themeId, id)}
-            />
-            {/* The swatch sets its own theme and palette, so it shows that palette's colours. */}
-            <span
-              aria-hidden="true"
-              data-theme={themeId}
-              data-palette={id}
-              className="size-5 border border-foreground bg-background p-0.75"
-            >
-              <span className="block size-full bg-primary" />
+      <Select
+        aria-label="Palette"
+        className="h-9 w-40 text-sm"
+        value={palette}
+        onValueChange={(nextPalette) => pick(themeId, nextPalette)}
+        items={theme.palettes.map(({ id, label }) => ({
+          value: id,
+          label: (
+            <span className="flex items-center gap-2">
+              <Swatch theme={themeId} palette={id} />
+              {label}
             </span>
-            <span className={id === palette ? "" : "sr-only"}>{label}</span>
-          </label>
-        ))}
-      </fieldset>
+          ),
+        }))}
+      />
     </div>
+  );
+}
+
+/** Sets its own theme and palette, so it shows that palette's colours whatever the page uses. */
+function Swatch({ theme, palette }: { theme: ThemeId; palette: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      data-theme={theme}
+      data-palette={palette}
+      className="size-5 shrink-0 border border-foreground bg-background p-0.75"
+    >
+      <span className="block size-full bg-primary" />
+    </span>
   );
 }

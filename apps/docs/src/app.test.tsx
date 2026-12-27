@@ -3,7 +3,7 @@ import { beforeEach, expect, it } from "vitest";
 import { MemoryRouter } from "react-router";
 import { render } from "vitest-browser-react";
 
-import { App } from "./app";
+import { App, pages } from "./app";
 import "./styles.css";
 
 beforeEach(() => {
@@ -21,7 +21,7 @@ const open = (path: string) =>
     </MemoryRouter>,
   );
 
-it.each(["/", "/theming", "/components/button", "/nowhere"])(
+it.each([...pages.map((page) => page.path), "/nowhere"])(
   "%s has no accessibility problems",
   async (path) => {
     const screen = await open(path);
@@ -36,7 +36,11 @@ it("changes and remembers the theme and palette", async () => {
   await screen.getByRole("radio", { name: "Retro game" }).click();
   expect(document.documentElement.dataset).toMatchObject({ theme: "retro", palette: "console" });
 
-  await screen.getByRole("radio", { name: "Handheld" }).click();
+  await screen.getByRole("combobox", { name: "Palette" }).click();
+  await screen.getByRole("option", { name: "Handheld" }).click();
+  await expect
+    .element(screen.getByRole("combobox", { name: "Palette" }))
+    .toHaveTextContent("Handheld");
   expect(document.documentElement.dataset.palette).toBe("handheld");
   expect(JSON.parse(localStorage.getItem("look") ?? "")).toEqual({
     theme: "retro",

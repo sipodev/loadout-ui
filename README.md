@@ -4,8 +4,8 @@ React components with multiple themes, built on [Base UI](https://base-ui.com) a
 [Tailwind CSS](https://tailwindcss.com). It ships three themes (Basic, Retro game and Terminal) with
 five palettes each.
 
-The library is in early development and isn't published to npm yet. So far it has one component:
-Button.
+The library is in early development and isn't published to npm yet. The docs site lists the
+components it has so far.
 
 ## Work on it
 

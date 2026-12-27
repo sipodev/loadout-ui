@@ -1,0 +1,149 @@
+/* Terminal: single-colour phosphor CRT. Default palette: amber. */
+[data-theme="terminal"] {
+  color-scheme: dark;
+
+  --ui-background: oklch(0.183 0.017 75);
+  --ui-foreground: oklch(0.763 0.146 75);
+  --ui-surface: oklch(0.207 0.022 75);
+  --ui-surface-foreground: oklch(0.763 0.146 75);
+  --ui-primary: oklch(0.861 0.142 75);
+  --ui-primary-foreground: oklch(0.183 0.017 75);
+  --ui-primary-hover: oklch(0.908 0.098 75);
+  --ui-secondary: oklch(0.254 0.032 75);
+  --ui-secondary-foreground: oklch(0.8 0.145 75);
+  --ui-secondary-hover: oklch(0.306 0.041 75);
+  --ui-muted: oklch(0.266 0.038 75);
+  --ui-muted-foreground: oklch(0.677 0.121 75);
+  --ui-destructive: oklch(0.689 0.204 36.8);
+  --ui-destructive-text: oklch(0.689 0.204 36.8);
+  --ui-destructive-foreground: oklch(0.183 0.017 75);
+  --ui-destructive-hover: oklch(0.741 0.162 38.7);
+  --ui-border: oklch(0.516 0.093 75);
+  --ui-control-border: currentColor;
+  --ui-input: oklch(0.611 0.109 75);
+  --ui-input-background: oklch(0.183 0.017 75);
+  --ui-ring: oklch(0.861 0.142 75);
+  --ui-overlay: oklch(0.1 0.01 75 / 0.8);
+
+  --ui-font-display: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ui-font-body: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ui-display-weight: 500;
+  --ui-display-tracking: 0em;
+  --ui-font-control: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ui-control-weight: 500;
+  --ui-control-tracking: 0em;
+  --ui-control-scale: 1;
+
+  --ui-radius: 0px;
+  --ui-border-width: 1px;
+  --ui-ring-width: 2px;
+  --ui-ring-offset: 2px;
+
+  --ui-shadow: 0 0 0 0 transparent;
+  --ui-shadow-control: 0 0 0 0 transparent;
+  --ui-shadow-pressed: 0 0 0 0 transparent;
+  --ui-focus-glow: 0 0 14px 1px oklch(0.861 0.142 75 / 0.5);
+  --ui-press-offset: 0px;
+
+  --ui-motion-duration: 0ms;
+  --ui-spinner-timing: steps(4);
+  --ui-spinner-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M14 2V14H2V2'/%3E%3C/svg%3E");
+}
+
+/* Green: P1 phosphor, the classic green screen. */
+[data-theme="terminal"][data-palette="green"] {
+  --ui-background: oklch(0.183 0.02 145);
+  --ui-foreground: oklch(0.763 0.175 145);
+  --ui-surface: oklch(0.207 0.026 145);
+  --ui-surface-foreground: oklch(0.763 0.175 145);
+  --ui-primary: oklch(0.861 0.17 145);
+  --ui-primary-foreground: oklch(0.183 0.02 145);
+  --ui-primary-hover: oklch(0.908 0.118 145);
+  --ui-secondary: oklch(0.254 0.038 145);
+  --ui-secondary-foreground: oklch(0.8 0.174 145);
+  --ui-secondary-hover: oklch(0.306 0.049 145);
+  --ui-muted: oklch(0.266 0.046 145);
+  --ui-muted-foreground: oklch(0.677 0.145 145);
+  --ui-destructive-foreground: oklch(0.183 0.02 145);
+  --ui-border: oklch(0.516 0.112 145);
+  --ui-input: oklch(0.611 0.131 145);
+  --ui-input-background: oklch(0.183 0.02 145);
+  --ui-ring: oklch(0.861 0.17 145);
+  --ui-overlay: oklch(0.1 0.012 145 / 0.8);
+  --ui-focus-glow: 0 0 14px 1px oklch(0.861 0.17 145 / 0.5);
+}
+
+/* White: P4 phosphor, the paper-white monitor. */
+[data-theme="terminal"][data-palette="white"] {
+  --ui-background: oklch(0.183 0.001 220);
+  --ui-foreground: oklch(0.763 0.012 220);
+  --ui-surface: oklch(0.207 0.002 220);
+  --ui-surface-foreground: oklch(0.763 0.012 220);
+  --ui-primary: oklch(0.861 0.011 220);
+  --ui-primary-foreground: oklch(0.183 0.001 220);
+  --ui-primary-hover: oklch(0.908 0.008 220);
+  --ui-secondary: oklch(0.254 0.003 220);
+  --ui-secondary-foreground: oklch(0.8 0.012 220);
+  --ui-secondary-hover: oklch(0.306 0.003 220);
+  --ui-muted: oklch(0.266 0.003 220);
+  --ui-muted-foreground: oklch(0.677 0.01 220);
+  --ui-destructive-foreground: oklch(0.183 0.001 220);
+  --ui-border: oklch(0.516 0.007 220);
+  --ui-input: oklch(0.611 0.009 220);
+  --ui-input-background: oklch(0.183 0.001 220);
+  --ui-ring: oklch(0.861 0.011 220);
+  --ui-overlay: oklch(0.1 0.001 220 / 0.8);
+  --ui-focus-glow: 0 0 14px 1px oklch(0.861 0.011 220 / 0.5);
+}
+
+/* Plasma: the orange-red of gas plasma displays. Destructive moves to pink to stay distinct. */
+[data-theme="terminal"][data-palette="plasma"] {
+  --ui-background: oklch(0.183 0.018 42);
+  --ui-foreground: oklch(0.763 0.153 42);
+  --ui-surface: oklch(0.207 0.023 42);
+  --ui-surface-foreground: oklch(0.763 0.153 42);
+  --ui-primary: oklch(0.861 0.149 42);
+  --ui-primary-foreground: oklch(0.183 0.018 42);
+  --ui-primary-hover: oklch(0.908 0.103 42);
+  --ui-secondary: oklch(0.254 0.034 42);
+  --ui-secondary-foreground: oklch(0.8 0.152 42);
+  --ui-secondary-hover: oklch(0.306 0.043 42);
+  --ui-muted: oklch(0.266 0.04 42);
+  --ui-muted-foreground: oklch(0.677 0.127 42);
+  --ui-destructive-foreground: oklch(0.183 0.018 42);
+  --ui-border: oklch(0.516 0.098 42);
+  --ui-input: oklch(0.611 0.114 42);
+  --ui-input-background: oklch(0.183 0.018 42);
+  --ui-ring: oklch(0.861 0.149 42);
+  --ui-overlay: oklch(0.1 0.011 42 / 0.8);
+  --ui-focus-glow: 0 0 14px 1px oklch(0.861 0.149 42 / 0.5);
+  --ui-destructive: oklch(0.7 0.2 5);
+  --ui-destructive-text: oklch(0.7 0.2 5);
+  --ui-destructive-hover: oklch(0.76 0.15 5);
+}
+
+/* DOS: the 16-colour text mode of blue-screen file managers and editors. */
+[data-theme="terminal"][data-palette="dos"] {
+  --ui-background: #0000aa;
+  --ui-foreground: #ffffff;
+  --ui-surface: #000088;
+  --ui-surface-foreground: #ffffff;
+  --ui-primary: #ffff55;
+  --ui-primary-foreground: #000000;
+  --ui-primary-hover: #ffffaa;
+  --ui-secondary: #00aaaa;
+  --ui-secondary-foreground: #000000;
+  --ui-secondary-hover: #55ffff;
+  --ui-muted: #2a2ac4;
+  --ui-muted-foreground: #b4b4b4;
+  --ui-destructive: #ff7070;
+  --ui-destructive-text: #ff7070;
+  --ui-destructive-foreground: #000000;
+  --ui-destructive-hover: #ffa0a0;
+  --ui-border: #55ffff;
+  --ui-input: #aaaaaa;
+  --ui-input-background: #0000aa;
+  --ui-ring: #ffff55;
+  --ui-overlay: rgb(0 0 0 / 0.7);
+  --ui-focus-glow: 0 0 14px 1px rgb(255 255 85 / 0.5);
+}

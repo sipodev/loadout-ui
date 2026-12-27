@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Component library</title>
+    <meta name="description" content="Accessible React components with multiple themes." />
+    <link rel="icon" href="data:," />
+    <script>
+      // Sets the saved theme before the first paint, so the page never flashes the wrong one.
+      try {
+        Object.assign(
+          document.documentElement.dataset,
+          JSON.parse(localStorage.getItem("look") || "{}"),
+        );
+      } catch {}
+    </script>
+  </head>
+  <body class="bg-background font-body text-foreground">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

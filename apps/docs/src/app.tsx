@@ -1,0 +1,89 @@
+import { useEffect } from "react";
+import { NavLink, Route, Routes, useLocation } from "react-router";
+
+import { LookPicker } from "./components/look-picker";
+import { ButtonPage } from "./pages/button";
+import { GettingStartedPage } from "./pages/getting-started";
+import { NotFoundPage } from "./pages/not-found";
+import { ThemingPage } from "./pages/theming";
+
+const sections = [
+  {
+    title: "Guides",
+    pages: [
+      { path: "/", title: "Getting started", element: <GettingStartedPage /> },
+      { path: "/theming", title: "Theming", element: <ThemingPage /> },
+    ],
+  },
+  {
+    title: "Components",
+    pages: [{ path: "/components/button", title: "Button", element: <ButtonPage /> }],
+  },
+];
+
+const pages = sections.flatMap((section) => section.pages);
+
+export function App() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const page = pages.find((candidate) => candidate.path === pathname);
+    document.title = page ? `${page.title} | Component library` : "Component library";
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return (
+    <>
+      <a
+        href="#content"
+        className="sr-only z-20 bg-background px-4 py-2 focus:not-sr-only focus:fixed"
+      >
+        Skip to content
+      </a>
+      <header className="sticky top-0 z-10 border-b-theme border-border bg-background">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-3 sm:px-6">
+          <NavLink
+            to="/"
+            className="focus-ring font-display text-base font-(weight:--ui-display-weight) tracking-(--ui-display-tracking)"
+          >
+            Component library
+          </NavLink>
+          <LookPicker />
+        </div>
+      </header>
+      <div className="mx-auto grid max-w-6xl gap-x-12 px-4 sm:px-6 md:grid-cols-[11rem_minmax(0,1fr)]">
+        <nav
+          aria-label="Pages"
+          className="flex flex-wrap gap-x-8 gap-y-4 pt-6 md:sticky md:top-24 md:flex-col md:self-start md:pt-10"
+        >
+          {sections.map((section) => (
+            <div key={section.title}>
+              <p className="mb-1 text-sm text-muted-foreground">{section.title}</p>
+              <ul className="flex flex-wrap gap-x-4 md:flex-col">
+                {section.pages.map((page) => (
+                  <li key={page.path}>
+                    <NavLink
+                      to={page.path}
+                      end
+                      className="focus-ring inline-block py-1 underline-offset-4 hover:underline aria-[current=page]:font-medium aria-[current=page]:underline aria-[current=page]:decoration-2"
+                    >
+                      {page.title}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+        <main id="content" className="min-w-0 pt-8 pb-24 md:pt-10">
+          <Routes>
+            {pages.map((page) => (
+              <Route key={page.path} path={page.path} element={page.element} />
+            ))}
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </main>
+      </div>
+    </>
+  );
+}

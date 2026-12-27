@@ -1,0 +1,5 @@
+/* Everything: the core plus all themes. To ship fewer, import core.css and the themes you want. */
+@import "./core.css";
+@import "./themes/basic.css";
+@import "./themes/retro.css";
+@import "./themes/terminal.css";

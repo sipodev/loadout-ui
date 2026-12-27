@@ -1,0 +1,85 @@
+/*
+ * Tailwind utilities for the theme tokens. Import after "tailwindcss".
+ *
+ * Every theme sets the same --ui-* tokens, and components only use the utilities below, so a
+ * component never needs to know which theme is active.
+ */
+
+/* Lets Tailwind find the classes used inside the built components. */
+@source "../*.js";
+
+@theme inline {
+  --color-background: var(--ui-background);
+  --color-foreground: var(--ui-foreground);
+  --color-surface: var(--ui-surface);
+  --color-surface-foreground: var(--ui-surface-foreground);
+  --color-primary: var(--ui-primary);
+  --color-primary-foreground: var(--ui-primary-foreground);
+  --color-primary-hover: var(--ui-primary-hover);
+  --color-secondary: var(--ui-secondary);
+  --color-secondary-foreground: var(--ui-secondary-foreground);
+  --color-secondary-hover: var(--ui-secondary-hover);
+  --color-muted: var(--ui-muted);
+  --color-muted-foreground: var(--ui-muted-foreground);
+  --color-destructive: var(--ui-destructive);
+  --color-destructive-text: var(--ui-destructive-text);
+  --color-destructive-foreground: var(--ui-destructive-foreground);
+  --color-destructive-hover: var(--ui-destructive-hover);
+  --color-border: var(--ui-border);
+  --color-control-border: var(--ui-control-border);
+  --color-input: var(--ui-input);
+  --color-input-background: var(--ui-input-background);
+  --color-ring: var(--ui-ring);
+  --color-overlay: var(--ui-overlay);
+
+  --font-display: var(--ui-font-display);
+  --font-body: var(--ui-font-body);
+  --font-control: var(--ui-font-control);
+
+  --radius-theme: var(--ui-radius);
+  --radius-theme-sm: max(0px, calc(var(--ui-radius) - 4px));
+
+  --shadow-theme: var(--ui-shadow);
+  --shadow-control: var(--ui-shadow-control);
+  --shadow-pressed: var(--ui-shadow-pressed);
+}
+
+@utility border-theme {
+  border-width: var(--ui-border-width);
+}
+
+@utility border-t-theme {
+  border-top-width: var(--ui-border-width);
+}
+
+@utility border-b-theme {
+  border-bottom-width: var(--ui-border-width);
+}
+
+/* Text on controls. The scale evens out fonts that draw small for their size. */
+@utility text-control-xs {
+  font-size: calc(0.75rem * var(--ui-control-scale));
+}
+
+@utility text-control-sm {
+  font-size: calc(0.875rem * var(--ui-control-scale));
+}
+
+@utility text-control-base {
+  font-size: calc(1rem * var(--ui-control-scale));
+}
+
+/* Loading spinner: the theme supplies the shape as a mask, tinted with the text colour. */
+@utility spinner-shape {
+  background-color: currentColor;
+  mask: var(--ui-spinner-mask) center / contain no-repeat;
+}
+
+/* Keyboard focus: an outline in every theme, plus the theme's optional glow. */
+@utility focus-ring {
+  &:focus-visible {
+    outline: var(--ui-ring-width) solid var(--ui-ring);
+    outline-offset: var(--ui-ring-offset);
+    box-shadow: var(--ui-focus-glow), var(--tw-shadow, 0 0 #0000);
+  }
+}

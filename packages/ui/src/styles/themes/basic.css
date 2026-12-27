@@ -1,0 +1,81 @@
+/* Basic: calm, precise, everyday product UI. Default palette: blue. */
+:root,
+[data-theme="basic"] {
+  color-scheme: light;
+
+  --ui-background: oklch(1 0 0);
+  --ui-foreground: oklch(0.225 0.05 262.9);
+  --ui-surface: oklch(1 0 0);
+  --ui-surface-foreground: oklch(0.225 0.05 262.9);
+  --ui-primary: oklch(0.491 0.216 264.5);
+  --ui-primary-foreground: oklch(1 0 0);
+  --ui-primary-hover: oklch(0.424 0.189 264.6);
+  --ui-secondary: oklch(0.957 0.007 260.7);
+  --ui-secondary-foreground: oklch(0.225 0.05 262.9);
+  --ui-secondary-hover: oklch(0.921 0.013 262.4);
+  --ui-muted: oklch(0.97 0.006 264.5);
+  --ui-muted-foreground: oklch(0.49 0.044 266.9);
+  --ui-destructive: oklch(0.534 0.193 24.6);
+  --ui-destructive-text: oklch(0.534 0.193 24.6);
+  --ui-destructive-foreground: oklch(1 0 0);
+  --ui-destructive-hover: oklch(0.465 0.169 24.7);
+  --ui-border: oklch(0.911 0.012 259.8);
+  --ui-control-border: transparent;
+  --ui-input: oklch(0.635 0.039 264.2);
+  --ui-input-background: oklch(1 0 0);
+  --ui-ring: oklch(0.491 0.216 264.5);
+  --ui-overlay: oklch(0.225 0.05 262.9 / 0.45);
+
+  --ui-font-display: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --ui-font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --ui-display-weight: 600;
+  --ui-display-tracking: 0em;
+  --ui-font-control: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --ui-control-weight: 600;
+  --ui-control-tracking: 0em;
+  --ui-control-scale: 1;
+
+  --ui-radius: 8px;
+  --ui-border-width: 1px;
+  --ui-ring-width: 2px;
+  --ui-ring-offset: 2px;
+
+  --ui-shadow: 0 1px 2px 0 oklch(0.225 0.05 262.9 / 0.08);
+  --ui-shadow-control: 0 1px 2px 0 oklch(0.225 0.05 262.9 / 0.08);
+  --ui-shadow-pressed: 0 0 0 0 transparent;
+  --ui-focus-glow: 0 0 0 0 transparent;
+  --ui-press-offset: 0px;
+
+  --ui-motion-duration: 150ms;
+  --ui-spinner-timing: linear;
+  --ui-spinner-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M8 2a6 6 0 1 1-6 6'/%3E%3C/svg%3E");
+}
+
+/* Amber takes dark text, and a darker ring that stays visible on white. */
+[data-theme="basic"][data-palette="amber"] {
+  --ui-primary: oklch(0.79 0.16 75);
+  --ui-primary-foreground: oklch(0.225 0.05 262.9);
+  --ui-primary-hover: oklch(0.73 0.155 70);
+  --ui-ring: oklch(0.55 0.12 65);
+}
+
+/* Cyan */
+[data-theme="basic"][data-palette="cyan"] {
+  --ui-primary: oklch(0.52 0.092 215);
+  --ui-primary-hover: oklch(0.45 0.08 217);
+  --ui-ring: oklch(0.52 0.092 215);
+}
+
+/* Emerald */
+[data-theme="basic"][data-palette="emerald"] {
+  --ui-primary: oklch(0.51 0.118 163);
+  --ui-primary-hover: oklch(0.44 0.1 164);
+  --ui-ring: oklch(0.51 0.118 163);
+}
+
+/* Indigo */
+[data-theme="basic"][data-palette="indigo"] {
+  --ui-primary: oklch(0.46 0.215 284);
+  --ui-primary-hover: oklch(0.39 0.19 284);
+  --ui-ring: oklch(0.46 0.215 284);
+}

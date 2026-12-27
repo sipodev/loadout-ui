@@ -1,0 +1,171 @@
+/* Retro game: 16-bit console menu. Default palette: console, deep indigo and yellow. */
+[data-theme="retro"] {
+  color-scheme: dark;
+
+  --ui-background: oklch(0.241 0.088 282.1);
+  --ui-foreground: oklch(0.923 0.041 293.2);
+  --ui-surface: oklch(0.352 0.121 278.8);
+  --ui-surface-foreground: oklch(0.965 0.019 295.9);
+  --ui-primary: oklch(0.879 0.162 90.9);
+  --ui-primary-foreground: oklch(0.241 0.088 282.1);
+  --ui-primary-hover: oklch(0.916 0.125 93.7);
+  --ui-secondary: oklch(0.753 0.115 285.5);
+  --ui-secondary-foreground: oklch(0.241 0.088 282.1);
+  --ui-secondary-hover: oklch(0.835 0.086 286.6);
+  --ui-muted: oklch(0.434 0.138 279.5);
+  --ui-muted-foreground: oklch(0.855 0.061 291.3);
+  --ui-destructive: oklch(0.748 0.153 28.9);
+  --ui-destructive-text: oklch(0.748 0.153 28.9);
+  --ui-destructive-foreground: oklch(0.241 0.088 282.1);
+  --ui-destructive-hover: oklch(0.804 0.111 27.9);
+  --ui-border: oklch(0.923 0.041 293.2);
+  --ui-control-border: oklch(0.143 0.047 283.7);
+  --ui-input: oklch(0.923 0.041 293.2);
+  --ui-input-background: oklch(0.241 0.088 282.1);
+  --ui-ring: oklch(0.879 0.162 90.9);
+  --ui-overlay: oklch(0.143 0.047 283.7 / 0.75);
+
+  --ui-font-display: "Pixelify Sans", "Space Grotesk", ui-sans-serif, sans-serif;
+  --ui-font-body: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --ui-display-weight: 400;
+  --ui-display-tracking: 0.04em;
+  --ui-font-control: "Jersey 10", "Space Grotesk", ui-sans-serif, sans-serif;
+  --ui-control-weight: 400;
+  --ui-control-tracking: 0.02em;
+  --ui-control-scale: 1.4;
+
+  --ui-radius: 0px;
+  --ui-border-width: 3px;
+  --ui-ring-width: 3px;
+  --ui-ring-offset: 3px;
+
+  --ui-shadow: 6px 6px 0 0 oklch(0.143 0.047 283.7);
+  --ui-shadow-control: 0 4px 0 0 oklch(0.143 0.047 283.7);
+  --ui-shadow-pressed: 0 0 0 0 oklch(0.143 0.047 283.7);
+  --ui-focus-glow: 0 0 0 0 transparent;
+  --ui-press-offset: 4px;
+
+  --ui-motion-duration: 0ms;
+  --ui-spinner-timing: steps(6);
+  --ui-spinner-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M8 1.5L13.63 4.75V11.25L8 14.5L2.37 11.25V4.75'/%3E%3C/svg%3E");
+}
+
+/* Handheld: the four greens of an early handheld screen, plus a dark red for errors. */
+[data-theme="retro"][data-palette="handheld"] {
+  color-scheme: light;
+  --ui-background: #9bbc0f;
+  --ui-foreground: #0f380f;
+  --ui-surface: #8bac0f;
+  --ui-surface-foreground: #0f380f;
+  --ui-primary: #0f380f;
+  --ui-primary-foreground: #9bbc0f;
+  --ui-primary-hover: #1c4a1c;
+  --ui-secondary: #a9c92b;
+  --ui-secondary-foreground: #0f380f;
+  --ui-secondary-hover: #b9d64a;
+  --ui-muted: #9bbc0f;
+  --ui-muted-foreground: #143d10;
+  --ui-destructive: #650b0b;
+  --ui-destructive-text: #650b0b;
+  --ui-destructive-foreground: #c4dc5a;
+  --ui-destructive-hover: #7d1414;
+  --ui-border: #0f380f;
+  --ui-control-border: #0f380f;
+  --ui-input: #1f4a1f;
+  --ui-input-background: #9bbc0f;
+  --ui-ring: #0f380f;
+  --ui-overlay: rgb(15 56 15 / 0.7);
+  --ui-shadow: 6px 6px 0 0 #306230;
+  --ui-shadow-control: 0 4px 0 0 #306230;
+  --ui-shadow-pressed: 0 0 0 0 #306230;
+}
+
+/* Overworld: the blue sky, brick orange and pipe green of 8-bit platform games. */
+[data-theme="retro"][data-palette="overworld"] {
+  color-scheme: light;
+  --ui-background: #5c94fc;
+  --ui-foreground: #000000;
+  --ui-surface: #fce0a8;
+  --ui-surface-foreground: #000000;
+  --ui-primary: #00a800;
+  --ui-primary-foreground: #000000;
+  --ui-primary-hover: #2cc42c;
+  --ui-secondary: #fca044;
+  --ui-secondary-foreground: #000000;
+  --ui-secondary-hover: #fcb86c;
+  --ui-muted: #f4cc80;
+  --ui-muted-foreground: #40240c;
+  --ui-destructive: #b01c00;
+  --ui-destructive-text: #5c0000;
+  --ui-destructive-foreground: #ffffff;
+  --ui-destructive-hover: #8c1400;
+  --ui-border: #000000;
+  --ui-control-border: #000000;
+  --ui-input: #000000;
+  --ui-input-background: #fcfcfc;
+  --ui-ring: #000000;
+  --ui-overlay: rgb(0 0 0 / 0.6);
+  --ui-shadow: 6px 6px 0 0 #000000;
+  --ui-shadow-control: 0 4px 0 0 #000000;
+  --ui-shadow-pressed: 0 0 0 0 #000000;
+}
+
+/* CGA: the cyan, magenta and white of early PC games. */
+[data-theme="retro"][data-palette="cga"] {
+  color-scheme: dark;
+  --ui-background: #000000;
+  --ui-foreground: #ffffff;
+  --ui-surface: #101018;
+  --ui-surface-foreground: #ffffff;
+  --ui-primary: #55ffff;
+  --ui-primary-foreground: #000000;
+  --ui-primary-hover: #a8ffff;
+  --ui-secondary: #ff55ff;
+  --ui-secondary-foreground: #000000;
+  --ui-secondary-hover: #ff9cff;
+  --ui-muted: #2c2c3a;
+  --ui-muted-foreground: #c4c4c4;
+  --ui-destructive: #ff5555;
+  --ui-destructive-text: #ff5555;
+  --ui-destructive-foreground: #000000;
+  --ui-destructive-hover: #ff8c8c;
+  --ui-border: #55ffff;
+  --ui-control-border: #ffffff;
+  --ui-input: #ff55ff;
+  --ui-input-background: #000000;
+  --ui-ring: #ffffff;
+  --ui-overlay: rgb(0 0 0 / 0.75);
+  --ui-shadow: 6px 6px 0 0 #aa00aa;
+  --ui-shadow-control: 0 4px 0 0 #aa00aa;
+  --ui-shadow-pressed: 0 0 0 0 #aa00aa;
+}
+
+/* Arcade: a black maze with blue walls, yellow and pink. */
+[data-theme="retro"][data-palette="arcade"] {
+  color-scheme: dark;
+  --ui-background: #000000;
+  --ui-foreground: #ffffff;
+  --ui-surface: #0a0a2e;
+  --ui-surface-foreground: #ffffff;
+  --ui-primary: #ffe600;
+  --ui-primary-foreground: #000000;
+  --ui-primary-hover: #fff27a;
+  --ui-secondary: #ffb8ff;
+  --ui-secondary-foreground: #000000;
+  --ui-secondary-hover: #ffd9ff;
+  --ui-muted: #1e1e66;
+  --ui-muted-foreground: #ffb897;
+  --ui-destructive: #ff4b4b;
+  --ui-destructive-text: #ff4b4b;
+  --ui-destructive-foreground: #000000;
+  --ui-destructive-hover: #ff8080;
+  --ui-border: #4a4aff;
+  --ui-control-border: #000000;
+  --ui-input: #6c6cff;
+  --ui-input-background: #000000;
+  --ui-ring: #ffe600;
+  --ui-overlay: rgb(0 0 0 / 0.75);
+  --ui-shadow: 6px 6px 0 0 #2121de;
+  --ui-shadow-control: 0 4px 0 0 #2121de;
+  --ui-shadow-pressed: 0 0 0 0 #2121de;
+}

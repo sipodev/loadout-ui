@@ -4,8 +4,8 @@ React components with multiple themes, built on [Base UI](https://base-ui.com) a
 [Tailwind CSS](https://tailwindcss.com). It ships three themes (Basic, Retro game and Terminal) with
 five palettes each.
 
-The library is in early development and isn't published to npm yet. The docs site lists the
-components it has so far.
+The npm package is `loadoutui`. Its [README](packages/ui/README.md) covers how to use it, and the docs
+site shows every component.
 
 ## Work on it
 
@@ -56,3 +56,11 @@ yourself.
    add its fonts to `src/styles/fonts`.
 
 The tests then check that it sets every token and that its contrast meets WCAG AA.
+
+## Release a version
+
+1. Raise `version` in `packages/ui/package.json`, and merge that to `main`. Until 1.0, raise the middle
+   number for a change that breaks existing code, and the last number for anything else.
+2. On an up-to-date `main`, run `npm login`, then `pnpm publish` in `packages/ui`. It builds first.
+
+A published version can't be replaced, so a mistake needs a new version.

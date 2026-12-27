@@ -7,12 +7,8 @@ export function GettingStartedPage() {
       intro="React components with three themes and five palettes each. Pick a look at the top of the page to see everything change."
     >
       <Section title="What you need">
-        <Text>
-          An app with React 19 and Tailwind CSS 4. The package isn't on npm yet, so for now install
-          the file that <InlineCode>pnpm pack</InlineCode> makes in{" "}
-          <InlineCode>packages/ui</InlineCode>.
-        </Text>
-        <CodeBlock label="Install command" code="pnpm add ./loadoutui-0.0.0.tgz" />
+        <Text>An app with React 19 and Tailwind CSS 4.</Text>
+        <CodeBlock label="Install command" code="npm install loadoutui" />
       </Section>
       <Section title="Add the styles">
         <Text>Import these in your main CSS file, with Tailwind first.</Text>

@@ -3,7 +3,7 @@ import { Toaster } from "loadoutui";
 import { NavLink, Route, Routes, useLocation } from "react-router";
 
 import { LookPicker } from "./components/look-picker";
-import { AdvancedFormPage } from "./pages/advanced-form";
+import { FormValidationPage } from "./pages/form-validation";
 import { ButtonPage } from "./pages/button";
 import { DialogPage } from "./pages/dialog";
 import { FieldPage } from "./pages/field";
@@ -57,9 +57,9 @@ const sections = [
     pages: [
       { path: "/components/form", title: "Form", element: <FormPage /> },
       {
-        path: "/components/advanced-form",
-        title: "Advanced form",
-        element: <AdvancedFormPage />,
+        path: "/components/form-validation",
+        title: "Form validation",
+        element: <FormValidationPage />,
       },
     ],
   },

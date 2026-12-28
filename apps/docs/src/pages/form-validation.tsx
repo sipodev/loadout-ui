@@ -2,12 +2,12 @@ import { Example } from "../components/example";
 import { CodeBlock } from "../components/code-block";
 import { InlineCode, Page, Section, Text } from "../components/prose";
 import { type PropDoc, PropsTable } from "../components/props-table";
-import RowsExample from "../examples/advanced-form/rows";
-import rowsSource from "../examples/advanced-form/rows?raw";
-import SignUpExample from "../examples/advanced-form/sign-up";
-import signUpSource from "../examples/advanced-form/sign-up?raw";
-import StepsExample from "../examples/advanced-form/steps";
-import stepsSource from "../examples/advanced-form/steps?raw";
+import RowsExample from "../examples/form-validation/rows";
+import rowsSource from "../examples/form-validation/rows?raw";
+import SignUpExample from "../examples/form-validation/sign-up";
+import signUpSource from "../examples/form-validation/sign-up?raw";
+import StepsExample from "../examples/form-validation/steps";
+import stepsSource from "../examples/form-validation/steps?raw";
 
 const fieldProps: PropDoc[] = [
   { name: "control", type: "Control", description: "The form's control, from useForm." },
@@ -29,10 +29,10 @@ const fieldProps: PropDoc[] = [
   },
 ];
 
-export function AdvancedFormPage() {
+export function FormValidationPage() {
   return (
     <Page
-      title="Advanced form"
+      title="Form validation"
       intro="For forms with their own rules and messages. React Hook Form handles the values, and Zod describes what is valid."
     >
       <Section title="Install">

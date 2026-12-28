@@ -49,7 +49,7 @@ it("changes and remembers the theme and palette", async () => {
 });
 
 it("walks through the form with several steps", async () => {
-  const screen = await open("/components/advanced-form");
+  const screen = await open("/components/form-validation");
   const person = screen.getByRole("form", { name: "Your details" });
   await person.getByRole("button", { name: "Next" }).click();
   const name = person.getByRole("textbox", { name: "Name" });

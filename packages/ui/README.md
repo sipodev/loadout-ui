@@ -100,7 +100,7 @@ import { showToast } from "loadoutui";
 showToast({ type: "success", title: "Project saved" });
 ```
 
-## Advanced forms
+## Form validation
 
 `Form` uses the browser's own validation. For your own rules and messages, `loadoutui/hook-form`
 connects the fields to [React Hook Form](https://react-hook-form.com), which you install yourself:

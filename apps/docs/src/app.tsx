@@ -3,78 +3,27 @@ import { Toaster } from "loadoutui";
 import { NavLink, Route, Routes, useLocation } from "react-router";
 
 import { LookPicker } from "./components/look-picker";
-import { FormValidationPage } from "./pages/form-validation";
-import { ButtonPage } from "./pages/button";
-import { DialogPage } from "./pages/dialog";
-import { FieldPage } from "./pages/field";
-import { FormPage } from "./pages/form";
-import { HeadingPage } from "./pages/heading";
-import { InputPage } from "./pages/input";
-import { TabsPage } from "./pages/tabs";
-import { TextareaPage } from "./pages/textarea";
-import { CardPage } from "./pages/card";
-import { CheckboxPage } from "./pages/checkbox";
-import { SelectPage } from "./pages/select";
-import { MenuPage } from "./pages/menu";
-import { RadioGroupPage } from "./pages/radio-group";
-import { SwitchPage } from "./pages/switch";
-import { ToastPage } from "./pages/toast";
-import { TooltipPage } from "./pages/tooltip";
-import { GettingStartedPage } from "./pages/getting-started";
+import { pages, sections } from "./navigation";
 import { NotFoundPage } from "./pages/not-found";
-import { ThemingPage } from "./pages/theming";
-
-const sections = [
-  {
-    title: "Guides",
-    pages: [
-      { path: "/", title: "Getting started", element: <GettingStartedPage /> },
-      { path: "/theming", title: "Theming", element: <ThemingPage /> },
-    ],
-  },
-  {
-    title: "Basic",
-    pages: [
-      { path: "/components/button", title: "Button", element: <ButtonPage /> },
-      { path: "/components/card", title: "Card", element: <CardPage /> },
-      { path: "/components/checkbox", title: "Checkbox", element: <CheckboxPage /> },
-      { path: "/components/dialog", title: "Dialog", element: <DialogPage /> },
-      { path: "/components/field", title: "Field", element: <FieldPage /> },
-      { path: "/components/heading", title: "Heading", element: <HeadingPage /> },
-      { path: "/components/input", title: "Input", element: <InputPage /> },
-      { path: "/components/menu", title: "Menu", element: <MenuPage /> },
-      { path: "/components/radio-group", title: "Radio group", element: <RadioGroupPage /> },
-      { path: "/components/select", title: "Select", element: <SelectPage /> },
-      { path: "/components/switch", title: "Switch", element: <SwitchPage /> },
-      { path: "/components/tabs", title: "Tabs", element: <TabsPage /> },
-      { path: "/components/textarea", title: "Textarea", element: <TextareaPage /> },
-      { path: "/components/toast", title: "Toast", element: <ToastPage /> },
-      { path: "/components/tooltip", title: "Tooltip", element: <TooltipPage /> },
-    ],
-  },
-  {
-    title: "Forms",
-    pages: [
-      { path: "/components/form", title: "Form", element: <FormPage /> },
-      {
-        path: "/components/form-validation",
-        title: "Form validation",
-        element: <FormValidationPage />,
-      },
-    ],
-  },
-];
-
-export const pages = sections.flatMap((section) => section.pages);
+import { rememberPage } from "./search/recent-pages";
+import { Search } from "./search/search";
 
 export function App() {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const { pathname } = location;
 
   useEffect(() => {
     const page = pages.find((candidate) => candidate.path === pathname);
     document.title = page ? `${page.title} | Loadout UI` : "Loadout UI";
-    window.scrollTo(0, 0);
+    if (page) rememberPage(page.path);
   }, [pathname]);
+
+  // The location is new on every visit, so picking the same heading twice scrolls to it again.
+  useEffect(() => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [location]);
 
   return (
     <>
@@ -92,6 +41,7 @@ export function App() {
           >
             Loadout UI
           </NavLink>
+          <Search />
           <LookPicker />
         </div>
       </header>

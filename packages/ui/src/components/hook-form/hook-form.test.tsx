@@ -11,9 +11,11 @@ import { Button } from "../button/button";
 import { Checkbox } from "../checkbox/checkbox";
 import { FormSubmit } from "../form/form";
 import { Input } from "../input/input";
+import { RadioGroup } from "../radio-group/radio-group";
 import { Select } from "../select/select";
+import { Switch } from "../switch/switch";
 import { Textarea } from "../textarea/textarea";
-import { checkboxProps, selectProps } from "./control-props";
+import { checkboxProps, radioGroupProps, selectProps, switchProps } from "./control-props";
 import { HookForm, HookFormField } from "./hook-form";
 
 const plans = [
@@ -132,6 +134,42 @@ it("submits once with checked values, then shows an error from the server", asyn
   await expect.element(name).toHaveAccessibleDescription("Shown to all. This name is taken.");
   await expect.element(name).toHaveFocus();
   await expect.element(create).not.toHaveAttribute("aria-busy");
+});
+
+it("connects a radio group and a switch", async () => {
+  const onSubmit = vi.fn();
+  function PlanForm() {
+    const form = useForm({
+      resolver: zodResolver(
+        z.object({ plan: z.string().min(1, "Pick a plan."), reminders: z.boolean() }),
+      ),
+      defaultValues: { plan: "", reminders: false },
+    });
+    const { control } = form;
+    return (
+      <HookForm form={form} onSubmit={(values) => onSubmit(values)}>
+        <HookFormField control={control} name="plan" label="Plan">
+          {(field) => <RadioGroup {...radioGroupProps(field)} items={plans} />}
+        </HookFormField>
+        <HookFormField control={control} name="reminders">
+          {(field) => <Switch {...switchProps(field)}>Reminders</Switch>}
+        </HookFormField>
+        <FormSubmit>Save</FormSubmit>
+      </HookForm>
+    );
+  }
+  const screen = await render(<PlanForm />);
+  const save = screen.getByRole("button", { name: "Save" });
+  await save.click();
+  await expect
+    .element(screen.getByRole("radiogroup", { name: "Plan" }))
+    .toHaveAccessibleDescription("Pick a plan.");
+  await expect.element(screen.getByRole("radio", { name: "Free" })).toHaveFocus();
+
+  await screen.getByText("Team").click();
+  await screen.getByText("Reminders").click();
+  await save.click();
+  await expect.poll(() => onSubmit.mock.lastCall).toEqual([{ plan: "team", reminders: true }]);
 });
 
 function DisabledForm() {

@@ -29,7 +29,11 @@ const props: PropDoc[] = [
     description: "Checks the value in a Form. Return what is wrong, or nothing.",
   },
   { name: "className", type: "string", description: "Extra Tailwind classes for the wrapper." },
-  { name: "children", type: "ReactNode", description: "One Input, Textarea, Select or Checkbox." },
+  {
+    name: "children",
+    type: "ReactNode",
+    description: "One Input, Textarea, Select, Checkbox, RadioGroup or Switch.",
+  },
 ];
 
 export function FieldPage() {

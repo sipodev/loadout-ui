@@ -3,10 +3,8 @@ import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 
 import { cn } from "../../lib/cn";
 import { CloseIcon } from "../../lib/icons";
+import { fade } from "../../lib/popup";
 import { titleStyles } from "../../lib/title-styles";
-
-const fade =
-  "transition-opacity duration-(--ui-motion-duration) data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none";
 
 export type DialogProps = ComponentProps<typeof BaseDialog.Root>;
 

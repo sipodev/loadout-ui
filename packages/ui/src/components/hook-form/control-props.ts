@@ -6,7 +6,9 @@ import type {
 } from "react-hook-form";
 
 import type { CheckboxProps } from "../checkbox/checkbox";
+import type { RadioGroupProps } from "../radio-group/radio-group";
 import type { SelectProps } from "../select/select";
+import type { SwitchProps } from "../switch/switch";
 
 type TextOf<Value> = Extract<Value, string>;
 
@@ -43,4 +45,28 @@ export function checkboxProps<Values extends FieldValues, Name extends FieldPath
     ref,
     disabled,
   };
+}
+
+/** Connects a Switch to a HookFormField: `<Switch {...switchProps(field)}>Reminders</Switch>`. */
+export function switchProps<Values extends FieldValues, Name extends FieldPath<Values>>(
+  field: ControllerRenderProps<Values, Name>,
+): Required<Pick<SwitchProps, "checked" | "onCheckedChange" | "onBlur" | "ref" | "disabled">> {
+  return checkboxProps(field);
+}
+
+/** Connects a RadioGroup to a HookFormField: `<RadioGroup {...radioGroupProps(field)} items={plans} />`. */
+export function radioGroupProps<Values extends FieldValues, Name extends FieldPath<Values>>({
+  value,
+  onChange,
+  onBlur,
+  ref,
+  disabled = false,
+}: ControllerRenderProps<Values, Name>): Required<
+  Pick<
+    RadioGroupProps<TextOf<FieldPathValue<Values, Name>>>,
+    "value" | "onValueChange" | "onBlur" | "inputRef" | "disabled"
+  >
+> {
+  // The group itself can't be focused, so React Hook Form gets the radio to focus instead.
+  return { value: value || null, onValueChange: onChange, onBlur, inputRef: ref, disabled };
 }

@@ -3,6 +3,7 @@ import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
 
 import { cn } from "../../lib/cn";
 import { CheckIcon, MinusIcon } from "../../lib/icons";
+import { optionBox, optionLabel } from "../../lib/option-label";
 
 export interface CheckboxProps extends Omit<
   ComponentProps<typeof BaseCheckbox.Root>,
@@ -22,20 +23,14 @@ export function Checkbox({
 }: CheckboxProps): ReactElement {
   const Mark = indeterminate ? MinusIcon : CheckIcon;
   return (
-    <label
-      className={cn(
-        "inline-flex cursor-pointer items-start gap-2 self-start font-body text-base has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50",
-        className,
-      )}
-    >
+    <label className={cn(optionLabel, className)}>
       <BaseCheckbox.Root
         {...props}
         indeterminate={indeterminate}
         className={cn(
-          "mt-0.5 inline-flex size-5 shrink-0 items-center justify-center border-theme border-solid rounded-theme-sm border-input bg-input-background text-primary-foreground focus-ring",
-          // The ring colour, unlike primary, always stands out from the page.
-          "data-checked:border-ring data-checked:bg-primary data-indeterminate:border-ring data-indeterminate:bg-primary",
-          "data-invalid:border-destructive-text",
+          optionBox,
+          "mt-0.5 inline-flex size-5 items-center justify-center rounded-theme-sm text-primary-foreground",
+          "data-indeterminate:border-ring data-indeterminate:bg-primary",
         )}
       >
         <BaseCheckbox.Indicator className="flex size-full">

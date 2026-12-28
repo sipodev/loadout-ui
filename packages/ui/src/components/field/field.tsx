@@ -20,7 +20,7 @@ export interface FieldProps {
     formValues: Record<string, unknown>,
   ) => string | string[] | null | undefined | void;
   className?: string;
-  /** One Input, Textarea, Select or Checkbox. */
+  /** One Input, Textarea, Select, Checkbox, RadioGroup or Switch. */
   children: ReactNode;
 }
 

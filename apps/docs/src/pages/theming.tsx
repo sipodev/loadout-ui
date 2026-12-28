@@ -8,7 +8,7 @@ export function ThemingPage() {
   return (
     <Page
       title="Theming"
-      intro="Two attributes on the html element choose the look. Components stay the same."
+      intro="Attributes on the html element choose the look. Components stay the same."
     >
       <Section title="Choose a theme and palette">
         <Text>
@@ -21,6 +21,15 @@ export function ThemingPage() {
           code={`<html data-theme="retro" data-palette="handheld">`}
         />
         <Text>
+          Every palette works in light and dark, and starts in the mode that suits it. To choose one
+          yourself, also set <InlineCode>data-mode</InlineCode> to <InlineCode>light</InlineCode> or{" "}
+          <InlineCode>dark</InlineCode>.
+        </Text>
+        <CodeBlock
+          label="Mode attribute"
+          code={`<html data-theme="basic" data-palette="blue" data-mode="dark">`}
+        />
+        <Text>
           Load the matching font file too, such as{" "}
           <InlineCode>loadoutui/fonts/retro.css</InlineCode>.
         </Text>
@@ -30,17 +39,24 @@ export function ThemingPage() {
         {themes.map((theme) => (
           <div key={theme.id} className="flex flex-col gap-2">
             <h3 className="font-medium">{theme.label}</h3>
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="flex flex-col gap-3">
               {theme.palettes.map((palette) => (
-                <li
-                  key={palette.id}
-                  data-theme={theme.id}
-                  data-palette={palette.id}
-                  className="flex flex-col items-start gap-3 border-theme rounded-theme border-border bg-background p-4 font-body text-foreground"
-                >
-                  <span className="text-sm">{palette.label}</span>
-                  <Button size="sm">Save changes</Button>
-                  <code className="text-xs text-muted-foreground">{palette.id}</code>
+                <li key={palette.id} className="grid gap-3 sm:grid-cols-2">
+                  {(["light", "dark"] as const).map((mode) => (
+                    <div
+                      key={mode}
+                      data-theme={theme.id}
+                      data-palette={palette.id}
+                      data-mode={mode}
+                      className="flex flex-col items-start gap-3 rounded-theme border-theme border-border bg-background p-4 font-body text-foreground"
+                    >
+                      <span className="text-sm">
+                        {palette.label}, {mode}
+                      </span>
+                      <Button size="sm">Save changes</Button>
+                      <code className="text-xs text-muted-foreground">{palette.id}</code>
+                    </div>
+                  ))}
                 </li>
               ))}
             </ul>
@@ -51,22 +67,31 @@ export function ThemingPage() {
         <Text>
           <InlineCode>setLook</InlineCode> changes the look and remembers it in the browser.{" "}
           <InlineCode>useLook</InlineCode> gives the current one, and{" "}
-          <InlineCode>themes</InlineCode> lists them all.
+          <InlineCode>themes</InlineCode> lists them all. What you leave out of{" "}
+          <InlineCode>setLook</InlineCode> stays the same.
         </Text>
         <CodeBlock
           label="Look picker code"
-          code={`import { Select, setLook, useLook } from "loadoutui";
+          code={`import { Select, setLook, Switch, useLook } from "loadoutui";
 import { themes } from "loadoutui/themes";
 
 export function ThemePicker() {
-  const { theme } = useLook();
+  const { theme, mode } = useLook();
   return (
-    <Select
-      aria-label="Theme"
-      items={themes.map(({ id, label }) => ({ value: id, label }))}
-      value={theme}
-      onValueChange={(theme) => setLook({ theme })}
-    />
+    <>
+      <Select
+        aria-label="Theme"
+        items={themes.map(({ id, label }) => ({ value: id, label }))}
+        value={theme}
+        onValueChange={(theme) => setLook({ theme })}
+      />
+      <Switch
+        checked={mode === "dark"}
+        onCheckedChange={(dark) => setLook({ mode: dark ? "dark" : "light" })}
+      >
+        Dark mode
+      </Switch>
+    </>
   );
 }`}
         />
@@ -80,6 +105,12 @@ export function ThemePicker() {
 
 restoreLook({ theme: "retro" });
 createRoot(root).render(<App />);`}
+        />
+        <Text>To follow the visitor's device until they choose, read its setting.</Text>
+        <CodeBlock
+          label="Follow the device code"
+          code={`const { matches: dark } = matchMedia("(prefers-color-scheme: dark)");
+restoreLook({ theme: "basic", mode: dark ? "dark" : "light" });`}
         />
         <Text>
           If the page shows the wrong colours for a moment while it loads, also add this to the{" "}
@@ -118,7 +149,8 @@ createRoot(root).render(<App />);`}
         <Text>
           Copy one of the theme files, rename its selector to your theme's name and change the
           values. Every theme has to set the same tokens. A palette is a second rule that changes
-          only the colours it needs.
+          only the colours it needs. Add <InlineCode>[data-mode="light"]</InlineCode> or{" "}
+          <InlineCode>[data-mode="dark"]</InlineCode> to a rule to give it the other mode.
         </Text>
         <CodeBlock
           label="Custom theme code"
@@ -131,6 +163,12 @@ createRoot(root).render(<App />);`}
 
 [data-theme="ocean"][data-palette="coral"] {
   --ui-primary: #ff8a73;
+}
+
+[data-theme="ocean"][data-mode="light"] {
+  color-scheme: light;
+  --ui-background: #eefafa;
+  --ui-foreground: #06202b;
 }`}
         />
       </Section>

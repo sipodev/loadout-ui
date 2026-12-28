@@ -83,7 +83,7 @@ it("has real links", async () => {
     .toHaveAttribute("href", "#settings");
 });
 
-it.each(looks)("has no accessibility problems in $theme $palette", async (look) => {
+it.each(looks)("has no accessibility problems in $theme $palette $mode", async (look) => {
   applyLook(look);
   const screen = await render(<ProjectMenu />);
   await screen.getByRole("button", { name: "Project" }).click();

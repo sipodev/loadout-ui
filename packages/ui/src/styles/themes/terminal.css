@@ -50,6 +50,34 @@
   --ui-spinner-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M14 2V14H2V2'/%3E%3C/svg%3E");
 }
 
+/* Amber, light: dark ink on tinted printer paper. The other palettes do the same in their hue. */
+[data-theme="terminal"][data-mode="light"] {
+  color-scheme: light;
+  --ui-background: oklch(0.96 0.021 75);
+  --ui-foreground: oklch(0.38 0.081 75);
+  --ui-surface: oklch(0.985 0.009 75);
+  --ui-surface-foreground: oklch(0.38 0.081 75);
+  --ui-primary: oklch(0.45 0.095 75);
+  --ui-primary-foreground: oklch(0.985 0.009 75);
+  --ui-primary-hover: oklch(0.38 0.081 75);
+  --ui-secondary: oklch(0.91 0.038 75);
+  --ui-secondary-foreground: oklch(0.35 0.076 75);
+  --ui-secondary-hover: oklch(0.87 0.052 75);
+  --ui-muted: oklch(0.92 0.032 75);
+  --ui-muted-foreground: oklch(0.48 0.09 75);
+  --ui-destructive: oklch(0.5 0.19 33);
+  --ui-destructive-text: oklch(0.5 0.19 33);
+  --ui-destructive-foreground: oklch(0.985 0.009 75);
+  --ui-destructive-hover: oklch(0.43 0.165 33);
+  --ui-border: oklch(0.72 0.076 75);
+  --ui-control-border: currentColor;
+  --ui-input: oklch(0.56 0.095 75);
+  --ui-input-background: oklch(0.985 0.009 75);
+  --ui-ring: oklch(0.45 0.095 75);
+  --ui-overlay: oklch(0.25 0.038 75 / 0.5);
+  --ui-focus-glow: 0 0 14px 1px oklch(0.45 0.095 75 / 0.35);
+}
+
 /* Green: P1 phosphor, the classic green screen. */
 [data-theme="terminal"][data-palette="green"] {
   --ui-background: oklch(0.183 0.02 145);
@@ -73,6 +101,33 @@
   --ui-focus-glow: 0 0 14px 1px oklch(0.861 0.17 145 / 0.5);
 }
 
+[data-theme="terminal"][data-palette="green"][data-mode="light"] {
+  color-scheme: light;
+  --ui-background: oklch(0.96 0.026 145);
+  --ui-foreground: oklch(0.38 0.102 145);
+  --ui-surface: oklch(0.985 0.012 145);
+  --ui-surface-foreground: oklch(0.38 0.102 145);
+  --ui-primary: oklch(0.45 0.12 145);
+  --ui-primary-foreground: oklch(0.985 0.012 145);
+  --ui-primary-hover: oklch(0.38 0.102 145);
+  --ui-secondary: oklch(0.91 0.048 145);
+  --ui-secondary-foreground: oklch(0.35 0.096 145);
+  --ui-secondary-hover: oklch(0.87 0.066 145);
+  --ui-muted: oklch(0.92 0.041 145);
+  --ui-muted-foreground: oklch(0.48 0.114 145);
+  --ui-destructive: oklch(0.5 0.19 33);
+  --ui-destructive-text: oklch(0.5 0.19 33);
+  --ui-destructive-foreground: oklch(0.985 0.012 145);
+  --ui-destructive-hover: oklch(0.43 0.165 33);
+  --ui-border: oklch(0.72 0.096 145);
+  --ui-control-border: currentColor;
+  --ui-input: oklch(0.56 0.12 145);
+  --ui-input-background: oklch(0.985 0.012 145);
+  --ui-ring: oklch(0.45 0.12 145);
+  --ui-overlay: oklch(0.25 0.048 145 / 0.5);
+  --ui-focus-glow: 0 0 14px 1px oklch(0.45 0.12 145 / 0.35);
+}
+
 /* White: P4 phosphor, the paper-white monitor. */
 [data-theme="terminal"][data-palette="white"] {
   --ui-background: oklch(0.183 0.001 220);
@@ -94,6 +149,33 @@
   --ui-ring: oklch(0.861 0.011 220);
   --ui-overlay: oklch(0.1 0.001 220 / 0.8);
   --ui-focus-glow: 0 0 14px 1px oklch(0.861 0.011 220 / 0.5);
+}
+
+[data-theme="terminal"][data-palette="white"][data-mode="light"] {
+  color-scheme: light;
+  --ui-background: oklch(0.96 0.002 220);
+  --ui-foreground: oklch(0.38 0.007 220);
+  --ui-surface: oklch(0.985 0.001 220);
+  --ui-surface-foreground: oklch(0.38 0.007 220);
+  --ui-primary: oklch(0.45 0.008 220);
+  --ui-primary-foreground: oklch(0.985 0.001 220);
+  --ui-primary-hover: oklch(0.38 0.007 220);
+  --ui-secondary: oklch(0.91 0.003 220);
+  --ui-secondary-foreground: oklch(0.35 0.006 220);
+  --ui-secondary-hover: oklch(0.87 0.004 220);
+  --ui-muted: oklch(0.92 0.003 220);
+  --ui-muted-foreground: oklch(0.48 0.008 220);
+  --ui-destructive: oklch(0.5 0.19 33);
+  --ui-destructive-text: oklch(0.5 0.19 33);
+  --ui-destructive-foreground: oklch(0.985 0.001 220);
+  --ui-destructive-hover: oklch(0.43 0.165 33);
+  --ui-border: oklch(0.72 0.006 220);
+  --ui-control-border: currentColor;
+  --ui-input: oklch(0.56 0.008 220);
+  --ui-input-background: oklch(0.985 0.001 220);
+  --ui-ring: oklch(0.45 0.008 220);
+  --ui-overlay: oklch(0.25 0.003 220 / 0.5);
+  --ui-focus-glow: 0 0 14px 1px oklch(0.45 0.008 220 / 0.35);
 }
 
 /* Plasma: the orange-red of gas plasma displays. Destructive moves to pink to stay distinct. */
@@ -122,6 +204,33 @@
   --ui-destructive-hover: oklch(0.76 0.15 5);
 }
 
+[data-theme="terminal"][data-palette="plasma"][data-mode="light"] {
+  color-scheme: light;
+  --ui-background: oklch(0.96 0.024 42);
+  --ui-foreground: oklch(0.38 0.094 42);
+  --ui-surface: oklch(0.985 0.011 42);
+  --ui-surface-foreground: oklch(0.38 0.094 42);
+  --ui-primary: oklch(0.45 0.11 42);
+  --ui-primary-foreground: oklch(0.985 0.011 42);
+  --ui-primary-hover: oklch(0.38 0.094 42);
+  --ui-secondary: oklch(0.91 0.044 42);
+  --ui-secondary-foreground: oklch(0.35 0.088 42);
+  --ui-secondary-hover: oklch(0.87 0.061 42);
+  --ui-muted: oklch(0.92 0.037 42);
+  --ui-muted-foreground: oklch(0.48 0.105 42);
+  --ui-destructive: oklch(0.5 0.19 5);
+  --ui-destructive-text: oklch(0.5 0.19 5);
+  --ui-destructive-foreground: oklch(0.985 0.011 42);
+  --ui-destructive-hover: oklch(0.43 0.165 5);
+  --ui-border: oklch(0.72 0.088 42);
+  --ui-control-border: currentColor;
+  --ui-input: oklch(0.56 0.11 42);
+  --ui-input-background: oklch(0.985 0.011 42);
+  --ui-ring: oklch(0.45 0.11 42);
+  --ui-overlay: oklch(0.25 0.044 42 / 0.5);
+  --ui-focus-glow: 0 0 14px 1px oklch(0.45 0.11 42 / 0.35);
+}
+
 /* DOS: the 16-colour text mode of blue-screen file managers and editors. */
 [data-theme="terminal"][data-palette="dos"] {
   --ui-background: #0000aa;
@@ -146,4 +255,32 @@
   --ui-ring: #ffff55;
   --ui-overlay: rgb(0 0 0 / 0.7);
   --ui-focus-glow: 0 0 14px 1px rgb(255 255 85 / 0.5);
+}
+
+/* DOS, light: the grey dialog boxes of the same programs. */
+[data-theme="terminal"][data-palette="dos"][data-mode="light"] {
+  color-scheme: light;
+  --ui-background: #c0c0c0;
+  --ui-foreground: #000000;
+  --ui-surface: #d4d4d4;
+  --ui-surface-foreground: #000000;
+  --ui-primary: #0000aa;
+  --ui-primary-foreground: #ffffff;
+  --ui-primary-hover: #2a2ac4;
+  --ui-secondary: #00aaaa;
+  --ui-secondary-foreground: #000000;
+  --ui-secondary-hover: #33cccc;
+  --ui-muted: #b0b0b0;
+  --ui-muted-foreground: #303030;
+  --ui-destructive: #aa0000;
+  --ui-destructive-text: #8c0000;
+  --ui-destructive-foreground: #ffffff;
+  --ui-destructive-hover: #c41414;
+  --ui-border: #0000aa;
+  --ui-control-border: currentColor;
+  --ui-input: #404040;
+  --ui-input-background: #e8e8e8;
+  --ui-ring: #0000aa;
+  --ui-overlay: rgb(0 0 0 / 0.5);
+  --ui-focus-glow: 0 0 14px 1px rgb(0 0 170 / 0.4);
 }

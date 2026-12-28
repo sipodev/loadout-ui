@@ -26,6 +26,12 @@ function tokensIn(css: string, selector: string): string[] {
 
 const tokensOf = (theme: string) => tokensIn(cssOf(theme), `[data-theme="${theme}"]`);
 
+/** The value of every token on the page now. */
+function colours() {
+  const style = getComputedStyle(document.documentElement);
+  return tokensOf("basic").map((token) => style.getPropertyValue(`--ui-${token}`));
+}
+
 describe("theme files", () => {
   it("lists every theme file in themes.ts", () => {
     const listed = themes.map((theme) => `../src/styles/themes/${theme.id}.css`).toSorted();
@@ -43,6 +49,27 @@ describe("theme files", () => {
       expect(tokens.length).toBeGreaterThan(0);
       expect(tokens.filter((token) => !known.has(token))).toEqual([]);
     }
+  });
+
+  it.each(looks)("$theme $palette has its own $mode colours", (look) => {
+    applyLook(look);
+    expect(getComputedStyle(document.documentElement).colorScheme).toBe(look.mode);
+
+    const ownMode = themes
+      .find(({ id }) => id === look.theme)
+      ?.palettes.find(({ id }) => id === look.palette)?.mode;
+    const chosen = colours();
+    delete document.documentElement.dataset.mode;
+    if (look.mode === ownMode) expect(colours()).toEqual(chosen);
+    else expect(colours()).not.toEqual(chosen);
+  });
+
+  it("uses basic in dark when the page sets only the mode", () => {
+    applyLook({ theme: "basic", palette: "blue", mode: "dark" });
+    const chosen = colours();
+    delete document.documentElement.dataset.theme;
+    delete document.documentElement.dataset.palette;
+    expect(colours()).toEqual(chosen);
   });
 
   it("uses basic when the page sets no theme", () => {
@@ -78,7 +105,7 @@ const pairs = [
 ] as const;
 
 describe("contrast", () => {
-  it.each(looks)("$theme $palette meets WCAG AA", (look) => {
+  it.each(looks)("$theme $palette $mode meets WCAG AA", (look) => {
     applyLook(look);
     const failures = pairs
       .map(([a, b, minimum]) => ({ pair: `${a} on ${b}`, ratio: tokenContrast(a, b), minimum }))

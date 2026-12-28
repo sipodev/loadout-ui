@@ -19,8 +19,8 @@ Accessible React components that change their whole look with one attribute. Bui
 
 ## Features
 
-- **Three themes, fifteen palettes.** Basic, Retro game and Terminal each have five palettes. Switch
-  between them at any time without changing a component.
+- **Three themes, fifteen palettes, light and dark.** Basic, Retro game and Terminal each have five
+  palettes, and every palette has both modes. Switch at any time without changing a component.
 - **Accessible by default.** Components support keyboards and screen readers. Automated tests check
   every palette against WCAG AA contrast.
 - **Forms included.** Use the browser's own validation, or connect React Hook Form for your own rules.
@@ -71,6 +71,9 @@ To change the look, set the theme and palette on the page and import that theme'
 ```html
 <html data-theme="retro" data-palette="handheld"></html>
 ```
+
+Every palette works in light and dark. Without `data-mode="light"` or `data-mode="dark"`, a palette uses
+the mode that suits it: Basic is light, Terminal is dark, and Retro game has both.
 
 The [package README](packages/ui/README.md) covers theme pickers, messages and form validation.
 

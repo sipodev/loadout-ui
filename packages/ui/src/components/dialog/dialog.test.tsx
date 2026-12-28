@@ -83,7 +83,7 @@ describe("Dialog", () => {
     expect(bottom).toBeLessThanOrEqual(window.innerHeight);
   });
 
-  it.each(looks)("has no accessibility problems in $theme $palette", async (look) => {
+  it.each(looks)("has no accessibility problems in $theme $palette $mode", async (look) => {
     applyLook(look);
     const screen = await render(<DeleteDialog defaultOpen />);
     const dialog = screen.getByRole("dialog");

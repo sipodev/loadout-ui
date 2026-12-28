@@ -10,6 +10,7 @@ beforeEach(() => {
   localStorage.clear();
   delete document.documentElement.dataset.theme;
   delete document.documentElement.dataset.palette;
+  delete document.documentElement.dataset.mode;
   document.documentElement.lang = "en";
   document.body.className = "bg-background font-body text-foreground";
 });
@@ -31,9 +32,12 @@ it.each([...pages.map((page) => page.path), "/nowhere"])(
   },
 );
 
-it("changes and remembers the theme and palette", async () => {
+it("changes and remembers the theme, palette and mode", async () => {
   const screen = await open("/");
-  await screen.getByRole("radio", { name: "Retro game" }).click();
+  await screen.getByRole("combobox", { name: "Theme" }).click();
+  await screen.getByRole("option", { name: "Retro game" }).click();
+  const darkMode = screen.getByRole("switch", { name: "Dark mode" });
+  await expect.element(darkMode).toBeChecked();
   expect(document.documentElement.dataset).toMatchObject({ theme: "retro", palette: "console" });
 
   await screen.getByRole("combobox", { name: "Palette" }).click();
@@ -42,9 +46,13 @@ it("changes and remembers the theme and palette", async () => {
     .element(screen.getByRole("combobox", { name: "Palette" }))
     .toHaveTextContent("Handheld");
   expect(document.documentElement.dataset.palette).toBe("handheld");
+  await expect.element(darkMode).not.toBeChecked();
+  await darkMode.click();
+  expect(getComputedStyle(document.documentElement).colorScheme).toBe("dark");
   expect(JSON.parse(localStorage.getItem("loadoutui-look") ?? "")).toEqual({
     theme: "retro",
     palette: "handheld",
+    mode: "dark",
   });
 });
 

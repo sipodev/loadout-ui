@@ -50,6 +50,36 @@
   --ui-spinner-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M8 1.5L13.63 4.75V11.25L8 14.5L2.37 11.25V4.75'/%3E%3C/svg%3E");
 }
 
+/* Console, light: the same indigo and yellow on pale lavender. */
+[data-theme="retro"][data-mode="light"] {
+  color-scheme: light;
+  --ui-background: oklch(0.92 0.04 293);
+  --ui-foreground: oklch(0.241 0.088 282.1);
+  --ui-surface: oklch(0.975 0.014 295);
+  --ui-surface-foreground: oklch(0.241 0.088 282.1);
+  --ui-primary: oklch(0.879 0.162 90.9);
+  --ui-primary-foreground: oklch(0.241 0.088 282.1);
+  --ui-primary-hover: oklch(0.916 0.125 93.7);
+  --ui-secondary: oklch(0.753 0.115 285.5);
+  --ui-secondary-foreground: oklch(0.241 0.088 282.1);
+  --ui-secondary-hover: oklch(0.835 0.086 286.6);
+  --ui-muted: oklch(0.875 0.06 291);
+  --ui-muted-foreground: oklch(0.42 0.12 281);
+  --ui-destructive: oklch(0.748 0.153 28.9);
+  --ui-destructive-text: oklch(0.46 0.17 28);
+  --ui-destructive-foreground: oklch(0.241 0.088 282.1);
+  --ui-destructive-hover: oklch(0.804 0.111 27.9);
+  --ui-border: oklch(0.241 0.088 282.1);
+  --ui-control-border: oklch(0.241 0.088 282.1);
+  --ui-input: oklch(0.241 0.088 282.1);
+  --ui-input-background: oklch(0.99 0.006 295);
+  --ui-ring: oklch(0.434 0.19 279.5);
+  --ui-overlay: oklch(0.143 0.047 283.7 / 0.6);
+  --ui-shadow: 6px 6px 0 0 oklch(0.434 0.138 279.5);
+  --ui-shadow-control: 0 4px 0 0 oklch(0.434 0.138 279.5);
+  --ui-shadow-pressed: 0 0 0 0 oklch(0.434 0.138 279.5);
+}
+
 /* Handheld: the four greens of an early handheld screen, plus a dark red for errors. */
 [data-theme="retro"][data-palette="handheld"] {
   color-scheme: light;
@@ -80,6 +110,36 @@
   --ui-shadow-pressed: 0 0 0 0 #306230;
 }
 
+/* Handheld, dark: the same greens the other way round. */
+[data-theme="retro"][data-palette="handheld"][data-mode="dark"] {
+  color-scheme: dark;
+  --ui-background: #0f380f;
+  --ui-foreground: #c4dc5a;
+  --ui-surface: #174417;
+  --ui-surface-foreground: #c4dc5a;
+  --ui-primary: #9bbc0f;
+  --ui-primary-foreground: #0f380f;
+  --ui-primary-hover: #b9d64a;
+  --ui-secondary: #306230;
+  --ui-secondary-foreground: #e0f08c;
+  --ui-secondary-hover: #285428;
+  --ui-muted: #205020;
+  --ui-muted-foreground: #a9c92b;
+  --ui-destructive: #ff9c7a;
+  --ui-destructive-text: #ff9c7a;
+  --ui-destructive-foreground: #0f380f;
+  --ui-destructive-hover: #ffb89e;
+  --ui-border: #9bbc0f;
+  --ui-control-border: #051a05;
+  --ui-input: #8bac0f;
+  --ui-input-background: #0b2c0b;
+  --ui-ring: #c4dc5a;
+  --ui-overlay: rgb(3 16 3 / 0.75);
+  --ui-shadow: 6px 6px 0 0 #051a05;
+  --ui-shadow-control: 0 4px 0 0 #051a05;
+  --ui-shadow-pressed: 0 0 0 0 #051a05;
+}
+
 /* Overworld: the blue sky, brick orange and pipe green of 8-bit platform games. */
 [data-theme="retro"][data-palette="overworld"] {
   color-scheme: light;
@@ -105,6 +165,36 @@
   --ui-input-background: #fcfcfc;
   --ui-ring: #000000;
   --ui-overlay: rgb(0 0 0 / 0.6);
+  --ui-shadow: 6px 6px 0 0 #000000;
+  --ui-shadow-control: 0 4px 0 0 #000000;
+  --ui-shadow-pressed: 0 0 0 0 #000000;
+}
+
+/* Overworld, dark: the same level at night. */
+[data-theme="retro"][data-palette="overworld"][data-mode="dark"] {
+  color-scheme: dark;
+  --ui-background: #101c50;
+  --ui-foreground: #fcfcfc;
+  --ui-surface: #1c2f6b;
+  --ui-surface-foreground: #fcfcfc;
+  --ui-primary: #00c800;
+  --ui-primary-foreground: #000000;
+  --ui-primary-hover: #4be04b;
+  --ui-secondary: #fca044;
+  --ui-secondary-foreground: #000000;
+  --ui-secondary-hover: #fcb86c;
+  --ui-muted: #2a3f85;
+  --ui-muted-foreground: #c8d4f8;
+  --ui-destructive: #ff7b5c;
+  --ui-destructive-text: #ff9478;
+  --ui-destructive-foreground: #000000;
+  --ui-destructive-hover: #ff9f88;
+  --ui-border: #fce0a8;
+  --ui-control-border: #000000;
+  --ui-input: #fce0a8;
+  --ui-input-background: #0a1238;
+  --ui-ring: #fcd000;
+  --ui-overlay: rgb(0 0 0 / 0.7);
   --ui-shadow: 6px 6px 0 0 #000000;
   --ui-shadow-control: 0 4px 0 0 #000000;
   --ui-shadow-pressed: 0 0 0 0 #000000;
@@ -140,6 +230,36 @@
   --ui-shadow-pressed: 0 0 0 0 #aa00aa;
 }
 
+/* CGA, light: a white screen with the darker cyan. */
+[data-theme="retro"][data-palette="cga"][data-mode="light"] {
+  color-scheme: light;
+  --ui-background: #ffffff;
+  --ui-foreground: #000000;
+  --ui-surface: #eefcfc;
+  --ui-surface-foreground: #000000;
+  --ui-primary: #00aaaa;
+  --ui-primary-foreground: #000000;
+  --ui-primary-hover: #55ffff;
+  --ui-secondary: #ff55ff;
+  --ui-secondary-foreground: #000000;
+  --ui-secondary-hover: #ff9cff;
+  --ui-muted: #d4f2f2;
+  --ui-muted-foreground: #444444;
+  --ui-destructive: #ff5555;
+  --ui-destructive-text: #aa0000;
+  --ui-destructive-foreground: #000000;
+  --ui-destructive-hover: #ff8c8c;
+  --ui-border: #aa00aa;
+  --ui-control-border: #000000;
+  --ui-input: #aa00aa;
+  --ui-input-background: #ffffff;
+  --ui-ring: #000000;
+  --ui-overlay: rgb(0 0 0 / 0.6);
+  --ui-shadow: 6px 6px 0 0 #aa00aa;
+  --ui-shadow-control: 0 4px 0 0 #aa00aa;
+  --ui-shadow-pressed: 0 0 0 0 #aa00aa;
+}
+
 /* Arcade: a black maze with blue walls, yellow and pink. */
 [data-theme="retro"][data-palette="arcade"] {
   color-scheme: dark;
@@ -165,6 +285,36 @@
   --ui-input-background: #000000;
   --ui-ring: #ffe600;
   --ui-overlay: rgb(0 0 0 / 0.75);
+  --ui-shadow: 6px 6px 0 0 #2121de;
+  --ui-shadow-control: 0 4px 0 0 #2121de;
+  --ui-shadow-pressed: 0 0 0 0 #2121de;
+}
+
+/* Arcade, light: blue walls on a pale maze. */
+[data-theme="retro"][data-palette="arcade"][data-mode="light"] {
+  color-scheme: light;
+  --ui-background: #e8eaff;
+  --ui-foreground: #0a0a2e;
+  --ui-surface: #ffffff;
+  --ui-surface-foreground: #0a0a2e;
+  --ui-primary: #ffe600;
+  --ui-primary-foreground: #000000;
+  --ui-primary-hover: #fff27a;
+  --ui-secondary: #ffb8ff;
+  --ui-secondary-foreground: #000000;
+  --ui-secondary-hover: #ffd9ff;
+  --ui-muted: #d4d6ff;
+  --ui-muted-foreground: #3a3a7a;
+  --ui-destructive: #ff5c5c;
+  --ui-destructive-text: #b00020;
+  --ui-destructive-foreground: #000000;
+  --ui-destructive-hover: #ff8c8c;
+  --ui-border: #2121de;
+  --ui-control-border: #000000;
+  --ui-input: #2121de;
+  --ui-input-background: #ffffff;
+  --ui-ring: #2121de;
+  --ui-overlay: rgb(10 10 46 / 0.6);
   --ui-shadow: 6px 6px 0 0 #2121de;
   --ui-shadow-control: 0 4px 0 0 #2121de;
   --ui-shadow-pressed: 0 0 0 0 #2121de;

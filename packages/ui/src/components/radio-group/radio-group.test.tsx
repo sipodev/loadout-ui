@@ -66,7 +66,7 @@ it("is checked and submitted by a Form", async () => {
   await expect.poll(() => onFormSubmit.mock.calls).toEqual([[{ plan: "team" }]]);
 });
 
-it.each(looks)("has no accessibility problems in $theme $palette", async (look) => {
+it.each(looks)("has no accessibility problems in $theme $palette $mode", async (look) => {
   applyLook(look);
   const screen = await render(
     <main className="bg-background p-4 text-foreground">

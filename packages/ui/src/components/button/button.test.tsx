@@ -102,7 +102,7 @@ describe("Button", () => {
     expect(button.className).not.toContain("rounded-theme");
   });
 
-  it.each(looks)("has no accessibility problems in $theme $palette", async (look) => {
+  it.each(looks)("has no accessibility problems in $theme $palette $mode", async (look) => {
     applyLook(look);
     const screen = await render(
       <main className="bg-background p-4 text-foreground">

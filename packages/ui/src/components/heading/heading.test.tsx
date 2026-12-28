@@ -28,7 +28,7 @@ it("sets the level, and a size that can differ from it", async () => {
   expect(sizeOf("Section")).not.toBe(sizeOf("Page"));
 });
 
-it.each(looks)("follows the theme in $theme $palette", async (look) => {
+it.each(looks)("follows the theme in $theme $palette $mode", async (look) => {
   applyLook(look);
   const screen = await render(
     <main className="bg-background p-4 text-foreground">

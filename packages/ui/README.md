@@ -63,13 +63,17 @@ Set the theme and palette on the page, and import that theme's fonts, such as
 <html data-theme="retro" data-palette="handheld"></html>
 ```
 
+Every palette works in light and dark. Without `data-mode="light"` or `data-mode="dark"`, a palette uses
+the mode that suits it: Basic is light, Terminal is dark, and Retro game has both.
+
 | Theme      | Palettes, default first                             |
 | ---------- | --------------------------------------------------- |
 | `basic`    | `blue`, `amber`, `cyan`, `emerald`, `indigo`        |
 | `retro`    | `console`, `handheld`, `overworld`, `cga`, `arcade` |
 | `terminal` | `amber`, `green`, `white`, `plasma`, `dos`          |
 
-To let people pick a look, use `setLook`, which also remembers it for their next visit:
+To let people pick a look, use `setLook`, which also remembers it for their next visit. It takes a
+`theme`, a `palette` and a `mode`, and what you leave out stays the same:
 
 ```tsx
 import { Select, setLook, useLook } from "loadoutui";

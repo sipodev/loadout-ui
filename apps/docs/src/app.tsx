@@ -85,10 +85,10 @@ export function App() {
         Skip to content
       </a>
       <header className="sticky top-0 z-10 border-b-theme border-border bg-background">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 sm:px-6">
           <NavLink
             to="/"
-            className="focus-ring font-display text-base font-(weight:--ui-display-weight) tracking-(--ui-display-tracking)"
+            className="focus-ring mr-auto font-display text-base font-(weight:--ui-display-weight) tracking-(--ui-display-tracking)"
           >
             Loadout UI
           </NavLink>

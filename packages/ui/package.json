@@ -14,6 +14,12 @@
     "terminal"
   ],
   "homepage": "https://loadout-ui.web.app",
+  "bugs": "https://github.com/sipodev/loadout-ui/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sipodev/loadout-ui.git",
+    "directory": "packages/ui"
+  },
   "license": "MIT",
   "type": "module",
   "files": [

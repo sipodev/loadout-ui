@@ -1,80 +1,107 @@
 # Loadout UI
 
-React components with multiple themes, built on [Base UI](https://base-ui.com) and
-[Tailwind CSS](https://tailwindcss.com). It ships three themes (Basic, Retro game and Terminal) with
-five palettes each.
+Accessible React components that change their whole look with one attribute. Built on
+[Base UI](https://base-ui.com) and [Tailwind CSS](https://tailwindcss.com).
 
-The npm package is `loadoutui`. Its [README](packages/ui/README.md) covers how to use it, and the [docs
-site](https://loadout-ui.web.app) shows every component.
+[![npm](https://img.shields.io/npm/v/loadoutui)](https://www.npmjs.com/package/loadoutui)
+[![CI](https://github.com/sipodev/loadout-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/sipodev/loadout-ui/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/npm/l/loadoutui)](LICENSE)
 
-## Work on it
+[Documentation](https://loadout-ui.web.app) | [npm](https://www.npmjs.com/package/loadoutui) |
+[Contributing](CONTRIBUTING.md)
 
-You need Node 22 or later and pnpm.
+![The same app in the Basic, Retro game and Terminal themes](apps/docs/public/themes.png)
+
+> [!IMPORTANT]
+> **Loadout UI is an open demo.** It is published so that you can try it and share feedback. Component
+> names, props and styles can change in any release before the full release, 1.0.0. If you use it in a
+> project, install an exact version.
+
+## Features
+
+- **Three themes, fifteen palettes.** Basic, Retro game and Terminal each have five palettes. Switch
+  between them at any time without changing a component.
+- **Accessible by default.** Components support keyboards and screen readers. Automated tests check
+  every palette against WCAG AA contrast.
+- **Forms included.** Use the browser's own validation, or connect React Hook Form for your own rules.
+- **Typed.** Written in TypeScript, with types for every component and prop.
+- **Yours to adjust.** Themes are plain CSS variables, and components accept Tailwind classes.
+
+## Installation
+
+Loadout UI requires React 19 and Tailwind CSS 4.
 
 ```sh
-pnpm install
-pnpm --filter loadoutui exec playwright install chromium
-pnpm dev      # docs site at http://localhost:5173, rebuilds as you edit
-pnpm check    # everything CI runs: formatting, lint, build, types and tests
+npm install --save-exact loadoutui
 ```
 
-| Folder                  | What it holds                                                               |
-| ----------------------- | --------------------------------------------------------------------------- |
-| `packages/ui`           | The library                                                                 |
-| `apps/docs`             | The docs site, which uses the built library the way any app would           |
-| `examples/game-backlog` | A small app that uses `loadoutui` from npm, not the code in this repository |
+Import the styles in your main CSS file, after Tailwind:
 
-Start the example with `pnpm --filter game-backlog dev`, at http://localhost:5174. After a release, move
-it to the new version to try that out.
+```css
+@import "tailwindcss";
+@import "loadoutui/styles.css";
+@import "loadoutui/fonts/basic.css";
+```
 
-## The docs site online
+Apply the theme's colours and font to the page:
 
-The docs site is on Firebase Hosting, in the project named in `.firebaserc`. Every merge to `main` updates
-it, and every pull request gets its own preview link.
+```html
+<body class="bg-background font-body text-foreground"></body>
+```
 
-GitHub signs in as the service account `github-deploy`, with its key in the secret
-`FIREBASE_SERVICE_ACCOUNT_LOADOUT_UI`. To replace the key, create a new JSON key under
-[Service accounts](https://console.cloud.google.com/iam-admin/serviceaccounts?project=loadout-ui), paste it
-into the secret, and delete the old key.
+## Usage
 
-## How theming works
+```tsx
+import { Button, Field, Input } from "loadoutui";
 
-Each theme is one CSS file in `packages/ui/src/styles/themes`, and every theme sets the same `--ui-*`
-tokens. `core.css` turns those tokens into Tailwind classes such as `bg-primary` and `rounded-theme`.
-Components only use those classes, so they never contain code for a particular theme.
+export function ProjectName() {
+  return (
+    <>
+      <Field label="Project name" description="Shown to everyone on your team.">
+        <Input />
+      </Field>
+      <Button>Save changes</Button>
+    </>
+  );
+}
+```
 
-An app picks a look with two attributes:
+To change the look, set the theme and palette on the page and import that theme's fonts:
 
 ```html
 <html data-theme="retro" data-palette="handheld"></html>
 ```
 
-## Add a component
+The [package README](packages/ui/README.md) covers theme pickers, messages and advanced forms.
 
-1. Create `packages/ui/src/components/<name>/<name>.tsx` and export it from `src/index.ts`. Start from
-   the matching Base UI part and use theme classes, not fixed colours.
-2. Add `<name>.test.tsx` beside it. Tests run in a real browser. Cover the keyboard, and run axe over
-   every look, as `button.test.tsx` does.
-3. Add examples to `apps/docs/src/examples/<name>`, a page to `apps/docs/src/pages`, and the page to
-   its category in `apps/docs/src/app.tsx`: Basic, or Forms for what is built from basic components.
+## Components
 
-For something large, such as form state, build on a widely used and maintained package. Give it its own
-entry like `src/hook-form.ts`, so apps that don't use it don't have to install it. Write small things
-yourself.
+| Category      | Components                                                            |
+| ------------- | --------------------------------------------------------------------- |
+| Actions       | Button, Menu                                                          |
+| Form controls | Checkbox, Field, Input, Label, Radio group, Select, Switch, Textarea  |
+| Forms         | Form, and HookForm for [React Hook Form](https://react-hook-form.com) |
+| Layout        | Card, Heading, Tabs                                                   |
+| Over the page | Dialog, Toast, Tooltip                                                |
 
-## Add a theme or palette
+The [documentation](https://loadout-ui.web.app) has live examples, code and props for each of them. For a
+complete app, see [`examples/game-backlog`](examples/game-backlog).
 
-1. Copy a file in `packages/ui/src/styles/themes`, and change the selector and values. For a palette,
-   add a second rule with `[data-palette="..."]` that sets only what changes.
-2. List it in `packages/ui/src/themes.ts`. For a theme, also import it in `src/styles/index.css` and
-   add its fonts to `src/styles/fonts`.
+## Project status
 
-The tests then check that it sets every token and that its contrast meets WCAG AA.
+Loadout UI is in active development. Until 1.0.0:
 
-## Release a version
+- A new middle number, such as 0.4.0, can contain breaking changes.
+- A new last number, such as 0.3.1, contains only fixes.
 
-1. Raise `version` in `packages/ui/package.json`, and merge that to `main`. Until 1.0, raise the middle
-   number for new components or a change that breaks existing code, and the last number for fixes.
-2. On an up-to-date `main`, run `npm login`, then `pnpm publish` in `packages/ui`. It builds first.
+From 1.0.0 on, releases will follow [semantic versioning](https://semver.org).
 
-A published version can't be replaced, so a mistake needs a new version.
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. Please
+[open an issue](https://github.com/sipodev/loadout-ui/issues) before you start on a larger change.
+[CONTRIBUTING.md](CONTRIBUTING.md) explains how to set up the project and add a component or theme.
+
+## License
+
+[MIT](LICENSE)

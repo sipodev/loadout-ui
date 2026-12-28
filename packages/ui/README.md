@@ -1,18 +1,23 @@
 # Loadout UI
 
-Accessible React components with three themes: Basic, Retro game and Terminal. Each theme has five
-palettes. Built on [Base UI](https://base-ui.com) and [Tailwind CSS](https://tailwindcss.com).
+Accessible React components that change their whole look with one attribute. Loadout UI comes with three
+themes (Basic, Retro game and Terminal) and five palettes for each. It is built on
+[Base UI](https://base-ui.com) and [Tailwind CSS](https://tailwindcss.com).
 
-See every component, with examples, at [loadout-ui.web.app](https://loadout-ui.web.app).
+[Documentation](https://loadout-ui.web.app) | [GitHub](https://github.com/sipodev/loadout-ui)
 
-This is an early version, so names and props may still change between releases.
+![The same app in the Basic, Retro game and Terminal themes](https://loadout-ui.web.app/themes.png)
 
-## Install
+> **Loadout UI is an open demo.** It is published so that you can try it and share feedback. Component
+> names, props and styles can change in any release before the full release, 1.0.0. If you use it in a
+> project, install an exact version.
 
-You need React 19 and Tailwind CSS 4.
+## Installation
+
+Loadout UI requires React 19 and Tailwind CSS 4.
 
 ```sh
-npm install loadoutui
+npm install --save-exact loadoutui
 ```
 
 Import the styles in your main CSS file, after Tailwind:
@@ -23,13 +28,13 @@ Import the styles in your main CSS file, after Tailwind:
 @import "loadoutui/fonts/basic.css";
 ```
 
-Then give the page the theme's colours and font:
+Apply the theme's colours and font to the page:
 
 ```html
 <body class="bg-background font-body text-foreground"></body>
 ```
 
-## Use
+## Usage
 
 ```tsx
 import { Button, Field, Input } from "loadoutui";
@@ -46,10 +51,10 @@ export function ProjectName() {
 }
 ```
 
-Components: Button, Card, Checkbox, Dialog, Field, Form, Heading, Input, Label, Menu, RadioGroup, Select,
+The components are Button, Card, Checkbox, Dialog, Field, Form, Heading, Input, Label, Menu, RadioGroup, Select,
 Switch, Tabs, Textarea, Toast and Tooltip.
 
-## Pick a look
+## Themes
 
 Set the theme and palette on the page, and import that theme's fonts, such as
 `loadoutui/fonts/retro.css`.
@@ -85,7 +90,7 @@ export function ThemePicker() {
 
 Call `restoreLook()` before your first render to bring the saved look back.
 
-## Show a message
+## Messages
 
 Put one `<Toaster />` in your app, near the root. Then call `showToast` from anywhere:
 
@@ -95,7 +100,7 @@ import { showToast } from "loadoutui";
 showToast({ type: "success", title: "Project saved" });
 ```
 
-## Forms with your own rules
+## Advanced forms
 
 `Form` uses the browser's own validation. For your own rules and messages, `loadoutui/hook-form`
 connects the fields to [React Hook Form](https://react-hook-form.com), which you install yourself:
@@ -126,6 +131,6 @@ Some controls need a helper from `loadoutui/hook-form`: spread `selectProps(fiel
 `checkboxProps(field)` on a Checkbox, `radioGroupProps(field)` on a RadioGroup and `switchProps(field)`
 on a Switch.
 
-## Licence
+## License
 
 MIT

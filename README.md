@@ -72,7 +72,7 @@ To change the look, set the theme and palette on the page and import that theme'
 <html data-theme="retro" data-palette="handheld"></html>
 ```
 
-The [package README](packages/ui/README.md) covers theme pickers, messages and advanced forms.
+The [package README](packages/ui/README.md) covers theme pickers, messages and form validation.
 
 ## Components
 

@@ -50,9 +50,12 @@ export function FormPage() {
       />
       <Section title="More complex forms">
         <Text>
-          For your own messages, rules between fields, rows people can add, or several steps, use an{" "}
-          <Link to="/components/advanced-form" className="focus-ring underline underline-offset-4">
-            advanced form
+          For your own messages, rules between fields, rows people can add, or several steps, see{" "}
+          <Link
+            to="/components/form-validation"
+            className="focus-ring underline underline-offset-4"
+          >
+            Form validation
           </Link>
           . For a single extra rule, give a Field a <InlineCode>validate</InlineCode> function.
         </Text>

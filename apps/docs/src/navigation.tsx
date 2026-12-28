@@ -1,0 +1,225 @@
+import type { ReactElement } from "react";
+
+import { FormValidationPage } from "./pages/form-validation";
+import { ButtonPage } from "./pages/button";
+import { DialogPage } from "./pages/dialog";
+import { FieldPage } from "./pages/field";
+import { FormPage } from "./pages/form";
+import { HeadingPage } from "./pages/heading";
+import { InputPage } from "./pages/input";
+import { TabsPage } from "./pages/tabs";
+import { TextareaPage } from "./pages/textarea";
+import { CardPage } from "./pages/card";
+import { CheckboxPage } from "./pages/checkbox";
+import { SelectPage } from "./pages/select";
+import { MenuPage } from "./pages/menu";
+import { RadioGroupPage } from "./pages/radio-group";
+import { SwitchPage } from "./pages/switch";
+import { ToastPage } from "./pages/toast";
+import { TooltipPage } from "./pages/tooltip";
+import { GettingStartedPage } from "./pages/getting-started";
+import { ThemingPage } from "./pages/theming";
+
+/** A page of the site, and what the search knows about it. */
+export interface DocsPage {
+  path: string;
+  title: string;
+  /** The page's own introduction. */
+  description: string;
+  /** Other words people may search for. */
+  keywords: string;
+  /** The page's headings, without the ones many pages share. */
+  headings: readonly string[];
+  element: ReactElement;
+}
+
+export const sections: readonly { title: string; pages: readonly DocsPage[] }[] = [
+  {
+    title: "Guides",
+    pages: [
+      {
+        path: "/",
+        title: "Getting started",
+        description:
+          "React components with three themes and five palettes each. Pick a look at the top of the page to see everything change.",
+        keywords: "install setup npm styles fonts",
+        headings: ["What you need", "Add the styles", "Use a component"],
+        element: <GettingStartedPage />,
+      },
+      {
+        path: "/theming",
+        title: "Theming",
+        description: "Attributes on the html element choose the look. Components stay the same.",
+        keywords: "dark mode light colours colors palette css tokens variables",
+        headings: [
+          "Choose a theme and palette",
+          "All looks",
+          "Let people pick a look",
+          "Ship only the themes you use",
+          "Use the theme in your own code",
+          "Make your own theme",
+        ],
+        element: <ThemingPage />,
+      },
+    ],
+  },
+  {
+    title: "Basic",
+    pages: [
+      {
+        path: "/components/button",
+        title: "Button",
+        description: "Starts an action, such as saving a form or opening a dialog.",
+        keywords: "action click link",
+        headings: ["Variants", "Sizes", "Loading", "Disabled", "As a link"],
+        element: <ButtonPage />,
+      },
+      {
+        path: "/components/card",
+        title: "Card",
+        description: "Groups related content and the actions for it.",
+        keywords: "panel box container",
+        headings: ["With a form"],
+        element: <CardPage />,
+      },
+      {
+        path: "/components/checkbox",
+        title: "Checkbox",
+        description: "Turns one option on or off, or picks several from a list.",
+        keywords: "tick multiple",
+        headings: ["Mixed", "Error"],
+        element: <CheckboxPage />,
+      },
+      {
+        path: "/components/dialog",
+        title: "Dialog",
+        description: "Asks a question or shows a short form on top of the page.",
+        keywords: "modal popup window overlay",
+        headings: ["Confirm", "With a form"],
+        element: <DialogPage />,
+      },
+      {
+        path: "/components/field",
+        title: "Field",
+        description:
+          "Gives a control its label, help and error, and connects them for screen readers.",
+        keywords: "label error help description",
+        headings: ["Label and description", "Error", "Label on its own"],
+        element: <FieldPage />,
+      },
+      {
+        path: "/components/heading",
+        title: "Heading",
+        description: "A heading in the theme's own font.",
+        keywords: "title font",
+        headings: ["Sizes"],
+        element: <HeadingPage />,
+      },
+      {
+        path: "/components/input",
+        title: "Input",
+        description: "A text box for one line, such as a name or an email address.",
+        keywords: "text box",
+        headings: ["Disabled"],
+        element: <InputPage />,
+      },
+      {
+        path: "/components/menu",
+        title: "Menu",
+        description: "A list of actions that opens from a button.",
+        keywords: "dropdown actions context",
+        headings: ["Actions", "Options to tick"],
+        element: <MenuPage />,
+      },
+      {
+        path: "/components/radio-group",
+        title: "Radio group",
+        description:
+          "Picks one option from a few that are all visible. For more than about five, use a Select.",
+        keywords: "options choice",
+        headings: ["In a row"],
+        element: <RadioGroupPage />,
+      },
+      {
+        path: "/components/select",
+        title: "Select",
+        description: "Picks one option from a list.",
+        keywords: "dropdown picker combobox options",
+        headings: ["Controlled"],
+        element: <SelectPage />,
+      },
+      {
+        path: "/components/switch",
+        title: "Switch",
+        description: "Turns a setting on or off right away.",
+        keywords: "toggle on off",
+        headings: ["With a description"],
+        element: <SwitchPage />,
+      },
+      {
+        path: "/components/tabs",
+        title: "Tabs",
+        description: "Switches between views of the same thing without leaving the page.",
+        keywords: "views panels",
+        headings: [],
+        element: <TabsPage />,
+      },
+      {
+        path: "/components/textarea",
+        title: "Textarea",
+        description: "A text box for several lines, such as a note or a description.",
+        keywords: "text box multiline note",
+        headings: [],
+        element: <TextareaPage />,
+      },
+      {
+        path: "/components/toast",
+        title: "Toast",
+        description: "A short message in the corner that says what just happened.",
+        keywords: "notification message snackbar alert",
+        headings: ["Set up", "Success and error", "With an action", "Progress"],
+        element: <ToastPage />,
+      },
+      {
+        path: "/components/tooltip",
+        title: "Tooltip",
+        description: "A short hint for a control, on hover and keyboard focus.",
+        keywords: "hint hover popup",
+        headings: ["On an icon button"],
+        element: <TooltipPage />,
+      },
+    ],
+  },
+  {
+    title: "Forms",
+    pages: [
+      {
+        path: "/components/form",
+        title: "Form",
+        description:
+          "Collects the values of its fields, checks them, and moves focus to the first problem.",
+        keywords: "submit required",
+        headings: ["Contact form", "Errors from the server", "More complex forms"],
+        element: <FormPage />,
+      },
+      {
+        path: "/components/form-validation",
+        title: "Form validation",
+        description:
+          "For forms with their own rules and messages. React Hook Form handles the values, and Zod describes what is valid.",
+        keywords: "react hook form zod schema rules errors",
+        headings: [
+          "Install",
+          "Sign-up",
+          "Rows people can add",
+          "Several steps",
+          "HookForm",
+          "HookFormField props",
+        ],
+        element: <FormValidationPage />,
+      },
+    ],
+  },
+];
+
+export const pages = sections.flatMap((section) => section.pages);

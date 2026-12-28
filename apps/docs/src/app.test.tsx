@@ -1,9 +1,11 @@
 import axe from "axe-core";
 import { beforeEach, expect, it, vi } from "vitest";
+import { userEvent } from "vitest/browser";
 import { MemoryRouter } from "react-router";
 import { render } from "vitest-browser-react";
 
-import { App, pages } from "./app";
+import { App } from "./app";
+import { pages } from "./navigation";
 import "./styles.css";
 
 beforeEach(() => {
@@ -94,4 +96,52 @@ it("copies an example's code", async () => {
     .element(screen.getByRole("alert").getByText("The code wasn't copied"))
     .toBeInTheDocument();
   writeText.mockRestore();
+});
+
+it.each(pages)("the search knows what is on $title", async (page) => {
+  const screen = await open(page.path);
+  await expect
+    .element(screen.getByRole("heading", { level: 1, name: page.title, exact: true }))
+    .toBeVisible();
+  const main = screen.getByRole("main").element();
+  expect(main.querySelector("h1 + p")?.textContent).toBe(page.description);
+  const headings = [...main.querySelectorAll("section[id] > h2")].map((h2) => h2.textContent);
+  expect(headings.filter((title) => title !== "Props" && title !== "Basic")).toEqual(page.headings);
+});
+
+it("finds a page with the keyboard", async () => {
+  const screen = await open("/");
+  await userEvent.keyboard("{Control>}k{/Control}");
+  const input = screen.getByRole("combobox", { name: "Search the documentation" });
+  await expect.element(input).toHaveFocus();
+  await expect.element(screen.getByText("Recommended")).toBeVisible();
+  await expect.element(screen.getByText("Recently viewed")).not.toBeInTheDocument();
+  const { violations } = await axe.run(document);
+  expect(violations).toEqual([]);
+
+  await userEvent.keyboard("modal{Enter}");
+  await expect.element(screen.getByRole("heading", { level: 1, name: "Dialog" })).toBeVisible();
+  await expect.element(screen.getByRole("dialog")).not.toBeInTheDocument();
+  await expect.element(screen.getByRole("heading", { level: 1 })).toHaveFocus();
+
+  await userEvent.keyboard("/");
+  const recent = screen.getByRole("group", { name: "Recently viewed" });
+  await expect.element(recent.getByRole("option", { name: /^Getting started/ })).toBeVisible();
+  await expect.element(input).toHaveValue("");
+  await userEvent.keyboard("{Escape}");
+  await expect.element(screen.getByRole("heading", { level: 1 })).toHaveFocus();
+});
+
+it("opens a heading, and helps when nothing matches", async () => {
+  const screen = await open("/");
+  await screen.getByRole("button", { name: "Search", exact: true }).click();
+  await userEvent.keyboard("zzz");
+  await expect.element(screen.getByText(/Nothing found for “zzz”/)).toBeVisible();
+  await expect.element(screen.getByRole("group", { name: "Recommended" })).toBeVisible();
+
+  await screen.getByRole("combobox", { name: "Search the documentation" }).fill("button loading");
+  await screen.getByRole("option", { name: /^Loading/ }).click();
+  await expect.element(screen.getByRole("heading", { name: "Loading" })).toBeInViewport();
+  await expect.element(screen.getByRole("heading", { name: "Loading" })).toHaveFocus();
+  expect(window.scrollY).toBeGreaterThan(0);
 });

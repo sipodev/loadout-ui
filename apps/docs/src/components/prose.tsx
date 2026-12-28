@@ -12,17 +12,26 @@ export function Page({
 }) {
   return (
     <article className="max-w-3xl">
-      <Heading level={1}>{title}</Heading>
+      {/* The search moves focus to a heading, which needs a tabIndex for that. */}
+      <Heading level={1} tabIndex={-1} className="outline-hidden">
+        {title}
+      </Heading>
       <p className="mt-3 max-w-prose text-lg text-muted-foreground">{intro}</p>
       {children}
     </article>
   );
 }
 
+/** The id of a heading, for links to it. */
+export const headingId = (title: string) => title.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-");
+
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="mt-12 flex flex-col gap-4">
-      <Heading level={2} size="md">
+    <section
+      id={headingId(title)}
+      className="mt-12 flex scroll-mt-28 sm:scroll-mt-20 flex-col gap-4"
+    >
+      <Heading level={2} size="md" tabIndex={-1} className="outline-hidden">
         {title}
       </Heading>
       {children}

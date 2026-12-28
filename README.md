@@ -30,9 +30,12 @@ it to the new version to try that out.
 ## The docs site online
 
 The docs site is on Firebase Hosting, in the project named in `.firebaserc`. Every merge to `main` updates
-it, and every pull request gets its own preview link. GitHub signs in with the secret
-`FIREBASE_SERVICE_ACCOUNT_LOADOUT_UI`. To make a new one, run
-`pnpm dlx firebase-tools init hosting:github` and keep the workflow files that are already here.
+it, and every pull request gets its own preview link.
+
+GitHub signs in as the service account `github-deploy`, with its key in the secret
+`FIREBASE_SERVICE_ACCOUNT_LOADOUT_UI`. To replace the key, create a new JSON key under
+[Service accounts](https://console.cloud.google.com/iam-admin/serviceaccounts?project=loadout-ui), paste it
+into the secret, and delete the old key.
 
 ## How theming works
 

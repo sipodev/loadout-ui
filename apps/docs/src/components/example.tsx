@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 
-import { CodeBlock, Section, Text } from "./prose";
+import { CodeBlock } from "./code-block";
+import { Section, Text } from "./prose";
 
 interface ExampleProps {
   title: string;

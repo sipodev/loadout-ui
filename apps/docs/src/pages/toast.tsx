@@ -1,5 +1,6 @@
 import { Example } from "../components/example";
-import { CodeBlock, InlineCode, Page, Section, Text } from "../components/prose";
+import { CodeBlock } from "../components/code-block";
+import { InlineCode, Page, Section, Text } from "../components/prose";
 import { type PropDoc, PropsTable } from "../components/props-table";
 import BasicExample from "../examples/toast/basic";
 import basicSource from "../examples/toast/basic?raw";

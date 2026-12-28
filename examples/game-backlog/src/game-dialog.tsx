@@ -5,7 +5,6 @@ import {
   Dialog,
   DialogClose,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogTitle,
   FormSubmit,
@@ -85,34 +84,5 @@ function GameForm({ game, otherTitles, onSave }: Omit<GameDialogProps, "open" | 
         <FormSubmit>{game ? "Save changes" : "Add game"}</FormSubmit>
       </DialogFooter>
     </HookForm>
-  );
-}
-
-export function RemoveDialog({
-  open,
-  title,
-  onClose,
-  onRemove,
-}: {
-  open: boolean;
-  title: string;
-  onClose: () => void;
-  onRemove: () => void;
-}) {
-  return (
-    <Dialog open={open} onOpenChange={(nextOpen) => !nextOpen && onClose()}>
-      <DialogContent>
-        <DialogTitle>Remove this game?</DialogTitle>
-        <DialogDescription>
-          {title} and its notes will be removed from your list. This can't be undone.
-        </DialogDescription>
-        <DialogFooter>
-          <DialogClose render={<Button variant="secondary" />}>Cancel</DialogClose>
-          <Button variant="destructive" onClick={onRemove}>
-            Remove game
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
   );
 }

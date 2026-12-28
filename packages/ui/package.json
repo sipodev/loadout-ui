@@ -13,6 +13,7 @@
     "retro",
     "terminal"
   ],
+  "homepage": "https://loadout-ui.web.app",
   "license": "MIT",
   "type": "module",
   "files": [

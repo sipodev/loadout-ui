@@ -3,6 +3,8 @@
 Accessible React components with three themes: Basic, Retro game and Terminal. Each theme has five
 palettes. Built on [Base UI](https://base-ui.com) and [Tailwind CSS](https://tailwindcss.com).
 
+See every component, with examples, at [loadout-ui.web.app](https://loadout-ui.web.app).
+
 This is an early version, so names and props may still change between releases.
 
 ## Install

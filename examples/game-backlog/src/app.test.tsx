@@ -2,13 +2,14 @@ import axe from "axe-core";
 import { beforeEach, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
-import { restoreLook } from "loadoutui";
+import { closeToast, restoreLook } from "loadoutui";
 import { themes } from "loadoutui/themes";
 
 import { App } from "./app";
 import "./styles.css";
 
 beforeEach(() => {
+  closeToast();
   localStorage.clear();
   Object.assign(document.documentElement, { lang: "en" });
   Object.assign(document.documentElement.dataset, { theme: "retro", palette: "console" });
@@ -33,7 +34,7 @@ it("adds a game with the keyboard and remembers it", async () => {
   await screen.getByRole("textbox", { name: "Title" }).click();
   await userEvent.keyboard("{Enter}");
 
-  await expect.element(screen.getByRole("dialog")).not.toBeInTheDocument();
+  await expect.element(screen.getByRole("dialog", { name: "Add a game" })).not.toBeInTheDocument();
   await expect.element(screen.getByRole("heading", { name: "Copper Skies" })).toBeVisible();
   await expect.element(add).toHaveFocus();
   await screen.unmount();
@@ -44,7 +45,8 @@ it("adds a game with the keyboard and remembers it", async () => {
 
 it("doesn't accept the same game twice", async () => {
   const screen = await render(<App />);
-  await screen.getByRole("button", { name: "Edit Tiny Orbit" }).click();
+  await screen.getByRole("button", { name: "Options for Tiny Orbit" }).click();
+  await screen.getByRole("menuitem", { name: "Edit" }).click();
   const title = screen.getByRole("textbox", { name: "Title" });
   await expect.element(title).toHaveValue("Tiny Orbit");
   await title.fill("lantern keep");
@@ -53,17 +55,34 @@ it("doesn't accept the same game twice", async () => {
   await expect.element(title).toHaveFocus();
 });
 
-it("moves and removes games without losing focus", async () => {
+it("moves and removes games without losing focus, and can undo both", async () => {
   const screen = await render(<App />);
+  const panel = screen.getByRole("tabpanel");
   await screen.getByRole("button", { name: "Mark finished" }).first().click();
-  await expect.element(screen.getByText("Lantern Keep moved to Finished.")).toBeVisible();
-  await expect.element(screen.getByRole("tabpanel")).toHaveFocus();
+  await expect.element(screen.getByText("Lantern Keep moved to Finished")).toBeVisible();
+  await expect.element(panel).toHaveFocus();
+  await screen.getByRole("button", { name: "Undo" }).click();
+  await expect.element(screen.getByRole("heading", { name: "Lantern Keep" })).toBeVisible();
 
-  await screen.getByRole("button", { name: "Remove Tiny Orbit" }).click();
-  await screen.getByRole("button", { name: "Remove game" }).click();
-  await expect.element(screen.getByText(/not playing anything/)).toBeVisible();
-  await expect.element(screen.getByRole("dialog")).not.toBeInTheDocument();
-  await expect.element(screen.getByRole("tabpanel")).toHaveFocus();
+  await screen.getByRole("button", { name: "Options for Lantern Keep" }).click();
+  await screen.getByRole("menuitem", { name: "Remove" }).click();
+  await expect.element(screen.getByRole("menu")).not.toBeInTheDocument();
+  await expect.element(panel).toHaveFocus();
+  await expect.element(screen.getByRole("tab", { name: "Playing (1)" })).toBeVisible();
+
+  await screen.getByRole("button", { name: "Undo" }).click();
+  await expect.element(panel.getByRole("heading").first()).toHaveTextContent("Lantern Keep");
+});
+
+it("gives focus back to the options button after editing", async () => {
+  const screen = await render(<App />);
+  const options = screen.getByRole("button", { name: "Options for Tiny Orbit" });
+  await options.click();
+  await screen.getByRole("menuitem", { name: "Edit" }).click();
+  await expect.element(screen.getByRole("textbox", { name: "Title" })).toHaveFocus();
+  await userEvent.keyboard("{Escape}");
+  await expect.element(screen.getByRole("dialog", { name: "Edit game" })).not.toBeInTheDocument();
+  await expect.element(options).toHaveFocus();
 });
 
 it.each(themes.map(({ id }) => id))("has no accessibility problems in %s", async (theme) => {

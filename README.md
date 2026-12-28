@@ -4,8 +4,8 @@ React components with multiple themes, built on [Base UI](https://base-ui.com) a
 [Tailwind CSS](https://tailwindcss.com). It ships three themes (Basic, Retro game and Terminal) with
 five palettes each.
 
-The npm package is `loadoutui`. Its [README](packages/ui/README.md) covers how to use it, and the docs
-site shows every component.
+The npm package is `loadoutui`. Its [README](packages/ui/README.md) covers how to use it, and the [docs
+site](https://loadout-ui.web.app) shows every component.
 
 ## Work on it
 

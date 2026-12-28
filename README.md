@@ -32,7 +32,7 @@ it to the new version to try that out.
 The docs site is on Firebase Hosting, in the project named in `.firebaserc`. Every merge to `main` updates
 it, and every pull request gets its own preview link. GitHub signs in with the secret
 `FIREBASE_SERVICE_ACCOUNT_LOADOUT_UI`. To make a new one, run
-`npx firebase-tools init hosting:github` and keep the workflow files that are already here.
+`pnpm dlx firebase-tools init hosting:github` and keep the workflow files that are already here.
 
 ## How theming works
 

@@ -2,6 +2,7 @@ import axe from "axe-core";
 import { beforeEach, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
+import { restoreLook } from "loadoutui";
 import { themes } from "loadoutui/themes";
 
 import { App } from "./app";
@@ -71,4 +72,19 @@ it.each(themes.map(({ id }) => id))("has no accessibility problems in %s", async
   const screen = await render(<App />);
   await expect.element(screen.getByRole("heading", { level: 1 })).toBeVisible();
   expect((await axe.run(document)).violations).toEqual([]);
+});
+
+it("changes and remembers the look", async () => {
+  const screen = await render(<App />);
+  await screen.getByRole("combobox", { name: "Theme" }).click();
+  await screen.getByRole("option", { name: "Terminal" }).click();
+  await screen.getByRole("combobox", { name: "Palette" }).click();
+  await screen.getByRole("option", { name: "Plasma" }).click();
+  await expect
+    .element(screen.getByRole("combobox", { name: "Palette" }))
+    .toHaveTextContent("Plasma");
+
+  Object.assign(document.documentElement.dataset, { theme: "basic", palette: "blue" });
+  restoreLook({ theme: "retro" });
+  expect(document.documentElement.dataset).toMatchObject({ theme: "terminal", palette: "plasma" });
 });

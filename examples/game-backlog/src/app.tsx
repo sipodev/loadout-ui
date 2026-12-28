@@ -7,6 +7,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
+  Heading,
   Tab,
   Tabs,
   TabsList,
@@ -56,9 +57,7 @@ export function App() {
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-8 px-4 py-8 sm:px-6">
       <header className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="font-display text-3xl font-(weight:--ui-display-weight) tracking-(--ui-display-tracking)">
-          Game backlog
-        </h1>
+        <Heading level={1}>Game backlog</Heading>
         <LookPicker />
       </header>
       <main>

@@ -8,13 +8,20 @@ import {
   CardHeader,
   CardTitle,
   Heading,
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuSeparator,
+  MenuTrigger,
+  showToast,
   Tab,
   Tabs,
   TabsList,
   TabsPanel,
+  Toaster,
 } from "loadoutui";
 
-import { GameDialog, RemoveDialog } from "./game-dialog";
+import { GameDialog } from "./game-dialog";
 import { type Game, platforms, type Status, statuses, useGames } from "./games";
 import { LookPicker } from "./look-picker";
 
@@ -37,21 +44,33 @@ const labelOf = <Value extends string>(
 ) => items.find((item) => item.value === value)?.label ?? value;
 
 export function App() {
-  const { games, add, update, remove } = useGames();
+  const { games, add, update, remove, restore } = useGames();
   const [tab, setTab] = useState<Status>("playing");
-  const [message, setMessage] = useState("");
   // The game stays set while its dialog fades out, so the text doesn't change on the way.
-  const [dialog, setDialog] = useState<{ kind: "edit" | "remove"; open: boolean; game?: Game }>({
-    kind: "edit",
-    open: false,
-  });
+  const [dialog, setDialog] = useState<{ open: boolean; game?: Game }>({ open: false });
   const panel = useRef<HTMLDivElement>(null);
   const close = () => setDialog((current) => ({ ...current, open: false }));
 
-  function leaveList(text: string) {
-    setMessage(text);
-    // The card with the focused button is about to go, so focus the list it was on.
-    panel.current?.focus();
+  // The card with the focused button is about to go, so focus the list it was on.
+  const focusList = () => panel.current?.focus();
+
+  function moveTo(game: Game, status: Status) {
+    update(game.id, { status });
+    showToast({
+      title: `${game.title} moved to ${labelOf(statuses, status)}`,
+      action: { label: "Undo", onClick: () => update(game.id, { status: game.status }) },
+    });
+    focusList();
+  }
+
+  function removeGame(game: Game) {
+    const index = games.indexOf(game);
+    remove(game.id);
+    showToast({
+      title: `${game.title} removed`,
+      action: { label: "Undo", onClick: () => restore(game, index) },
+    });
+    focusList();
   }
 
   return (
@@ -70,9 +89,8 @@ export function App() {
                 </Tab>
               ))}
             </TabsList>
-            <Button onClick={() => setDialog({ kind: "edit", open: true })}>Add game</Button>
+            <Button onClick={() => setDialog({ open: true })}>Add game</Button>
           </div>
-          <output className="min-h-6 text-sm text-muted-foreground">{message}</output>
           {statuses.map(({ value }) => {
             const list = games.filter((game) => game.status === value);
             const move = moves[value];
@@ -94,27 +112,34 @@ export function App() {
                           {game.notes || <span className="text-muted-foreground">No notes</span>}
                         </CardContent>
                         <CardFooter>
-                          <Button
-                            variant="ghost"
-                            aria-label={`Remove ${game.title}`}
-                            onClick={() => setDialog({ kind: "remove", open: true, game })}
-                          >
-                            Remove
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            aria-label={`Edit ${game.title}`}
-                            onClick={() => setDialog({ kind: "edit", open: true, game })}
-                          >
-                            Edit
-                          </Button>
-                          <Button
-                            variant="secondary"
-                            onClick={() => {
-                              update(game.id, { status: move.to });
-                              leaveList(`${game.title} moved to ${labelOf(statuses, move.to)}.`);
-                            }}
-                          >
+                          <Menu>
+                            <MenuTrigger
+                              render={<Button variant="ghost" />}
+                              aria-label={`Options for ${game.title}`}
+                            >
+                              Options
+                            </MenuTrigger>
+                            <MenuContent>
+                              <MenuItem onClick={() => setDialog({ open: true, game })}>
+                                Edit
+                              </MenuItem>
+                              {statuses
+                                .filter((status) => status.value !== value)
+                                .map((status) => (
+                                  <MenuItem
+                                    key={status.value}
+                                    onClick={() => moveTo(game, status.value)}
+                                  >
+                                    Move to {status.label}
+                                  </MenuItem>
+                                ))}
+                              <MenuSeparator />
+                              <MenuItem destructive onClick={() => removeGame(game)}>
+                                Remove
+                              </MenuItem>
+                            </MenuContent>
+                          </Menu>
+                          <Button variant="secondary" onClick={() => moveTo(game, move.to)}>
                             {move.label}
                           </Button>
                         </CardFooter>
@@ -129,29 +154,22 @@ export function App() {
       </main>
 
       <GameDialog
-        open={dialog.open && dialog.kind === "edit"}
+        open={dialog.open}
         onClose={close}
         game={dialog.game}
         otherTitles={games.filter(({ id }) => id !== dialog.game?.id).map(({ title }) => title)}
         onSave={(details) => {
           if (dialog.game) update(dialog.game.id, details);
           else add(details);
-          setMessage(`${details.title} saved to ${labelOf(statuses, details.status)}.`);
+          showToast({
+            type: "success",
+            title: `${details.title} saved to ${labelOf(statuses, details.status)}`,
+          });
           setTab(details.status);
           close();
         }}
       />
-      <RemoveDialog
-        open={dialog.open && dialog.kind === "remove"}
-        title={dialog.game?.title ?? ""}
-        onClose={close}
-        onRemove={() => {
-          if (!dialog.game) return;
-          remove(dialog.game.id);
-          leaveList(`${dialog.game.title} removed.`);
-          close();
-        }}
-      />
+      <Toaster />
     </div>
   );
 }

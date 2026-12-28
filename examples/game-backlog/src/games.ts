@@ -93,5 +93,8 @@ export function useGames() {
         current.map((game) => (game.id === id ? { ...game, ...details } : game)),
       ),
     remove: (id: string) => setGames((current) => current.filter((game) => game.id !== id)),
+    /** Puts a removed game back where it was in the list. */
+    restore: (game: Game, index: number) =>
+      setGames((current) => current.toSpliced(index, 0, game)),
   };
 }

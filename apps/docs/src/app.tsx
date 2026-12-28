@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Toaster } from "loadoutui";
 import { NavLink, Route, Routes, useLocation } from "react-router";
 
 import { LookPicker } from "./components/look-picker";
@@ -14,6 +15,11 @@ import { TextareaPage } from "./pages/textarea";
 import { CardPage } from "./pages/card";
 import { CheckboxPage } from "./pages/checkbox";
 import { SelectPage } from "./pages/select";
+import { MenuPage } from "./pages/menu";
+import { RadioGroupPage } from "./pages/radio-group";
+import { SwitchPage } from "./pages/switch";
+import { ToastPage } from "./pages/toast";
+import { TooltipPage } from "./pages/tooltip";
 import { GettingStartedPage } from "./pages/getting-started";
 import { NotFoundPage } from "./pages/not-found";
 import { ThemingPage } from "./pages/theming";
@@ -36,9 +42,14 @@ const sections = [
       { path: "/components/field", title: "Field", element: <FieldPage /> },
       { path: "/components/heading", title: "Heading", element: <HeadingPage /> },
       { path: "/components/input", title: "Input", element: <InputPage /> },
+      { path: "/components/menu", title: "Menu", element: <MenuPage /> },
+      { path: "/components/radio-group", title: "Radio group", element: <RadioGroupPage /> },
       { path: "/components/select", title: "Select", element: <SelectPage /> },
+      { path: "/components/switch", title: "Switch", element: <SwitchPage /> },
       { path: "/components/tabs", title: "Tabs", element: <TabsPage /> },
       { path: "/components/textarea", title: "Textarea", element: <TextareaPage /> },
+      { path: "/components/toast", title: "Toast", element: <ToastPage /> },
+      { path: "/components/tooltip", title: "Tooltip", element: <TooltipPage /> },
     ],
   },
   {
@@ -117,6 +128,7 @@ export function App() {
           </Routes>
         </main>
       </div>
+      <Toaster />
     </>
   );
 }

@@ -64,7 +64,7 @@ The tests then check that it sets every token and that its contrast meets WCAG A
 ## Release a version
 
 1. Raise `version` in `packages/ui/package.json`, and merge that to `main`. Until 1.0, raise the middle
-   number for a change that breaks existing code, and the last number for anything else.
+   number for new components or a change that breaks existing code, and the last number for fixes.
 2. On an up-to-date `main`, run `npm login`, then `pnpm publish` in `packages/ui`. It builds first.
 
 A published version can't be replaced, so a mistake needs a new version.

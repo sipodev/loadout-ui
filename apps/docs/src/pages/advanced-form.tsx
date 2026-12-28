@@ -19,7 +19,7 @@ const fieldProps: PropDoc[] = [
     name: "children",
     type: "(field) => ReactNode",
     description:
-      "Renders the control. Spread the field on Input and Textarea, selectProps(field) on Select, and checkboxProps(field) on Checkbox.",
+      "Renders the control. Spread the field on Input and Textarea. Select, Checkbox, RadioGroup and Switch each have a helper, such as selectProps(field).",
   },
   {
     name: "label, description, disabled, className",

@@ -4,6 +4,7 @@ import { Select as BaseSelect } from "@base-ui/react/select";
 import { cn } from "../../lib/cn";
 import { controlBox } from "../../lib/control-box";
 import { CheckIcon, ChevronDownIcon } from "../../lib/icons";
+import { listPopup, listPopupItem } from "../../lib/popup";
 
 export interface SelectItem<Value extends string = string> {
   value: Value;
@@ -72,19 +73,14 @@ export function Select<Value extends string = string>({
       </BaseSelect.Trigger>
       <BaseSelect.Portal>
         <BaseSelect.Positioner sideOffset={4} alignItemWithTrigger={false} className="z-50">
-          <BaseSelect.Popup
-            className={cn(
-              "max-h-(--available-height) min-w-(--anchor-width) overflow-y-auto border-theme border-solid rounded-theme border-border bg-surface p-1 font-body text-surface-foreground shadow-theme outline-hidden",
-              "transition-opacity duration-(--ui-motion-duration) data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none",
-            )}
-          >
+          <BaseSelect.Popup className={cn(listPopup, "min-w-(--anchor-width)")}>
             <BaseSelect.List>
               {items.map((item) => (
                 <BaseSelect.Item
                   key={item.value}
                   value={item.value}
                   disabled={item.disabled}
-                  className="flex min-h-9 cursor-pointer items-center justify-between gap-4 rounded-theme-sm px-2 text-base outline-hidden select-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-highlighted:bg-muted"
+                  className={listPopupItem}
                 >
                   <BaseSelect.ItemText>{item.label}</BaseSelect.ItemText>
                   <span className="size-4 shrink-0">

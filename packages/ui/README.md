@@ -44,7 +44,8 @@ export function ProjectName() {
 }
 ```
 
-Components: Button, Card, Checkbox, Dialog, Field, Form, Heading, Input, Label, Select, Tabs and Textarea.
+Components: Button, Card, Checkbox, Dialog, Field, Form, Heading, Input, Label, Menu, RadioGroup, Select,
+Switch, Tabs, Textarea, Toast and Tooltip.
 
 ## Pick a look
 
@@ -82,6 +83,16 @@ export function ThemePicker() {
 
 Call `restoreLook()` before your first render to bring the saved look back.
 
+## Show a message
+
+Put one `<Toaster />` in your app, near the root. Then call `showToast` from anywhere:
+
+```tsx
+import { showToast } from "loadoutui";
+
+showToast({ type: "success", title: "Project saved" });
+```
+
 ## Forms with your own rules
 
 `Form` uses the browser's own validation. For your own rules and messages, `loadoutui/hook-form`
@@ -109,8 +120,9 @@ export function NameForm() {
 }
 ```
 
-Spread `selectProps(field)` on a Select and `checkboxProps(field)` on a Checkbox. Both come from
-`loadoutui/hook-form`.
+Some controls need a helper from `loadoutui/hook-form`: spread `selectProps(field)` on a Select,
+`checkboxProps(field)` on a Checkbox, `radioGroupProps(field)` on a RadioGroup and `switchProps(field)`
+on a Switch.
 
 ## Licence
 

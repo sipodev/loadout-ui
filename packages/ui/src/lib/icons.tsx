@@ -37,6 +37,14 @@ export function CloseIcon(props: ComponentProps<"svg">) {
   );
 }
 
+export function AlertIcon(props: ComponentProps<"svg">) {
+  return (
+    <Icon {...props}>
+      <path d="M8 2v7.5M8 12v2" />
+    </Icon>
+  );
+}
+
 export function ChevronDownIcon(props: ComponentProps<"svg">) {
   return (
     <Icon {...props}>

@@ -1,6 +1,6 @@
 {
   "name": "loadoutui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Accessible React components with basic, retro game and terminal themes, built on Base UI and Tailwind CSS.",
   "keywords": [
     "react",

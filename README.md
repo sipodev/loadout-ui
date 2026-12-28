@@ -27,6 +27,13 @@ pnpm check    # everything CI runs: formatting, lint, build, types and tests
 Start the example with `pnpm --filter game-backlog dev`, at http://localhost:5174. After a release, move
 it to the new version to try that out.
 
+## The docs site online
+
+The docs site is on Firebase Hosting, in the project named in `.firebaserc`. Every merge to `main` updates
+it, and every pull request gets its own preview link. GitHub signs in with the secret
+`FIREBASE_SERVICE_ACCOUNT_LOADOUT_UI`. To make a new one, run
+`npx firebase-tools init hosting:github` and keep the workflow files that are already here.
+
 ## How theming works
 
 Each theme is one CSS file in `packages/ui/src/styles/themes`, and every theme sets the same `--ui-*`

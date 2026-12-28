@@ -13,7 +13,7 @@ import {
   Select,
   Textarea,
 } from "loadoutui";
-import { HookForm, HookFormField } from "loadoutui/hook-form";
+import { checkboxProps, HookForm, HookFormField, selectProps } from "loadoutui/hook-form";
 import { useForm } from "react-hook-form";
 
 import { type Game, type GameDetails, gameSchema, platforms, statuses } from "./games";
@@ -63,20 +63,10 @@ function GameForm({ game, otherTitles, onSave }: Omit<GameDialogProps, "open" | 
       </HookFormField>
       <div className="grid gap-4 sm:grid-cols-2">
         <HookFormField control={control} name="platform" label="Platform">
-          {({ value, onChange, ref }) => (
-            <Select
-              items={platforms}
-              placeholder="Pick one"
-              value={value ?? null}
-              onValueChange={onChange}
-              ref={ref}
-            />
-          )}
+          {(field) => <Select {...selectProps(field)} items={platforms} placeholder="Pick one" />}
         </HookFormField>
         <HookFormField control={control} name="status" label="List">
-          {({ value, onChange, ref }) => (
-            <Select items={statuses} value={value} onValueChange={onChange} ref={ref} />
-          )}
+          {(field) => <Select {...selectProps(field)} items={statuses} />}
         </HookFormField>
       </div>
       <HookFormField
@@ -88,11 +78,7 @@ function GameForm({ game, otherTitles, onSave }: Omit<GameDialogProps, "open" | 
         {(field) => <Textarea {...field} />}
       </HookFormField>
       <HookFormField control={control} name="coop">
-        {({ value, onChange, ref }) => (
-          <Checkbox checked={value} onCheckedChange={onChange} ref={ref}>
-            I play this with someone
-          </Checkbox>
-        )}
+        {(field) => <Checkbox {...checkboxProps(field)}>I play this with someone</Checkbox>}
       </HookFormField>
       <DialogFooter className="mt-2">
         <DialogClose render={<Button variant="secondary" />}>Cancel</DialogClose>

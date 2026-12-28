@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.34",
-    "loadoutui": "0.1.0",
+    "loadoutui": "0.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.94.0",

@@ -9,7 +9,7 @@
       // Sets the saved look before the first paint. A new visitor gets the retro theme.
       let look = { theme: "retro", palette: "console" };
       try {
-        look = JSON.parse(localStorage.getItem("look")) || look;
+        look = JSON.parse(localStorage.getItem("loadoutui-look")) || look;
       } catch {}
       Object.assign(document.documentElement.dataset, look);
     </script>

@@ -230,14 +230,17 @@ it("supports rows that are added and removed", async () => {
   await expect.poll(() => onSubmit.mock.lastCall).toEqual([{ guests: [{ name: "Grace" }] }]);
 });
 
-it.each(looks)("has no accessibility problems with errors in $theme $palette", async (look) => {
-  applyLook(look);
-  const screen = await render(
-    <main className="bg-background p-4 text-foreground">
-      <ProjectForm onSubmit={() => {}} />
-    </main>,
-  );
-  await screen.getByRole("button", { name: "Create" }).click();
-  await expect.element(screen.getByRole("textbox", { name: "Name" })).toHaveFocus();
-  await expectAccessible(screen.container);
-});
+it.each(looks)(
+  "has no accessibility problems with errors in $theme $palette $mode",
+  async (look) => {
+    applyLook(look);
+    const screen = await render(
+      <main className="bg-background p-4 text-foreground">
+        <ProjectForm onSubmit={() => {}} />
+      </main>,
+    );
+    await screen.getByRole("button", { name: "Create" }).click();
+    await expect.element(screen.getByRole("textbox", { name: "Name" })).toHaveFocus();
+    await expectAccessible(screen.container);
+  },
+);

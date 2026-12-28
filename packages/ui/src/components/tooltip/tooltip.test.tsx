@@ -62,7 +62,7 @@ it("works around the trigger of a menu", async () => {
   await expect.element(screen.getByRole("tooltip")).not.toBeInTheDocument();
 });
 
-it.each(looks)("has no accessibility problems in $theme $palette", async (look) => {
+it.each(looks)("has no accessibility problems in $theme $palette $mode", async (look) => {
   applyLook(look);
   const screen = await render(
     <main className="bg-background p-16 text-foreground">

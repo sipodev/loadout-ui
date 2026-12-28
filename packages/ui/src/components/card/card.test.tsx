@@ -17,7 +17,7 @@ it("lets the title use another heading level", async () => {
   await expect.element(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Second level");
 });
 
-it.each(looks)("has no accessibility problems in $theme $palette", async (look) => {
+it.each(looks)("has no accessibility problems in $theme $palette $mode", async (look) => {
   applyLook(look);
   const screen = await render(
     <main className="bg-background p-4 text-foreground">

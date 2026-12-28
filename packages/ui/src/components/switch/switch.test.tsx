@@ -33,7 +33,7 @@ it("is submitted with a form", async () => {
   expect(new FormData(form).get("reminders")).toBe("on");
 });
 
-it.each(looks)("fits its thumb and is accessible in $theme $palette", async (look) => {
+it.each(looks)("fits its thumb and is accessible in $theme $palette $mode", async (look) => {
   applyLook(look);
   const screen = await render(
     <main className="bg-background p-4 text-foreground">

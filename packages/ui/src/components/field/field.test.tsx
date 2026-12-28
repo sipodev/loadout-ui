@@ -57,7 +57,7 @@ it("focuses the input when its label is clicked", async () => {
   await expect.element(screen.getByRole("textbox")).toHaveFocus();
 });
 
-it.each(looks)("has no accessibility problems in $theme $palette", async (look) => {
+it.each(looks)("has no accessibility problems in $theme $palette $mode", async (look) => {
   applyLook(look);
   const screen = await render(
     <main className="bg-background p-4 text-foreground">

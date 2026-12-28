@@ -109,7 +109,7 @@ it("can be used over an open dialog without closing it", async () => {
   await expect.element(screen.getByText("Edit")).toBeVisible();
 });
 
-it.each(looks)("has no accessibility problems in $theme $palette", async (look) => {
+it.each(looks)("has no accessibility problems in $theme $palette $mode", async (look) => {
   applyLook(look);
   const screen = await render(<Toaster />);
   showToast({

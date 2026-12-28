@@ -70,7 +70,7 @@ describe("Select", () => {
     expect(new FormData(form).get("size")).toBe("xl");
   });
 
-  it.each(looks)("has no accessibility problems open in $theme $palette", async (look) => {
+  it.each(looks)("has no accessibility problems open in $theme $palette $mode", async (look) => {
     applyLook(look);
     const screen = await render(<Select aria-label="Size" items={sizes} defaultValue="s" />);
     await screen.getByRole("combobox").click();

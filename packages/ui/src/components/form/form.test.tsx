@@ -175,16 +175,19 @@ it("works with a form action", async () => {
   await expect.element(save).not.toHaveAttribute("aria-busy");
 });
 
-it.each(looks)("has no accessibility problems with errors in $theme $palette", async (look) => {
-  applyLook(look);
-  const screen = await render(
-    <main className="bg-background p-4 text-foreground">
-      <ContactForm onFormSubmit={() => {}} />
-    </main>,
-  );
-  await screen.getByRole("button", { name: "Send" }).click();
-  await expect
-    .element(screen.getByRole("textbox", { name: "Email" }))
-    .toHaveAttribute("aria-invalid", "true");
-  await expectAccessible(screen.container);
-});
+it.each(looks)(
+  "has no accessibility problems with errors in $theme $palette $mode",
+  async (look) => {
+    applyLook(look);
+    const screen = await render(
+      <main className="bg-background p-4 text-foreground">
+        <ContactForm onFormSubmit={() => {}} />
+      </main>,
+    );
+    await screen.getByRole("button", { name: "Send" }).click();
+    await expect
+      .element(screen.getByRole("textbox", { name: "Email" }))
+      .toHaveAttribute("aria-invalid", "true");
+    await expectAccessible(screen.container);
+  },
+);

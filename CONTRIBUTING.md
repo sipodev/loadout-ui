@@ -34,11 +34,13 @@ Each theme is one CSS file in `packages/ui/src/styles/themes`, and every theme s
 tokens. `core.css` turns those tokens into Tailwind classes such as `bg-primary` and `rounded-theme`.
 Components only use those classes, so they never contain code for a particular theme.
 
-An app picks a look with two attributes:
+An app picks a look with attributes:
 
 ```html
-<html data-theme="retro" data-palette="handheld"></html>
+<html data-theme="retro" data-palette="handheld" data-mode="dark"></html>
 ```
+
+Without `data-mode`, a palette shows its own mode, which `themes.ts` lists.
 
 ## Add a component
 
@@ -57,10 +59,12 @@ yourself.
 
 1. Copy a file in `packages/ui/src/styles/themes`, and change the selector and values. For a palette,
    add a second rule with `[data-palette="..."]` that sets only what changes.
-2. List it in `packages/ui/src/themes.ts`. For a theme, also import it in `src/styles/index.css` and
+2. Give it its other mode in one more rule, with `[data-mode="light"]` or `[data-mode="dark"]` at the end
+   of its selector.
+3. List it in `packages/ui/src/themes.ts` with its own mode. For a theme, also import it in `src/styles/index.css` and
    add its fonts to `src/styles/fonts`.
 
-The tests then check that it sets every token and that its contrast meets WCAG AA.
+The tests then check that it sets every token and that its contrast meets WCAG AA in both modes.
 
 ## For maintainers
 

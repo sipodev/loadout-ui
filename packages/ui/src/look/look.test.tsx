@@ -8,10 +8,10 @@ beforeEach(() => localStorage.clear());
 const { dataset } = document.documentElement;
 
 function Current() {
-  const { theme, palette } = useLook();
+  const { theme, palette, mode } = useLook();
   return (
     <p>
-      {theme} {palette}
+      {theme} {palette} {mode}
     </p>
   );
 }
@@ -23,12 +23,32 @@ it("updates every component that shows the look", async () => {
       <Current />
     </>,
   );
-  await expect.element(screen.getByText("basic blue").first()).toBeVisible();
+  await expect.element(screen.getByText("basic blue light").first()).toBeVisible();
   setLook({ theme: "retro" });
-  await expect.poll(() => screen.getByText("retro console").elements()).toHaveLength(2);
+  await expect.poll(() => screen.getByText("retro console dark").elements()).toHaveLength(2);
   setLook({ theme: "retro", palette: "arcade" });
-  await expect.poll(() => screen.getByText("retro arcade").elements()).toHaveLength(2);
+  await expect.poll(() => screen.getByText("retro arcade dark").elements()).toHaveLength(2);
   expect(dataset).toMatchObject({ theme: "retro", palette: "arcade" });
+});
+
+it("keeps each palette's own mode until someone chooses one", async () => {
+  const screen = await render(<Current />);
+  setLook({ theme: "retro", palette: "handheld" });
+  await expect.element(screen.getByText("retro handheld light")).toBeVisible();
+  expect(dataset.mode).toBeUndefined();
+
+  setLook({ mode: "dark" });
+  await expect.element(screen.getByText("retro handheld dark")).toBeVisible();
+  setLook({ theme: "basic" });
+  await expect.element(screen.getByText("basic blue dark")).toBeVisible();
+
+  delete dataset.mode;
+  restoreLook();
+  expect(dataset).toMatchObject({ theme: "basic", palette: "blue", mode: "dark" });
+
+  localStorage.clear();
+  restoreLook();
+  expect(dataset.mode).toBeUndefined();
 });
 
 it("remembers the look, and uses the fallback only for a new visitor", () => {
@@ -53,7 +73,7 @@ it.each(["not json", "null", '{"theme":"gone","palette":"blue"}'])(
 
 it("follows a change made in another tab", async () => {
   const screen = await render(<Current />);
-  localStorage.setItem("loadoutui-look", '{"theme":"terminal","palette":"dos"}');
+  localStorage.setItem("loadoutui-look", '{"theme":"terminal","palette":"dos","mode":"light"}');
   window.dispatchEvent(new StorageEvent("storage", { key: "loadoutui-look" }));
-  await expect.element(screen.getByText("terminal dos")).toBeVisible();
+  await expect.element(screen.getByText("terminal dos light")).toBeVisible();
 });

@@ -1,4 +1,5 @@
-import { CodeBlock, InlineCode, Page, Section, Text } from "../components/prose";
+import { CodeBlock } from "../components/code-block";
+import { InlineCode, Page, Section, Text } from "../components/prose";
 
 export function GettingStartedPage() {
   return (

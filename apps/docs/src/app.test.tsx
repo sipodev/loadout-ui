@@ -1,5 +1,5 @@
 import axe from "axe-core";
-import { beforeEach, expect, it } from "vitest";
+import { beforeEach, expect, it, vi } from "vitest";
 import { MemoryRouter } from "react-router";
 import { render } from "vitest-browser-react";
 
@@ -70,4 +70,20 @@ it("walks through the form with several steps", async () => {
   await screen.getByRole("option", { name: "One day" }).click();
   await ticket.getByRole("button", { name: "Book ticket" }).click();
   await expect.element(screen.getByText(/Ada is booked/)).toBeVisible();
+});
+
+it("copies an example's code", async () => {
+  const writeText = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue();
+  const screen = await open("/components/switch");
+  await screen.getByRole("button", { name: "Copy Basic code" }).click();
+  await expect.element(screen.getByText("Copied")).toBeInTheDocument();
+  const code = screen.getByRole("region", { name: "Basic code" }).element().textContent;
+  expect(writeText).toHaveBeenCalledExactlyOnceWith(code);
+
+  writeText.mockRejectedValue(new Error("Blocked"));
+  await screen.getByRole("button", { name: "Copy Basic code" }).click();
+  await expect
+    .element(screen.getByRole("alert").getByText("The code wasn't copied"))
+    .toBeInTheDocument();
+  writeText.mockRestore();
 });

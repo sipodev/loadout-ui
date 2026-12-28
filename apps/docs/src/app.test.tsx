@@ -82,6 +82,8 @@ it("copies an example's code", async () => {
 
   writeText.mockRejectedValue(new Error("Blocked"));
   await screen.getByRole("button", { name: "Copy Basic code" }).click();
-  await expect.element(screen.getByRole("alert")).toHaveTextContent(/The code wasn't copied/);
+  await expect
+    .element(screen.getByRole("alert").getByText("The code wasn't copied"))
+    .toBeInTheDocument();
   writeText.mockRestore();
 });

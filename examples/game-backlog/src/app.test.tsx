@@ -13,6 +13,7 @@ beforeEach(() => {
   localStorage.clear();
   Object.assign(document.documentElement, { lang: "en" });
   Object.assign(document.documentElement.dataset, { theme: "retro", palette: "console" });
+  delete document.documentElement.dataset.mode;
   document.body.className = "bg-background font-body text-foreground";
 });
 
@@ -85,8 +86,13 @@ it("gives focus back to the options button after editing", async () => {
   await expect.element(options).toHaveFocus();
 });
 
-it.each(themes.map(({ id }) => id))("has no accessibility problems in %s", async (theme) => {
-  document.documentElement.dataset.theme = theme;
+const looks = themes.flatMap(({ id }) => [
+  { theme: id, mode: "light" },
+  { theme: id, mode: "dark" },
+]);
+
+it.each(looks)("has no accessibility problems in $theme $mode", async (look) => {
+  Object.assign(document.documentElement.dataset, look);
   delete document.documentElement.dataset.palette;
   const screen = await render(<App />);
   await expect.element(screen.getByRole("heading", { level: 1 })).toBeVisible();
@@ -102,8 +108,17 @@ it("changes and remembers the look", async () => {
   await expect
     .element(screen.getByRole("combobox", { name: "Palette" }))
     .toHaveTextContent("Plasma");
+  await screen.getByRole("switch", { name: "Dark mode" }).click();
 
-  Object.assign(document.documentElement.dataset, { theme: "basic", palette: "blue" });
+  Object.assign(document.documentElement.dataset, {
+    theme: "basic",
+    palette: "blue",
+    mode: "dark",
+  });
   restoreLook({ theme: "retro" });
-  expect(document.documentElement.dataset).toMatchObject({ theme: "terminal", palette: "plasma" });
+  expect(document.documentElement.dataset).toMatchObject({
+    theme: "terminal",
+    palette: "plasma",
+    mode: "light",
+  });
 });

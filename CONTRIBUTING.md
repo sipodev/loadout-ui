@@ -6,7 +6,7 @@ behaviour is as useful as code.
 - **Found a bug or have an idea?** [Open an issue](https://github.com/sipodev/loadout-ui/issues). For a
   bug, include the version, the theme and the steps that show it.
 - **Want to change something?** For anything larger than a small fix, open an issue first so we can agree
-  on the approach. Run `pnpm check` before you open a pull request.
+  on the approach. Run `pnpm check` before you open a pull request, and open it against `standby`.
 
 ## Set up
 
@@ -72,10 +72,23 @@ The tests then check that it sets every token and that its contrast meets WCAG A
 
 ## For maintainers
 
+### Branches
+
+- `standby` collects finished work. Every pull request goes here first. CI runs the same checks as on
+  `main`, and nothing is sent to Firebase.
+- `main` is what is live. Merging to it updates the docs site.
+
+To move work from `standby` to `main`:
+
+1. Try it on your computer: `git fetch`, `git switch standby`, `git pull`, `pnpm install`, `pnpm dev`.
+2. Open a pull request from `standby` to `main`. It gets a preview link of the docs site.
+3. Merge it with a merge commit, not a squash, and keep the `standby` branch.
+
 ### Release a version
 
-1. Raise `version` in `packages/ui/package.json`, and merge that to `main`. Until 1.0, raise the middle
-   number for new components or a change that breaks existing code, and the last number for fixes.
+1. Raise `version` in `packages/ui/package.json`, and move that through `standby` to `main`. Until 1.0,
+   raise the middle number for new components or a change that breaks existing code, and the last number
+   for fixes.
 2. On an up-to-date `main`, run `npm login`, then `pnpm publish` in `packages/ui`. It builds first.
 
 A published version can't be replaced, so a mistake needs a new version.
@@ -83,7 +96,7 @@ A published version can't be replaced, so a mistake needs a new version.
 ### The docs site
 
 The docs site is on Firebase Hosting, in the project named in `.firebaserc`. Every merge to `main` updates
-it, and every pull request gets its own preview link.
+it, and every pull request to `main` gets its own preview link.
 
 GitHub signs in as the service account `github-deploy`, with its key in the secret
 `FIREBASE_SERVICE_ACCOUNT_LOADOUT_UI`. To replace the key, create a new JSON key under

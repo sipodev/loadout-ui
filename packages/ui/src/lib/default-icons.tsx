@@ -1,5 +1,7 @@
 import type { ComponentProps } from "react";
 
+import type { IconSet } from "./icon-set";
+
 function Icon(props: ComponentProps<"svg">) {
   return (
     <svg
@@ -13,7 +15,7 @@ function Icon(props: ComponentProps<"svg">) {
   );
 }
 
-export function CheckIcon(props: ComponentProps<"svg">) {
+function CheckIcon(props: ComponentProps<"svg">) {
   return (
     <Icon {...props}>
       <path d="m3 8.5 3.5 3.5L13 4.5" />
@@ -21,7 +23,7 @@ export function CheckIcon(props: ComponentProps<"svg">) {
   );
 }
 
-export function MinusIcon(props: ComponentProps<"svg">) {
+function MinusIcon(props: ComponentProps<"svg">) {
   return (
     <Icon {...props}>
       <path d="M3 8h10" />
@@ -29,7 +31,7 @@ export function MinusIcon(props: ComponentProps<"svg">) {
   );
 }
 
-export function CloseIcon(props: ComponentProps<"svg">) {
+function CloseIcon(props: ComponentProps<"svg">) {
   return (
     <Icon {...props}>
       <path d="m3.5 3.5 9 9m0-9-9 9" />
@@ -37,7 +39,7 @@ export function CloseIcon(props: ComponentProps<"svg">) {
   );
 }
 
-export function AlertIcon(props: ComponentProps<"svg">) {
+function AlertIcon(props: ComponentProps<"svg">) {
   return (
     <Icon {...props}>
       <path d="M8 2v7.5M8 12v2" />
@@ -45,10 +47,19 @@ export function AlertIcon(props: ComponentProps<"svg">) {
   );
 }
 
-export function ChevronDownIcon(props: ComponentProps<"svg">) {
+function ChevronDownIcon(props: ComponentProps<"svg">) {
   return (
     <Icon {...props}>
       <path d="m4 6 4 4 4-4" />
     </Icon>
   );
 }
+
+/** The icons components use unless an IconProvider brings others. */
+export const defaultIcons: IconSet = {
+  check: CheckIcon,
+  minus: MinusIcon,
+  close: CloseIcon,
+  alert: AlertIcon,
+  chevronDown: ChevronDownIcon,
+};

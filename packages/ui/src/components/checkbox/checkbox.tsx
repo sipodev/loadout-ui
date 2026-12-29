@@ -2,8 +2,8 @@ import type { ComponentProps, ReactElement, ReactNode } from "react";
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
 
 import { cn } from "../../lib/cn";
-import { CheckIcon, MinusIcon } from "../../lib/icons";
 import { optionBox, optionLabel } from "../../lib/option-label";
+import { Icon } from "../icon/icon";
 
 export interface CheckboxProps extends Omit<
   ComponentProps<typeof BaseCheckbox.Root>,
@@ -21,7 +21,6 @@ export function Checkbox({
   indeterminate = false,
   ...props
 }: CheckboxProps): ReactElement {
-  const Mark = indeterminate ? MinusIcon : CheckIcon;
   return (
     <label className={cn(optionLabel, className)}>
       <BaseCheckbox.Root
@@ -34,7 +33,7 @@ export function Checkbox({
         )}
       >
         <BaseCheckbox.Indicator className="flex size-full">
-          <Mark className="size-full" />
+          <Icon name={indeterminate ? "minus" : "check"} className="size-full" />
         </BaseCheckbox.Indicator>
       </BaseCheckbox.Root>
       {children}

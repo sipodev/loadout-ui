@@ -2,9 +2,9 @@ import type { ReactElement, ReactNode } from "react";
 import { Toast as BaseToast } from "@base-ui/react/toast";
 
 import { cn } from "../../lib/cn";
-import { AlertIcon, CheckIcon, CloseIcon } from "../../lib/icons";
 import { fade } from "../../lib/popup";
 import { Button } from "../button/button";
+import { Icon } from "../icon/icon";
 
 const manager = BaseToast.createToastManager();
 let count = 0;
@@ -113,9 +113,9 @@ function Messages({ closeLabel }: { closeLabel: string }) {
       )}
     >
       <BaseToast.Content className="flex items-start gap-3">
-        {toast.type === "success" && <CheckIcon className="mt-1 size-4 shrink-0" />}
+        {toast.type === "success" && <Icon name="check" className="mt-1 size-4 shrink-0" />}
         {toast.type === "error" && (
-          <AlertIcon className="mt-1 size-4 shrink-0 text-destructive-text" />
+          <Icon name="alert" className="mt-1 size-4 shrink-0 text-destructive-text" />
         )}
         <div className="min-w-0 grow">
           <BaseToast.Title render={<p />} className="font-medium" />
@@ -126,7 +126,7 @@ function Messages({ closeLabel }: { closeLabel: string }) {
           aria-label={closeLabel}
           className="inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-theme-sm text-muted-foreground focus-ring hover:bg-muted hover:text-surface-foreground"
         >
-          <CloseIcon className="size-4" />
+          <Icon name="close" className="size-4" />
         </BaseToast.Close>
       </BaseToast.Content>
     </BaseToast.Root>

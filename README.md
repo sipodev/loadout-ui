@@ -23,6 +23,8 @@ Accessible React components that change their whole look with one attribute. Bui
   palettes, and every palette has both modes. Switch at any time without changing a component.
 - **Accessible by default.** Components support keyboards and screen readers. Automated tests check
   every palette against WCAG AA contrast.
+- **Your icons.** Buttons, inputs, menus, tabs and selects have room for icons from any React package,
+  such as Lucide.
 - **Forms included.** Use the browser's own validation, or connect React Hook Form for your own rules.
 - **Typed.** Written in TypeScript, with types for every component and prop.
 - **Yours to adjust.** Themes are plain CSS variables, and components accept Tailwind classes.
@@ -81,7 +83,7 @@ The [package README](packages/ui/README.md) covers theme pickers, messages and f
 
 | Category      | Components                                                            |
 | ------------- | --------------------------------------------------------------------- |
-| Actions       | Button, Menu                                                          |
+| Actions       | Button, IconButton, Menu                                              |
 | Form controls | Checkbox, Field, Input, Label, Radio group, Select, Switch, Textarea  |
 | Forms         | Form, and HookForm for [React Hook Form](https://react-hook-form.com) |
 | Layout        | Card, Heading, Tabs                                                   |

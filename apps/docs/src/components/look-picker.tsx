@@ -1,7 +1,6 @@
 import { Select, setLook, Switch, useLook } from "loadoutui";
 import { type Mode, themes, type ThemeId } from "loadoutui/themes";
-
-import { MoonIcon } from "./icons";
+import { Moon } from "lucide-react";
 
 const select = "h-9 min-w-0 flex-1 text-sm sm:w-40 sm:flex-none";
 
@@ -40,7 +39,7 @@ export function LookPicker() {
         checked={mode === "dark"}
         onCheckedChange={(dark) => setLook({ mode: dark ? "dark" : "light" })}
       >
-        <MoonIcon className="size-4" />
+        <Moon className="size-4" />
         <span className="sr-only">Dark mode</span>
       </Switch>
     </>

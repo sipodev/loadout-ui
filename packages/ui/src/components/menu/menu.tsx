@@ -2,8 +2,8 @@ import type { ComponentProps, ReactElement, ReactNode } from "react";
 import { Menu as BaseMenu } from "@base-ui/react/menu";
 
 import { cn } from "../../lib/cn";
-import { CheckIcon } from "../../lib/icons";
 import { listPopup, listPopupItem } from "../../lib/popup";
+import { Icon } from "../icon/icon";
 
 export type MenuProps = ComponentProps<typeof BaseMenu.Root>;
 
@@ -97,7 +97,7 @@ export function MenuCheckboxItem({
     <BaseMenu.CheckboxItem {...props} className={cn(itemStyles, className)}>
       <span className="size-4 shrink-0">
         <BaseMenu.CheckboxItemIndicator>
-          <CheckIcon className="size-4" />
+          <Icon name="check" className="size-4" />
         </BaseMenu.CheckboxItemIndicator>
       </span>
       {children}

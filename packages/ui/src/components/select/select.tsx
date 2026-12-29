@@ -3,8 +3,9 @@ import { Select as BaseSelect } from "@base-ui/react/select";
 
 import { cn } from "../../lib/cn";
 import { controlBox } from "../../lib/control-box";
-import { CheckIcon, ChevronDownIcon } from "../../lib/icons";
+import { iconSize } from "../../lib/icon-size";
 import { listPopup, listPopupItem } from "../../lib/popup";
+import { Icon } from "../icon/icon";
 
 export interface SelectItem<Value extends string = string> {
   value: Value;
@@ -59,6 +60,7 @@ export function Select<Value extends string = string>({
         {...(ariaLabelledby && { "aria-labelledby": ariaLabelledby })}
         className={cn(
           controlBox,
+          iconSize,
           "flex h-10 cursor-pointer items-center justify-between gap-2 text-left select-none",
           className,
         )}
@@ -68,7 +70,7 @@ export function Select<Value extends string = string>({
           className="truncate data-placeholder:text-muted-foreground"
         />
         <BaseSelect.Icon className="shrink-0">
-          <ChevronDownIcon className="size-4" />
+          <Icon name="chevronDown" className="size-4" />
         </BaseSelect.Icon>
       </BaseSelect.Trigger>
       <BaseSelect.Portal>
@@ -80,12 +82,12 @@ export function Select<Value extends string = string>({
                   key={item.value}
                   value={item.value}
                   disabled={item.disabled}
-                  className={listPopupItem}
+                  className={cn(listPopupItem)}
                 >
                   <BaseSelect.ItemText>{item.label}</BaseSelect.ItemText>
                   <span className="size-4 shrink-0">
                     <BaseSelect.ItemIndicator>
-                      <CheckIcon className="size-4" />
+                      <Icon name="check" className="size-4" />
                     </BaseSelect.ItemIndicator>
                   </span>
                 </BaseSelect.Item>

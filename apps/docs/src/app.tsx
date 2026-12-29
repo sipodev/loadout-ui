@@ -1,5 +1,6 @@
 import { useEffect } from "react";
-import { Toaster } from "loadoutui";
+import { IconProvider, Toaster } from "loadoutui";
+import { Check, ChevronDown, CircleAlert, Minus, X } from "lucide-react";
 import { NavLink, Route, Routes, useLocation } from "react-router";
 
 import { LookPicker } from "./components/look-picker";
@@ -7,6 +8,14 @@ import { pages, sections } from "./navigation";
 import { NotFoundPage } from "./pages/not-found";
 import { rememberPage } from "./search/recent-pages";
 import { Search } from "./search/search";
+
+const icons = {
+  check: Check,
+  minus: Minus,
+  close: X,
+  alert: CircleAlert,
+  chevronDown: ChevronDown,
+};
 
 export function App() {
   const location = useLocation();
@@ -26,7 +35,7 @@ export function App() {
   }, [location]);
 
   return (
-    <>
+    <IconProvider icons={icons}>
       <a
         href="#content"
         className="sr-only z-20 bg-background px-4 py-2 focus:not-sr-only focus:fixed"
@@ -79,6 +88,6 @@ export function App() {
         </main>
       </div>
       <Toaster />
-    </>
+    </IconProvider>
   );
 }

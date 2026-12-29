@@ -3,6 +3,8 @@ export {
   ButtonLink,
   type ButtonLinkProps,
   type ButtonProps,
+  IconButton,
+  type IconButtonProps,
 } from "./components/button/button";
 export {
   Card,
@@ -37,6 +39,8 @@ export {
   FormSubmit,
 } from "./components/form/form";
 export { Heading, type HeadingProps } from "./components/heading/heading";
+export { IconProvider, type IconProviderProps } from "./components/icon/icon";
+export type { IconComponent, IconSet } from "./lib/icon-set";
 export { Input, type InputProps } from "./components/input/input";
 export { Label, type LabelProps } from "./components/label/label";
 export {

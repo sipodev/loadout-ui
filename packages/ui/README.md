@@ -51,7 +51,7 @@ export function ProjectName() {
 }
 ```
 
-The components are Button, Card, Checkbox, Dialog, Field, Form, Heading, Input, Label, Menu, RadioGroup, Select,
+The components are Button, Card, Checkbox, Dialog, Field, Form, Heading, IconButton, Input, Label, Menu, RadioGroup, Select,
 Switch, Tabs, Textarea, Toast and Tooltip.
 
 ## Themes
@@ -93,6 +93,29 @@ export function ThemePicker() {
 ```
 
 Call `restoreLook()` before your first render to bring the saved look back.
+
+## Icons
+
+Loadout UI works with any package of React icons and installs none itself. For example, with
+[Lucide](https://lucide.dev):
+
+```tsx
+import { Button, IconButton, Input } from "loadoutui";
+import { Mail, Plus, Settings } from "lucide-react";
+
+<Button>
+  <Plus />
+  Add task
+</Button>
+<IconButton aria-label="Settings">
+  <Settings />
+</IconButton>
+<Input type="email" aria-label="Email" start={<Mail />} />
+```
+
+To replace the icons that components draw themselves, such as the tick in a Checkbox, put
+`<IconProvider icons={{ check: Check, close: X }}>` around your app. The names are `check`, `minus`,
+`close`, `alert` and `chevronDown`.
 
 ## Messages
 

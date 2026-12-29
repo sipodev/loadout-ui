@@ -6,6 +6,7 @@ import { DialogPage } from "./pages/dialog";
 import { FieldPage } from "./pages/field";
 import { FormPage } from "./pages/form";
 import { HeadingPage } from "./pages/heading";
+import { IconsPage } from "./pages/icons";
 import { InputPage } from "./pages/input";
 import { TabsPage } from "./pages/tabs";
 import { TextareaPage } from "./pages/textarea";
@@ -61,6 +62,14 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
         ],
         element: <ThemingPage />,
       },
+      {
+        path: "/icons",
+        title: "Icons",
+        description: "Components have room for icons, and you choose the package they come from.",
+        keywords: "lucide svg package iconprovider",
+        headings: ["Pick a package", "Beside text", "Inside an input", "Icons the components draw"],
+        element: <IconsPage />,
+      },
     ],
   },
   {
@@ -70,8 +79,16 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
         path: "/components/button",
         title: "Button",
         description: "Starts an action, such as saving a form or opening a dialog.",
-        keywords: "action click link",
-        headings: ["Variants", "Sizes", "Loading", "Disabled", "As a link"],
+        keywords: "iconbutton action click link",
+        headings: [
+          "Variants",
+          "Sizes",
+          "Loading",
+          "Disabled",
+          "As a link",
+          "With icons",
+          "Icon only",
+        ],
         element: <ButtonPage />,
       },
       {
@@ -119,8 +136,8 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
         path: "/components/input",
         title: "Input",
         description: "A text box for one line, such as a name or an email address.",
-        keywords: "text box",
-        headings: ["Disabled"],
+        keywords: "password text box",
+        headings: ["Disabled", "With icons", "With a button"],
         element: <InputPage />,
       },
       {
@@ -128,7 +145,7 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
         title: "Menu",
         description: "A list of actions that opens from a button.",
         keywords: "dropdown actions context",
-        headings: ["Actions", "Options to tick"],
+        headings: ["Actions", "Options to tick", "With icons"],
         element: <MenuPage />,
       },
       {
@@ -145,7 +162,7 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
         title: "Select",
         description: "Picks one option from a list.",
         keywords: "dropdown picker combobox options",
-        headings: ["Controlled"],
+        headings: ["Controlled", "With icons"],
         element: <SelectPage />,
       },
       {
@@ -161,7 +178,7 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
         title: "Tabs",
         description: "Switches between views of the same thing without leaving the page.",
         keywords: "views panels",
-        headings: [],
+        headings: ["With icons"],
         element: <TabsPage />,
       },
       {

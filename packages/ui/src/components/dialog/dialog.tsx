@@ -2,9 +2,9 @@ import type { ComponentProps, ReactElement } from "react";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 
 import { cn } from "../../lib/cn";
-import { CloseIcon } from "../../lib/icons";
 import { fade } from "../../lib/popup";
 import { titleStyles } from "../../lib/title-styles";
+import { Icon } from "../icon/icon";
 
 export type DialogProps = ComponentProps<typeof BaseDialog.Root>;
 
@@ -57,7 +57,7 @@ export function DialogContent({
           aria-label={closeLabel}
           className="absolute top-3 right-3 inline-flex size-8 cursor-pointer items-center justify-center rounded-theme-sm text-muted-foreground focus-ring hover:bg-muted hover:text-surface-foreground"
         >
-          <CloseIcon className="size-4" />
+          <Icon name="close" className="size-4" />
         </BaseDialog.Close>
       </BaseDialog.Popup>
     </BaseDialog.Portal>

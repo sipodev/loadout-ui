@@ -4,7 +4,7 @@ import { render } from "vitest-browser-react";
 
 import { expectAccessible } from "../../../test/accessibility";
 import { applyLook, looks } from "../../../test/themes";
-import { Button, ButtonLink } from "./button";
+import { Button, ButtonLink, IconButton } from "./button";
 
 /** Puts focus just before the button, so one Tab reaches it whatever earlier tests clicked. */
 async function tabFrom(before: Locator) {
@@ -156,5 +156,24 @@ describe("ButtonLink", () => {
     const link = screen.getByRole("link", { name: "Settings" });
     await expect.element(link).toHaveAttribute("href", "#settings");
     await expect.element(link).toHaveClass("bg-secondary");
+  });
+});
+
+describe("IconButton", () => {
+  it("is square, and shows a spinner in place of its icon", async () => {
+    const icon = <svg viewBox="0 0 16 16" aria-hidden="true" />;
+    const screen = await render(<IconButton aria-label="Add">{icon}</IconButton>);
+    const button = screen.getByRole("button", { name: "Add" });
+    const { width, height } = button.element().getBoundingClientRect();
+    expect([width, height]).toEqual([40, 40]);
+    expect(button.element().querySelector("svg")?.getBoundingClientRect().width).toBe(16);
+
+    await screen.rerender(
+      <IconButton aria-label="Add" loading>
+        {icon}
+      </IconButton>,
+    );
+    expect(button.element().querySelector("svg")).toBeNull();
+    expect(button.element().querySelector("[data-slot=spinner]")).not.toBeNull();
   });
 });

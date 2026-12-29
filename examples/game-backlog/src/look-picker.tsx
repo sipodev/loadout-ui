@@ -1,12 +1,12 @@
-import { Select, setLook, useLook } from "loadoutui";
+import { Select, setLook, Switch, useLook } from "loadoutui";
 import { themes } from "loadoutui/themes";
 
 export function LookPicker() {
-  const { theme, palette } = useLook();
+  const { theme, palette, mode } = useLook();
   const palettes = themes.find(({ id }) => id === theme)?.palettes ?? [];
 
   return (
-    <div className="flex gap-3">
+    <div className="flex flex-wrap items-center gap-3">
       <Select
         aria-label="Theme"
         className="w-36"
@@ -19,8 +19,15 @@ export function LookPicker() {
         className="w-36"
         items={palettes.map(({ id, label }) => ({ value: id, label }))}
         value={palette}
-        onValueChange={(nextPalette) => setLook({ theme, palette: nextPalette })}
+        onValueChange={(nextPalette) => setLook({ palette: nextPalette })}
       />
+      <Switch
+        className="self-center"
+        checked={mode === "dark"}
+        onCheckedChange={(dark) => setLook({ mode: dark ? "dark" : "light" })}
+      >
+        Dark mode
+      </Switch>
     </div>
   );
 }

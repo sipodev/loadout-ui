@@ -5,6 +5,8 @@ import BasicExample from "../examples/menu/basic";
 import basicSource from "../examples/menu/basic?raw";
 import OptionsExample from "../examples/menu/options";
 import optionsSource from "../examples/menu/options?raw";
+import IconsExample from "../examples/menu/icons";
+import iconsSource from "../examples/menu/icons?raw";
 
 const props: PropDoc[] = [
   {
@@ -74,6 +76,12 @@ export function MenuPage() {
         description="The menu stays open, so people can change several at once."
         component={OptionsExample}
         source={optionsSource}
+      />
+      <Example
+        title="With icons"
+        description="Give every action an icon or none, so the text lines up."
+        component={IconsExample}
+        source={iconsSource}
       />
       <Section title="Props">
         <PropsTable props={props} />

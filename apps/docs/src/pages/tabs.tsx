@@ -3,6 +3,8 @@ import { Page, Section } from "../components/prose";
 import { type PropDoc, PropsTable } from "../components/props-table";
 import BasicExample from "../examples/tabs/basic";
 import basicSource from "../examples/tabs/basic?raw";
+import IconsExample from "../examples/tabs/icons";
+import iconsSource from "../examples/tabs/icons?raw";
 
 const props: PropDoc[] = [
   { name: "Tabs value", type: "string", description: "The picked tab, when you control it." },
@@ -41,6 +43,12 @@ export function TabsPage() {
         description="Give each Tab a value and add a TabsPanel with the same value."
         component={BasicExample}
         source={basicSource}
+      />
+      <Example
+        title="With icons"
+        description="Put an icon before the text of each Tab."
+        component={IconsExample}
+        source={iconsSource}
       />
       <Section title="Props">
         <PropsTable props={props} />

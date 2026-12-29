@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Autocomplete } from "@base-ui/react/autocomplete";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "loadoutui";
+import { Search as SearchIcon } from "lucide-react";
 import { Link, useLocation } from "react-router";
 
-import { SearchIcon } from "../components/icons";
 import { find, type Result, type ResultGroup, suggestions } from "./find";
 import { recentPages } from "./recent-pages";
 

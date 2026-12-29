@@ -11,6 +11,10 @@ import Sizes from "../examples/button/sizes";
 import sizesSource from "../examples/button/sizes?raw";
 import Variants from "../examples/button/variants";
 import variantsSource from "../examples/button/variants?raw";
+import IconOnlyExample from "../examples/button/icon-only";
+import iconOnlySource from "../examples/button/icon-only?raw";
+import IconsExample from "../examples/button/icons";
+import iconsSource from "../examples/button/icons?raw";
 
 const props: PropDoc[] = [
   {
@@ -77,6 +81,18 @@ export function ButtonPage() {
         component={LinkExample}
         source={linkSource}
       />
+      <Example
+        title="With icons"
+        description="Put an icon from any package before the text. It gets the right size by itself."
+        component={IconsExample}
+        source={iconsSource}
+      />
+      <Example
+        title="Icon only"
+        description="IconButton is a square button. Name it with aria-label, and add a Tooltip if the icon alone could be unclear."
+        component={IconOnlyExample}
+        source={iconOnlySource}
+      />
       <Section title="Props">
         <Text>
           Button also takes every prop of a <InlineCode>{"<button>"}</InlineCode>. Its type is{" "}
@@ -87,6 +103,10 @@ export function ButtonPage() {
           <InlineCode>ButtonLink</InlineCode> takes <InlineCode>variant</InlineCode>,{" "}
           <InlineCode>size</InlineCode>, <InlineCode>className</InlineCode> and{" "}
           <InlineCode>render</InlineCode>, plus every prop of a link.
+        </Text>
+        <Text>
+          <InlineCode>IconButton</InlineCode> takes the same props as Button, and needs an{" "}
+          <InlineCode>aria-label</InlineCode>. While it loads, a spinner takes the icon's place.
         </Text>
       </Section>
     </Page>

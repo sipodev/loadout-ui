@@ -2,6 +2,7 @@ import type { ComponentProps, ReactElement } from "react";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 
 import { cn } from "../../lib/cn";
+import { iconSize } from "../../lib/icon-size";
 
 export interface TabsProps extends Omit<ComponentProps<typeof BaseTabs.Root>, "className"> {
   className?: string;
@@ -40,9 +41,10 @@ export function Tab({ className, ...props }: TabProps): ReactElement {
     <BaseTabs.Tab
       {...props}
       className={cn(
-        "h-10 shrink-0 cursor-pointer px-4 font-control text-control-sm font-(weight:--ui-control-weight) tracking-(--ui-control-tracking) whitespace-nowrap text-muted-foreground select-none",
+        "inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 px-4 font-control text-control-sm font-(weight:--ui-control-weight) tracking-(--ui-control-tracking) whitespace-nowrap text-muted-foreground select-none",
         "focus-ring -outline-offset-2 not-data-disabled:hover:text-inherit data-active:text-inherit",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        iconSize,
         className,
       )}
     />

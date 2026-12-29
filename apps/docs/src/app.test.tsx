@@ -58,6 +58,16 @@ it("changes and remembers the theme, palette and mode", async () => {
   });
 });
 
+it("shows and hides a password", async () => {
+  const screen = await open("/components/input");
+  const password = screen.getByRole("textbox", { name: "Password" });
+  await expect.element(password).toHaveAttribute("type", "password");
+  await screen.getByRole("button", { name: "Show password" }).click();
+  await expect.element(password).toHaveAttribute("type", "text");
+  await screen.getByRole("button", { name: "Hide password" }).click();
+  await expect.element(password).toHaveAttribute("type", "password");
+});
+
 it("walks through the form with several steps", async () => {
   const screen = await open("/components/form-validation");
   const person = screen.getByRole("form", { name: "Your details" });

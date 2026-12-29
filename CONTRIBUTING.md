@@ -52,6 +52,9 @@ Without `data-mode`, a palette shows its own mode, which `themes.ts` lists.
    its category in `apps/docs/src/navigation.tsx`: Basic, or Forms for what is built from basic components.
    Add its description, headings and other names there too, which is what the search looks through.
 
+Draw icons inside a component with `<Icon name="..." />`, so an app can replace them. Don't import an icon
+package in `packages/ui`.
+
 For something large, such as form state, build on a widely used and maintained package. Give it its own
 entry like `src/hook-form.ts`, so apps that don't use it don't have to install it. Write small things
 yourself.

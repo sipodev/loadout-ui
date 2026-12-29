@@ -5,6 +5,8 @@ import BasicExample from "../examples/select/basic";
 import basicSource from "../examples/select/basic?raw";
 import ControlledExample from "../examples/select/controlled";
 import controlledSource from "../examples/select/controlled?raw";
+import IconsExample from "../examples/select/icons";
+import iconsSource from "../examples/select/icons?raw";
 
 const props: PropDoc[] = [
   {
@@ -48,6 +50,12 @@ export function SelectPage() {
         description="Pass value and onValueChange to keep the choice in your own state."
         component={ControlledExample}
         source={controlledSource}
+      />
+      <Example
+        title="With icons"
+        description="A label can hold an icon beside its text."
+        component={IconsExample}
+        source={iconsSource}
       />
       <Section title="Props">
         <PropsTable props={props} />

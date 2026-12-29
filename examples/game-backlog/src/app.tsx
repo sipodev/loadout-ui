@@ -20,17 +20,30 @@ import {
   TabsPanel,
   Toaster,
 } from "loadoutui";
+import {
+  Check,
+  Clock,
+  Ellipsis,
+  type LucideIcon,
+  Pencil,
+  Play,
+  Plus,
+  RotateCcw,
+  Trash2,
+} from "lucide-react";
 
 import { GameDialog } from "./game-dialog";
 import { type Game, platforms, type Status, statuses, useGames } from "./games";
 import { LookPicker } from "./look-picker";
 
 /** What the main button on a card does, by the list the game is on. */
-const moves: Record<Status, { to: Status; label: string }> = {
-  playing: { to: "finished", label: "Mark finished" },
-  next: { to: "playing", label: "Start playing" },
-  finished: { to: "playing", label: "Play again" },
+const moves: Record<Status, { to: Status; label: string; Icon: LucideIcon }> = {
+  playing: { to: "finished", label: "Mark finished", Icon: Check },
+  next: { to: "playing", label: "Start playing", Icon: Play },
+  finished: { to: "playing", label: "Play again", Icon: RotateCcw },
 };
+
+const listIcons: Record<Status, LucideIcon> = { playing: Play, next: Clock, finished: Check };
 
 const emptyTexts: Record<Status, string> = {
   playing: "You're not playing anything. Start a game from Up next.",
@@ -89,7 +102,10 @@ export function App() {
                 </Tab>
               ))}
             </TabsList>
-            <Button onClick={() => setDialog({ open: true })}>Add game</Button>
+            <Button onClick={() => setDialog({ open: true })}>
+              <Plus className="size-4" />
+              Add game
+            </Button>
           </div>
           {statuses.map(({ value }) => {
             const list = games.filter((game) => game.status === value);
@@ -114,32 +130,39 @@ export function App() {
                         <CardFooter>
                           <Menu>
                             <MenuTrigger
-                              render={<Button variant="ghost" />}
+                              render={<Button variant="ghost" className="w-10 px-0" />}
                               aria-label={`Options for ${game.title}`}
                             >
-                              Options
+                              <Ellipsis className="size-4" />
                             </MenuTrigger>
                             <MenuContent>
                               <MenuItem onClick={() => setDialog({ open: true, game })}>
+                                <Pencil className="size-4" />
                                 Edit
                               </MenuItem>
                               {statuses
                                 .filter((status) => status.value !== value)
-                                .map((status) => (
-                                  <MenuItem
-                                    key={status.value}
-                                    onClick={() => moveTo(game, status.value)}
-                                  >
-                                    Move to {status.label}
-                                  </MenuItem>
-                                ))}
+                                .map((status) => {
+                                  const Icon = listIcons[status.value];
+                                  return (
+                                    <MenuItem
+                                      key={status.value}
+                                      onClick={() => moveTo(game, status.value)}
+                                    >
+                                      <Icon className="size-4" />
+                                      Move to {status.label}
+                                    </MenuItem>
+                                  );
+                                })}
                               <MenuSeparator />
                               <MenuItem destructive onClick={() => removeGame(game)}>
+                                <Trash2 className="size-4" />
                                 Remove
                               </MenuItem>
                             </MenuContent>
                           </Menu>
                           <Button variant="secondary" onClick={() => moveTo(game, move.to)}>
+                            <move.Icon className="size-4" />
                             {move.label}
                           </Button>
                         </CardFooter>

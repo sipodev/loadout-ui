@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Button, showToast, Tooltip } from "loadoutui";
+import { IconButton, showToast, Tooltip } from "loadoutui";
+import { Check, Copy } from "lucide-react";
 
 export function CodeBlock({ code, label }: { code: string; label: string }) {
   const text = code.trim();
@@ -46,28 +47,9 @@ function CopyButton({ text, label }: { text: string; label: string }) {
   return (
     <div className="shrink-0 p-2">
       <Tooltip content="Copy">
-        <Button
-          variant="ghost"
-          size="sm"
-          className="w-8 px-0"
-          aria-label={`Copy ${label}`}
-          onClick={copy}
-        >
-          <svg
-            viewBox="0 0 16 16"
-            className="size-4"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            aria-hidden="true"
-          >
-            {copied ? (
-              <path d="m3 8.5 3.5 3.5L13 4.5" strokeWidth="2" />
-            ) : (
-              <path d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3" />
-            )}
-          </svg>
-        </Button>
+        <IconButton variant="ghost" size="sm" aria-label={`Copy ${label}`} onClick={copy}>
+          {copied ? <Check /> : <Copy />}
+        </IconButton>
       </Tooltip>
       <output className="sr-only">{copied && "Copied"}</output>
     </div>

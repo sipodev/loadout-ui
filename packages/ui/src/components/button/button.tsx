@@ -1,9 +1,10 @@
-import type { ComponentProps, ReactElement } from "react";
+import type { ComponentProps, ReactElement, ReactNode } from "react";
 import { Button as BaseButton } from "@base-ui/react/button";
 import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "../../lib/cn";
+import { iconSize } from "../../lib/icon-size";
 
 const buttonVariants = cva(
   [
@@ -13,6 +14,7 @@ const buttonVariants = cva(
     "transition-[background-color,box-shadow,translate] duration-(--ui-motion-duration) motion-reduce:transition-none",
     "not-data-disabled:active:translate-y-(--ui-press-offset) not-data-disabled:active:shadow-pressed",
     "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    iconSize,
   ],
   {
     variants: {
@@ -77,6 +79,29 @@ export function Button({
       )}
       {children}
     </BaseButton>
+  );
+}
+
+export interface IconButtonProps extends ButtonProps {
+  /** Names the button, because an icon has no text. */
+  "aria-label": string;
+  /** The icon. A spinner takes its place while the button loads. */
+  children: ReactNode;
+}
+
+const squares = { sm: "w-8 px-0", md: "w-10 px-0", lg: "w-12 px-0" };
+
+/** A square button with only an icon. */
+export function IconButton({
+  size = "md",
+  className,
+  children,
+  ...props
+}: IconButtonProps): ReactElement {
+  return (
+    <Button {...props} size={size} className={cn(squares[size], className)}>
+      {!props.loading && children}
+    </Button>
   );
 }
 

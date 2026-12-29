@@ -13,6 +13,7 @@ import {
   Textarea,
 } from "loadoutui";
 import { checkboxProps, HookForm, HookFormField, selectProps } from "loadoutui/hook-form";
+import { Gamepad2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 
 import { type Game, type GameDetails, gameSchema, platforms, statuses } from "./games";
@@ -58,7 +59,7 @@ function GameForm({ game, otherTitles, onSave }: Omit<GameDialogProps, "open" | 
   return (
     <HookForm form={form} onSubmit={save} className="mt-4">
       <HookFormField control={control} name="title" label="Title">
-        {(field) => <Input {...field} autoComplete="off" />}
+        {(field) => <Input {...field} autoComplete="off" start={<Gamepad2 />} />}
       </HookFormField>
       <div className="grid gap-4 sm:grid-cols-2">
         <HookFormField control={control} name="platform" label="Platform">

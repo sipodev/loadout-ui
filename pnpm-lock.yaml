@@ -91,8 +91,8 @@ importers:
         specifier: ^7.0.34
         version: 7.0.34(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)
       loadoutui:
-        specifier: 0.4.0
-        version: 0.4.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
+        specifier: 0.5.0
+        version: 0.5.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
       lucide-react:
         specifier: ^1.96.0
         version: 1.96.0(@types/react@19.3.4)(react@19.3.1)
@@ -1099,8 +1099,8 @@ packages:
     resolution: {integrity: sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==}
     engines: {node: '>= 12.0.0'}
 
-  loadoutui@0.4.0:
-    resolution: {integrity: sha512-dK8l3PgrFsrYg+jyKT0JFiaKDpbZwHTafm6JqU6vjXtArP6WNB9jJ71+U6pUm+KD/RG8ZMgO0mwbJFufYuscaQ==}
+  loadoutui@0.5.0:
+    resolution: {integrity: sha512-y14e+39Br5nS+CXU944cpPygoFYYsZnt6vqHAaheuzOwd3fkdBTV1arp42I41Z3O1rswKI4IrOiK5OQ4a8SqJA==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -2050,7 +2050,7 @@ snapshots:
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
 
-  loadoutui@0.4.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5):
+  loadoutui@0.5.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5):
     dependencies:
       '@base-ui/react': 1.10.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@fontsource/figtree': 6.0.0

@@ -89,6 +89,8 @@ function SearchBox({ onPick }: { onPick: () => void }) {
       open
       mode="none"
       autoHighlight="always"
+      // Otherwise the first result is picked again whenever the pointer leaves the list.
+      keepHighlight
       items={groups}
       itemToStringValue={(result: Result) => result.title}
       value={query}

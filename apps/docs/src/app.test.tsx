@@ -116,6 +116,10 @@ it("finds a page with the keyboard", async () => {
   await expect.element(input).toHaveFocus();
   await expect.element(screen.getByText("Recommended")).toBeVisible();
   await expect.element(screen.getByText("Recently viewed")).not.toBeInTheDocument();
+  // While the dialog fades in, its text is too pale for axe.
+  await vi.waitUntil(
+    () => !document.querySelector("[data-starting-style]") && document.getAnimations().length === 0,
+  );
   const { violations } = await axe.run(document);
   expect(violations).toEqual([]);
 
@@ -144,4 +148,17 @@ it("opens a heading, and helps when nothing matches", async () => {
   await expect.element(screen.getByRole("heading", { name: "Loading" })).toBeInViewport();
   await expect.element(screen.getByRole("heading", { name: "Loading" })).toHaveFocus();
   expect(window.scrollY).toBeGreaterThan(0);
+});
+
+it("keeps the result under the pointer picked after the pointer leaves the search", async () => {
+  const screen = await open("/");
+  await screen.getByRole("button", { name: "Search", exact: true }).click();
+  const button = screen.getByRole("option", { name: /^Button/ });
+  await button.hover();
+  await expect.element(button).toHaveAttribute("data-highlighted");
+
+  // The top left corner of the page, outside the dialog.
+  await userEvent.hover(document.documentElement, { position: { x: 1, y: 1 }, force: true });
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  await expect.element(button).toHaveAttribute("data-highlighted");
 });

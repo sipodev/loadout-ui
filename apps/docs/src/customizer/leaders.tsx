@@ -1,46 +1,54 @@
 import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { clsx } from "clsx";
 
-import { gear, type GearSlot } from "./gear";
 import { type Leader, type Point, routeLeaders } from "./leader-lines";
 
-/** The parts of the rig each slot changes. They get corner marks while the slot is open. */
-const parts: Record<GearSlot, readonly string[]> = {
-  titleFont: ["heading"],
-  baseFont: ["body", "input"],
-  textSize: ["text"],
-  palette: ["primary", "badge", "progress"],
-  icons: ["glyph", "input-icon"],
-  corners: ["rig", "primary", "input"],
-};
-
-/** Where a slot's line ends, on the first of its parts. */
-const endOf: Record<GearSlot, (box: Box) => Point> = {
-  titleFont: ({ x, y, height }) => ({ x: x - 8, y: y + height / 2 }),
-  baseFont: ({ x, y, height }) => ({ x: x - 8, y: y + height / 2 }),
-  textSize: ({ x, y, height }) => ({ x: x + 14, y: y + height + 9 }),
-  palette: ({ x, y, width, height }) => ({ x: x + width + 8, y: y + height / 2 }),
-  icons: ({ x, y, width, height }) => ({ x: x + width + 4, y: y + height / 2 }),
-  corners: ({ x, y, width, height }) => ({ x: x + width, y: y + height }),
-};
-
-interface Box {
+export interface Box {
   x: number;
   y: number;
   width: number;
   height: number;
 }
 
-interface Drawing {
-  lines: { id: GearSlot; points: Point[] }[];
+/** A line from a slot, which has a data-slot with this id. */
+export interface LeaderSpec<Id extends string> {
+  id: Id;
+  side: "left" | "right";
+  /** The data-part of what the slot changes. */
+  part: string;
+  /** Where the line ends, next to that part. */
+  end: (box: Box) => Point;
+}
+
+interface Drawing<Id extends string> {
+  lines: { id: Id; points: Point[] }[];
   marks: Box[];
 }
+
+const nearlyLevel = 6;
 
 // Half a pixel keeps thin lines sharp.
 const sharp = (value: number) => Math.floor(value) + 0.5;
 const sharpPoint = ({ x, y }: Point): Point => ({ x: sharp(x), y: sharp(y) });
 
-function measure(stage: HTMLElement, active: GearSlot, withLines: boolean): Drawing {
+interface LeadersProps<Id extends string> {
+  stage: RefObject<HTMLElement | null>;
+  leaders: readonly LeaderSpec<Id>[];
+  /** The data-part in the middle. The lines turn beside it. */
+  body: string;
+  /** The parts that get corner marks. */
+  marks: readonly string[];
+  /** The open slot. */
+  active: Id;
+  withLines: boolean;
+  /** The slot whose item was equipped last, and a number that grows each time. */
+  equipped: { slot: Id; count: number } | undefined;
+}
+
+function measure<Id extends string>(
+  stage: HTMLElement,
+  { leaders: specs, body, marks: marked, withLines }: LeadersProps<Id>,
+): Drawing<Id> {
   const origin = stage.getBoundingClientRect();
   const boxOf = (selector: string): Box | undefined => {
     const box = stage.querySelector(selector)?.getBoundingClientRect();
@@ -50,25 +58,28 @@ function measure(stage: HTMLElement, active: GearSlot, withLines: boolean): Draw
   };
   const partBox = (name: string | undefined) => boxOf(`[data-part="${name}"]`);
 
-  const marks = parts[active].flatMap((name) => partBox(name) ?? []);
-  const rig = partBox("rig");
-  if (!withLines || !rig) return { lines: [], marks };
+  const marks = marked.flatMap((name) => partBox(name) ?? []);
+  const middle = partBox(body);
+  if (!withLines || !middle) return { lines: [], marks };
 
   const lines = (["left", "right"] as const).flatMap((side) => {
-    const leaders = gear.flatMap(({ id, side: ownSide }): Leader<GearSlot>[] => {
+    const leaders = specs.flatMap(({ id, side: ownSide, part: name, end }): Leader<Id>[] => {
       const slot = boxOf(`[data-slot="${id}"]`);
-      const part = partBox(parts[id][0]);
+      const part = partBox(name);
       if (ownSide !== side || !slot || !part) return [];
       const from = {
         x: side === "left" ? slot.x + slot.width : slot.x,
         y: slot.y + slot.height / 2,
       };
-      return [{ id, from, to: endOf[id](part) }];
+      const to = end(part);
+      // Almost level looks like a mistake, so the line then goes straight.
+      if (Math.abs(to.y - from.y) < nearlyLevel) to.y = from.y;
+      return [{ id, from, to }];
     });
     const slotEdge = leaders[0]?.from.x ?? 0;
     return side === "left"
-      ? routeLeaders(leaders, slotEdge, rig.x)
-      : routeLeaders(leaders, slotEdge, rig.x + rig.width);
+      ? routeLeaders(leaders, slotEdge, middle.x)
+      : routeLeaders(leaders, slotEdge, middle.x + middle.width);
   });
   return { lines: lines.map(({ id, points }) => ({ id, points: points.map(sharpPoint) })), marks };
 }
@@ -85,27 +96,17 @@ function cornerMarks(box: Box): string {
   ].join("");
 }
 
-/** The lines from the slots to the rig, and the marks around what the open slot changes. */
-export function Leaders({
-  stage,
-  active,
-  withLines,
-  equipped,
-}: {
-  stage: RefObject<HTMLElement | null>;
-  active: GearSlot;
-  withLines: boolean;
-  /** The slot whose item was equipped last, and a number that grows each time. */
-  equipped: { slot: GearSlot; count: number } | undefined;
-}) {
-  const [drawing, setDrawing] = useState<Drawing>({ lines: [], marks: [] });
+/** The lines from the slots to what is in the middle, and the marks around what the open slot changes. */
+export function Leaders<Id extends string>(props: LeadersProps<Id>) {
+  const { stage, active, equipped } = props;
+  const [drawing, setDrawing] = useState<Drawing<Id>>({ lines: [], marks: [] });
   const update = useRef(() => {});
 
   // On every render, because any change can move a part.
   useLayoutEffect(() => {
     update.current = () => {
       if (!stage.current) return;
-      const next = measure(stage.current, active, withLines);
+      const next = measure(stage.current, props);
       setDrawing((now) => (JSON.stringify(now) === JSON.stringify(next) ? now : next));
     };
     update.current();

@@ -19,7 +19,7 @@ const props: PropDoc[] = [
 
 export function BadgePage() {
   return (
-    <Page title="Badge" intro="A short label for a status, a count or a category.">
+    <Page title="Badge" stage="badge" intro="A short label for a status, a count or a category.">
       <Example
         title="Variants"
         description="Say the status in words, so the colour is never the only sign of it."

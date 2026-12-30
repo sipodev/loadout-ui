@@ -13,14 +13,15 @@ export function LoadoutTabs({
 }: {
   state: State;
   onSwitch: (index: number) => void;
-  onRename: (index: number, name: string) => void;
+  /** Leave it out where names can't be changed. */
+  onRename?: (index: number, name: string) => void;
 }) {
   const [renaming, setRenaming] = useState<number>();
 
   return (
     <fieldset
       aria-label="Saved loadouts"
-      className="flex items-center gap-1 max-lg:order-last max-lg:w-full lg:mr-auto"
+      className="flex min-w-0 items-center gap-1 max-lg:order-last max-lg:w-full lg:mr-auto"
     >
       {saved.map(({ name, present }, index) =>
         index === renaming ? (
@@ -34,7 +35,7 @@ export function LoadoutTabs({
             ref={(input) => input?.focus()}
             onFocus={(event) => event.target.select()}
             onBlur={(event) => {
-              onRename(index, event.target.value);
+              onRename?.(index, event.target.value);
               setRenaming(undefined);
             }}
             onKeyDown={(event) => {
@@ -50,7 +51,7 @@ export function LoadoutTabs({
             aria-keyshortcuts={String(index + 1)}
             title={`Press ${index + 1} to switch to this loadout`}
             onClick={() => onSwitch(index)}
-            onDoubleClick={() => setRenaming(index)}
+            onDoubleClick={() => onRename && setRenaming(index)}
             className={frame(
               index === active,
               "h-9 min-w-0 flex-1 gap-1.5 px-1.5 text-sm focus-ring lg:w-40 lg:flex-none lg:px-2.5",
@@ -64,16 +65,18 @@ export function LoadoutTabs({
           </button>
         ),
       )}
-      <Tooltip content="Rename this loadout">
-        <IconButton
-          variant="ghost"
-          size="sm"
-          aria-label={`Rename ${saved[active]?.name}`}
-          onClick={() => setRenaming(active)}
-        >
-          <Pencil />
-        </IconButton>
-      </Tooltip>
+      {onRename && (
+        <Tooltip content="Rename this loadout">
+          <IconButton
+            variant="ghost"
+            size="sm"
+            aria-label={`Rename ${saved[active]?.name}`}
+            onClick={() => setRenaming(active)}
+          >
+            <Pencil />
+          </IconButton>
+        </Tooltip>
+      )}
     </fieldset>
   );
 }

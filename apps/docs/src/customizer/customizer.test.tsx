@@ -170,7 +170,7 @@ it("shows popups from the example blocks in the chosen text size", async () => {
   await expect.element(screen.getByText("104 / 120")).toBeVisible();
 });
 
-it("copies the CSS and gives the documentation its own look back", async () => {
+it("copies the CSS and takes the loadout to the documentation", async () => {
   const writeText = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue();
   const screen = await open(`?custom=${encodeLoadout(retro)}`);
   await expect.poll(() => root.dataset.theme).toBe("retro");
@@ -182,8 +182,8 @@ it("copies the CSS and gives the documentation its own look back", async () => {
 
   await screen.getByRole("link", { name: "Icons page" }).click();
   await expect.element(screen.getByRole("heading", { level: 1, name: "Icons" })).toBeVisible();
-  expect(root.dataset.theme).toBe("basic");
-  expect(root.style).toHaveLength(0);
+  expect(root.dataset.theme).toBe("retro");
+  expect(root.style.getPropertyValue("font-size")).toBe(`${retro.textSize}%`);
 });
 
 it("writes a style sheet for a loadout", () => {

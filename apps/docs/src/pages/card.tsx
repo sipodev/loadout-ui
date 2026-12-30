@@ -22,7 +22,7 @@ const props: PropDoc[] = [
 
 export function CardPage() {
   return (
-    <Page title="Card" intro="Groups related content and the actions for it.">
+    <Page title="Card" stage="card" intro="Groups related content and the actions for it.">
       <Example
         title="Basic"
         description="Every part is optional. The footer lines its buttons up on the right."

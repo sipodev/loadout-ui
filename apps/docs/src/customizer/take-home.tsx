@@ -98,7 +98,7 @@ export function TakeHome({
       content: (
         <p className="text-sm">
           The{" "}
-          <Link to="/icons" className="focus-ring underline underline-offset-4">
+          <Link to="/docs/icons" className="focus-ring underline underline-offset-4">
             Icons page
           </Link>{" "}
           shows how, with Lucide as the example.

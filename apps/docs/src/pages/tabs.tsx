@@ -37,7 +37,11 @@ const props: PropDoc[] = [
 
 export function TabsPage() {
   return (
-    <Page title="Tabs" intro="Switches between views of the same thing without leaving the page.">
+    <Page
+      title="Tabs"
+      stage="tabs"
+      intro="Switches between views of the same thing without leaving the page."
+    >
       <Example
         title="Basic"
         description="Give each Tab a value and add a TabsPanel with the same value."

@@ -50,7 +50,11 @@ const props: PropDoc[] = [
 
 export function ButtonPage() {
   return (
-    <Page title="Button" intro="Starts an action, such as saving a form or opening a dialog.">
+    <Page
+      title="Button"
+      stage="button"
+      intro="Starts an action, such as saving a form or opening a dialog."
+    >
       <Example
         title="Variants"
         description="Use one primary button per view, for the main action. Keep destructive for actions that remove something."

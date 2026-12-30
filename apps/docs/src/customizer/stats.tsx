@@ -5,10 +5,10 @@ import { fontsOf, type Loadout } from "loadoutui/loadout";
 import { fontBytes } from "./fonts";
 import { scopeOf, wear } from "./scope";
 
-interface Contrasts {
-  text: number;
-  button: number;
-}
+const statPairs = [
+  ["foreground", "background"],
+  ["primary-foreground", "primary"],
+] as const;
 
 let canvas: CanvasRenderingContext2D | null | undefined;
 
@@ -31,21 +31,18 @@ function contrast(a: string, b: string): number {
   return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
 }
 
-/** The contrast of a loadout, read from a hidden element that wears it. */
-function useContrasts(loadout: Loadout) {
+/** The contrast of pairs of a loadout's colours, read from a hidden element that wears it. */
+export function useContrasts(loadout: Loadout, pairs: readonly (readonly [string, string])[]) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [contrasts, setContrasts] = useState<Contrasts>({ text: 0, button: 0 });
+  const [contrasts, setContrasts] = useState<readonly number[]>([]);
 
   useLayoutEffect(() => {
     if (!ref.current) return;
     wear(ref.current, scopeOf(loadout));
     const styles = getComputedStyle(ref.current);
     const read = (name: string) => styles.getPropertyValue(`--ui-${name}`);
-    setContrasts({
-      text: contrast(read("foreground"), read("background")),
-      button: contrast(read("primary-foreground"), read("primary")),
-    });
-  }, [loadout]);
+    setContrasts(pairs.map(([text, behind]) => ratio(contrast(read(text), read(behind)))));
+  }, [loadout, pairs]);
 
   return [contrasts, <span key="probe" ref={ref} hidden />] as const;
 }
@@ -72,17 +69,17 @@ export function Stats({
   shown: Loadout;
   className?: string;
 }) {
-  const [before, beforeProbe] = useContrasts(loadout);
-  const [now, nowProbe] = useContrasts(shown);
+  const [before, beforeProbe] = useContrasts(loadout, statPairs);
+  const [now, nowProbe] = useContrasts(shown, statPairs);
   const trying = shown !== loadout;
-  const contrastRow = (label: string, name: keyof Contrasts) => ({
+  const contrastRow = (label: string, index: number) => ({
     label,
-    value: `${ratio(now[name]).toFixed(1)}:1`,
-    change: difference(ratio(now[name]), ratio(before[name]), "higher", "lower"),
+    value: `${(now[index] ?? 0).toFixed(1)}:1`,
+    change: difference(now[index] ?? 0, before[index] ?? 0, "higher", "lower"),
   });
   const rows = [
-    contrastRow("Text contrast", "text"),
-    contrastRow("Button contrast", "button"),
+    contrastRow("Text contrast", 0),
+    contrastRow("Button contrast", 1),
     {
       label: "Font download",
       value: `${kilobytes(shown)} KB`,

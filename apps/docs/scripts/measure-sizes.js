@@ -1,0 +1,61 @@
+// Measures what an app downloads when it uses only one component, and writes src/stage/sizes.json.
+// Build the library first, then run `pnpm --filter docs measure`.
+import { writeFile } from "node:fs/promises";
+import { gzipSync } from "node:zlib";
+import { build } from "vite";
+
+/** What someone imports to use each component, by the last part of its page's address. */
+const parts = {
+  badge: "Badge",
+  button: "Button",
+  card: "Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle",
+  checkbox: "Checkbox",
+  dialog:
+    "Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogTitle, DialogTrigger",
+  field: "Field",
+  heading: "Heading",
+  input: "Input",
+  menu: "Menu, MenuContent, MenuItem, MenuTrigger",
+  progress: "Progress",
+  "radio-group": "RadioGroup",
+  select: "Select",
+  switch: "Switch",
+  tabs: "Tab, Tabs, TabsList, TabsPanel",
+  textarea: "Textarea",
+  toast: "showToast, Toaster",
+  tooltip: "Tooltip",
+};
+
+/** Compressed kilobytes, with everything a component needs except React. */
+async function measure(names) {
+  const { output } = await build({
+    configFile: false,
+    logLevel: "silent",
+    publicDir: false,
+    plugins: [
+      {
+        name: "entry",
+        resolveId: (id) => (id === "entry" ? "\0entry" : null),
+        load: (id) => (id === "\0entry" ? `export { ${names} } from "loadoutui";` : null),
+      },
+    ],
+    build: {
+      write: false,
+      rolldownOptions: {
+        input: "entry",
+        preserveEntrySignatures: "strict",
+        external: /^react(-dom)?(\/|$)/,
+      },
+    },
+  });
+  const code = output.map((file) => ("code" in file ? file.code : "")).join("");
+  return Math.round(gzipSync(code).length / 1024);
+}
+
+const sizes = {};
+for (const [name, names] of Object.entries(parts)) sizes[name] = await measure(names);
+await writeFile(
+  new URL("../src/stage/sizes.json", import.meta.url),
+  `${JSON.stringify(sizes, null, 2)}\n`,
+);
+console.log(sizes);

@@ -31,7 +31,7 @@ const props: PropDoc[] = [
 
 export function ProgressPage() {
   return (
-    <Page title="Progress" intro="Shows how far along something is.">
+    <Page title="Progress" stage="progress" intro="Shows how far along something is.">
       <Example
         title="Basic"
         description="Put the numbers in text beside it, for people who can't judge the bar."

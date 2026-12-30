@@ -41,16 +41,16 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
     title: "Guides",
     pages: [
       {
-        path: "/",
+        path: "/docs",
         title: "Getting started",
         description:
-          "React components with three themes and five palettes each. Pick a look at the top of the page to see everything change.",
+          "Install the package, add the styles, and use your first component. It takes a few minutes.",
         keywords: "install setup npm styles fonts ai skill claude cursor codex agent",
         headings: ["What you need", "Add the styles", "Use a component", "Work with AI tools"],
         element: <GettingStartedPage />,
       },
       {
-        path: "/theming",
+        path: "/docs/theming",
         title: "Theming",
         description: "Attributes on the html element choose the look. Components stay the same.",
         keywords: "dark mode light colours colors palette css tokens variables",
@@ -65,7 +65,7 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
         element: <ThemingPage />,
       },
       {
-        path: "/icons",
+        path: "/docs/icons",
         title: "Icons",
         description: "Components have room for icons, and you choose the package they come from.",
         keywords: "lucide svg package iconprovider",
@@ -258,3 +258,6 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
 ];
 
 export const pages = sections.flatMap((section) => section.pages);
+
+/** The pages about a component, in the order of the menu. */
+export const componentPages = pages.filter(({ path }) => path.startsWith("/components/"));

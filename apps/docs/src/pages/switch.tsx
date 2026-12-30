@@ -36,7 +36,7 @@ const props: PropDoc[] = [
 
 export function SwitchPage() {
   return (
-    <Page title="Switch" intro="Turns a setting on or off right away.">
+    <Page title="Switch" stage="switch" intro="Turns a setting on or off right away.">
       <Example
         title="Basic"
         description="Use it when the change happens at once. If people press a save button afterwards, use a Checkbox."

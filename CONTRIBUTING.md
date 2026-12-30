@@ -92,7 +92,8 @@ To move work from `standby` to `main`:
 
 1. Raise `version` in `packages/ui/package.json`, and move that through `standby` to `main`. Until 1.0,
    raise the middle number for new components or a change that breaks existing code, and the last number
-   for fixes.
+   for fixes. Run `pnpm build` and `pnpm --filter docs measure` too, so the docs site shows the
+   components' current download sizes.
 2. On an up-to-date `main`, run `npm login`, then `pnpm publish` in `packages/ui`. It builds first.
 
 A published version can't be replaced, so a mistake needs a new version.

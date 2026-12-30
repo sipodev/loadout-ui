@@ -454,3 +454,15 @@ export function TerminalBlocks(): ReactElement {
     </div>
   );
 }
+
+/** A few of the blocks, for the home page. */
+export function TerminalSampler(): ReactElement {
+  return (
+    <div className="grid gap-px border-theme border-solid border-border bg-border @3xl:grid-cols-12">
+      <Login />
+      <Deploy />
+      <Services />
+      <Logs />
+    </div>
+  );
+}

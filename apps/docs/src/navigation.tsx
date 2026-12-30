@@ -45,8 +45,8 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
         title: "Getting started",
         description:
           "React components with three themes and five palettes each. Pick a look at the top of the page to see everything change.",
-        keywords: "install setup npm styles fonts",
-        headings: ["What you need", "Add the styles", "Use a component"],
+        keywords: "install setup npm styles fonts ai skill claude cursor codex agent",
+        headings: ["What you need", "Add the styles", "Use a component", "Work with AI tools"],
         element: <GettingStartedPage />,
       },
       {

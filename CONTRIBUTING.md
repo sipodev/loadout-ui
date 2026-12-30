@@ -52,6 +52,10 @@ Without `data-mode`, a palette shows its own mode, which `themes.ts` lists.
    its category in `apps/docs/src/navigation.tsx`: Basic, or Forms for what is built from basic components.
    Add its description, headings and other names there too, which is what the search looks through.
 
+4. Describe it in the skill for AI tools, in `packages/ui/skills/loadout-ui/references/components.md`. A test
+   fails while something the library exports is missing there. Also update the skill when you rename or
+   change a prop.
+
 Draw icons inside a component with `<Icon name="..." />`, so an app can replace them. Don't import an icon
 package in `packages/ui`.
 

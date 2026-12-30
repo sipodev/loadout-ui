@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { IconProvider, Toaster } from "loadoutui";
 import { Check, ChevronDown, CircleAlert, Minus, X } from "lucide-react";
 import { NavLink, Route, Routes, useLocation } from "react-router";
@@ -17,7 +17,33 @@ const icons = {
   chevronDown: ChevronDown,
 };
 
+// Loaded on its own, because it brings many fonts and icons.
+const Customizer = lazy(async () => {
+  const [{ Customizer: component }] = await Promise.all([
+    import("./customizer/customizer"),
+    import("./customizer/fonts"),
+  ]);
+  return { default: component };
+});
+
 export function App() {
+  return (
+    <Routes>
+      <Route
+        path="/customizer"
+        element={
+          <Suspense>
+            <title>Customizer | Loadout UI</title>
+            <Customizer />
+          </Suspense>
+        }
+      />
+      <Route path="*" element={<Documentation />} />
+    </Routes>
+  );
+}
+
+function Documentation() {
   const location = useLocation();
   const { pathname } = location;
 
@@ -46,9 +72,15 @@ export function App() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 sm:px-6">
           <NavLink
             to="/"
-            className="focus-ring mr-auto font-display text-base font-(weight:--ui-display-weight) tracking-(--ui-display-tracking)"
+            className="focus-ring font-display text-base font-(weight:--ui-display-weight) tracking-(--ui-display-tracking)"
           >
             Loadout UI
+          </NavLink>
+          <NavLink
+            to="/customizer"
+            className="focus-ring mr-auto underline-offset-4 hover:underline"
+          >
+            Customizer
           </NavLink>
           <Search />
           <LookPicker />

@@ -51,8 +51,8 @@ export function ProjectName() {
 }
 ```
 
-The components are Button, Card, Checkbox, Dialog, Field, Form, Heading, IconButton, Input, Label, Menu, RadioGroup, Select,
-Switch, Tabs, Textarea, Toast and Tooltip.
+The components are Badge, Button, Card, Checkbox, Dialog, Field, Form, Heading, IconButton, Input, Label, Menu, Progress,
+RadioGroup, Select, Switch, Tabs, Textarea, Toast and Tooltip.
 
 ## Themes
 

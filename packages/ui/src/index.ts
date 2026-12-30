@@ -1,3 +1,4 @@
+export { Badge, type BadgeProps } from "./components/badge/badge";
 export {
   Button,
   ButtonLink,
@@ -59,6 +60,7 @@ export {
   MenuSeparator,
   MenuTrigger,
 } from "./components/menu/menu";
+export { Progress, type ProgressProps } from "./components/progress/progress";
 export {
   RadioGroup,
   type RadioGroupItem,

@@ -29,6 +29,7 @@
   --ui-font-body: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --ui-display-weight: 400;
   --ui-display-tracking: 0.04em;
+  --ui-display-scale: 1;
   --ui-font-control: "Jersey 10", "Space Grotesk", ui-sans-serif, sans-serif;
   --ui-control-weight: 400;
   --ui-control-tracking: 0.02em;

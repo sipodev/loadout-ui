@@ -87,6 +87,7 @@ The [package README](packages/ui/README.md) covers theme pickers, messages and f
 | Form controls | Checkbox, Field, Input, Label, Radio group, Select, Switch, Textarea  |
 | Forms         | Form, and HookForm for [React Hook Form](https://react-hook-form.com) |
 | Layout        | Card, Heading, Tabs                                                   |
+| Status        | Badge, Progress                                                       |
 | Over the page | Dialog, Toast, Tooltip                                                |
 
 The [documentation](https://loadout-ui.web.app) has live examples, code and props for each of them. For a

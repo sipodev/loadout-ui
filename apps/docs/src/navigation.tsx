@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 
 import { FormValidationPage } from "./pages/form-validation";
+import { BadgePage } from "./pages/badge";
 import { ButtonPage } from "./pages/button";
 import { DialogPage } from "./pages/dialog";
 import { FieldPage } from "./pages/field";
@@ -14,6 +15,7 @@ import { CardPage } from "./pages/card";
 import { CheckboxPage } from "./pages/checkbox";
 import { SelectPage } from "./pages/select";
 import { MenuPage } from "./pages/menu";
+import { ProgressPage } from "./pages/progress";
 import { RadioGroupPage } from "./pages/radio-group";
 import { SwitchPage } from "./pages/switch";
 import { ToastPage } from "./pages/toast";
@@ -75,6 +77,14 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
   {
     title: "Basic",
     pages: [
+      {
+        path: "/components/badge",
+        title: "Badge",
+        description: "A short label for a status, a count or a category.",
+        keywords: "tag chip pill status label",
+        headings: ["Variants", "With icons"],
+        element: <BadgePage />,
+      },
       {
         path: "/components/button",
         title: "Button",
@@ -147,6 +157,14 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
         keywords: "dropdown actions context",
         headings: ["Actions", "Options to tick", "With icons"],
         element: <MenuPage />,
+      },
+      {
+        path: "/components/progress",
+        title: "Progress",
+        description: "Shows how far along something is.",
+        keywords: "bar loading percent health meter",
+        headings: ["In segments", "When you don't know how long"],
+        element: <ProgressPage />,
       },
       {
         path: "/components/radio-group",

@@ -29,6 +29,7 @@
   --ui-font-body: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --ui-display-weight: 500;
   --ui-display-tracking: 0em;
+  --ui-display-scale: 1;
   --ui-font-control: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --ui-control-weight: 500;
   --ui-control-tracking: 0em;

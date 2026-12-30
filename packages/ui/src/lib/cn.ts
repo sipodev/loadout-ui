@@ -10,11 +10,14 @@ const twMerge = extendTailwindMerge<"focus-ring">({
   extend: {
     theme: {
       font: ["display", "body", "control"],
-      radius: ["theme", "theme-sm"],
+      radius: ["theme", "theme-sm", "theme-xs"],
       shadow: ["theme", "control", "pressed"],
     },
     classGroups: {
-      "font-size": [{ "text-control": ["xs", "sm", "base"] }],
+      "font-size": [
+        { "text-control": ["xs", "sm", "base"] },
+        { "text-display": ["sm", "md", "lg", "xl"] },
+      ],
       "border-w": ["border-theme"],
       "border-w-t": ["border-t-theme"],
       "border-w-b": ["border-b-theme"],

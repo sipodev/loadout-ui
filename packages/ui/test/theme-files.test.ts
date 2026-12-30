@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { tokenContrast } from "./contrast";
+import { contrastFailures } from "./contrast";
 import { applyLook, looks } from "./themes";
 import { themes } from "../src/themes";
 
@@ -77,39 +77,9 @@ describe("theme files", () => {
   });
 });
 
-const TEXT = 4.5;
-const SHAPE = 3;
-
-const pairs = [
-  ["foreground", "background", TEXT],
-  ["muted-foreground", "background", TEXT],
-  ["surface-foreground", "surface", TEXT],
-  ["muted-foreground", "surface", TEXT],
-  ["foreground", "input-background", TEXT],
-  ["muted-foreground", "input-background", TEXT],
-  ["foreground", "muted", TEXT],
-  ["surface-foreground", "muted", TEXT],
-  ["primary-foreground", "primary", TEXT],
-  ["primary-foreground", "primary-hover", TEXT],
-  ["secondary-foreground", "secondary", TEXT],
-  ["secondary-foreground", "secondary-hover", TEXT],
-  ["destructive-foreground", "destructive", TEXT],
-  ["destructive-foreground", "destructive-hover", TEXT],
-  ["destructive-text", "background", TEXT],
-  ["destructive-text", "surface", TEXT],
-  ["destructive-text", "input-background", TEXT],
-  ["ring", "background", SHAPE],
-  ["ring", "surface", SHAPE],
-  ["input", "background", SHAPE],
-  ["input", "surface", SHAPE],
-] as const;
-
 describe("contrast", () => {
   it.each(looks)("$theme $palette $mode meets WCAG AA", (look) => {
     applyLook(look);
-    const failures = pairs
-      .map(([a, b, minimum]) => ({ pair: `${a} on ${b}`, ratio: tokenContrast(a, b), minimum }))
-      .filter(({ ratio, minimum }) => ratio < minimum);
-    expect(failures).toEqual([]);
+    expect(contrastFailures()).toEqual([]);
   });
 });

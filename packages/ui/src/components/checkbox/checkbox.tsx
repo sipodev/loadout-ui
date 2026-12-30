@@ -28,7 +28,7 @@ export function Checkbox({
         indeterminate={indeterminate}
         className={cn(
           optionBox,
-          "mt-0.5 inline-flex size-5 items-center justify-center rounded-theme-sm text-primary-foreground",
+          "mt-0.5 inline-flex size-5 items-center justify-center rounded-theme-xs text-primary-foreground",
           "data-indeterminate:border-ring data-indeterminate:bg-primary",
         )}
       >

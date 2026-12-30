@@ -158,6 +158,17 @@ Some controls need a helper from `loadoutui/hook-form`: spread `selectProps(fiel
 `checkboxProps(field)` on a Checkbox, `radioGroupProps(field)` on a RadioGroup and `switchProps(field)`
 on a Switch.
 
+## Work with AI tools
+
+A skill teaches AI tools such as Claude Code, Cursor and Codex how to use the components, forms and
+themes. Add it to your project with [skills](https://github.com/vercel-labs/skills):
+
+```sh
+npx skills add sipodev/loadout-ui
+```
+
+The package contains the same skill. `npx skills sync` adds the one that matches your installed version.
+
 ## License
 
 MIT

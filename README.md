@@ -93,6 +93,17 @@ The [package README](packages/ui/README.md) covers theme pickers, messages and f
 The [documentation](https://loadout-ui.web.app) has live examples, code and props for each of them. For a
 complete app, see [`examples/game-backlog`](examples/game-backlog).
 
+## Work with AI tools
+
+A skill teaches AI tools such as Claude Code, Cursor and Codex how to use the components, forms and
+themes. Add it to your project with [skills](https://github.com/vercel-labs/skills):
+
+```sh
+npx skills add sipodev/loadout-ui
+```
+
+The package contains the same skill. `npx skills sync` adds the one that matches your installed version.
+
 ## Project status
 
 Loadout UI is in active development. Until 1.0.0:

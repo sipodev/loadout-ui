@@ -9,6 +9,7 @@ const names: Record<IconPackageId, Record<keyof IconSet, string>> = {
     close: "X",
     alert: "TriangleAlert",
     chevronDown: "ChevronDown",
+    calendar: "Calendar",
   },
   pixelarticons: {
     check: "Check",
@@ -16,6 +17,7 @@ const names: Record<IconPackageId, Record<keyof IconSet, string>> = {
     close: "Close",
     alert: "WarningDiamond",
     chevronDown: "ChevronDown",
+    calendar: "Calendar",
   },
   carbon: {
     check: "Checkmark",
@@ -23,6 +25,7 @@ const names: Record<IconPackageId, Record<keyof IconSet, string>> = {
     close: "Close",
     alert: "WarningAlt",
     chevronDown: "ChevronDown",
+    calendar: "Calendar",
   },
 };
 

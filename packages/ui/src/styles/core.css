@@ -94,6 +94,12 @@
   mask: var(--ui-spinner-mask) center / contain no-repeat;
 }
 
+/* The browser's own scrollbars, in the theme's colours. ScrollArea draws its own instead. */
+@utility scrollbar-theme {
+  scrollbar-color: var(--ui-input) transparent;
+  scrollbar-width: thin;
+}
+
 /* Keyboard focus: an outline in every theme, plus the theme's optional glow. */
 @utility focus-ring {
   &:focus-visible {

@@ -53,8 +53,9 @@ export function ProjectName() {
 }
 ```
 
-The components are Badge, Button, Card, Checkbox, Dialog, Field, Form, Heading, IconButton, Input, Label, Menu, Progress,
-RadioGroup, Select, Switch, Tabs, Textarea, Toast and Tooltip.
+The components are Accordion, Badge, Button, Calendar, Card, Checkbox, Combobox, DatePicker, Dialog, Field, Form,
+Heading, IconButton, Input, Item, Label, Menu, Pagination, Popover, Progress, RadioGroup, ScrollArea, Select, Switch,
+Table, Tabs, Textarea, Toast and Tooltip.
 
 ## Themes
 
@@ -131,7 +132,7 @@ import { Mail, Plus, Settings } from "lucide-react";
 
 To replace the icons that components draw themselves, such as the tick in a Checkbox, put
 `<IconProvider icons={{ check: Check, close: X }}>` around your app. The names are `check`, `minus`,
-`close`, `alert` and `chevronDown`.
+`close`, `alert`, `chevronDown` and `calendar`.
 
 ## Messages
 
@@ -171,8 +172,8 @@ export function NameForm() {
 ```
 
 Some controls need a helper from `loadoutui/hook-form`: spread `selectProps(field)` on a Select,
-`checkboxProps(field)` on a Checkbox, `radioGroupProps(field)` on a RadioGroup and `switchProps(field)`
-on a Switch.
+`comboboxProps(field)` on a Combobox, `datePickerProps(field)` on a DatePicker, `checkboxProps(field)` on a
+Checkbox, `radioGroupProps(field)` on a RadioGroup and `switchProps(field)` on a Switch.
 
 ## Work with AI tools
 

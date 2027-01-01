@@ -17,8 +17,6 @@ import {
   Menu,
   MenuContent,
   MenuItem,
-  MenuLinkItem,
-  MenuSeparator,
   MenuTrigger,
   Toaster,
   Tooltip,
@@ -28,6 +26,7 @@ import type { ThemeId } from "loadoutui/themes";
 import { Ellipsis, Redo2, RotateCcw, Shuffle, Undo2, X } from "lucide-react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 
+import { HeaderMenu } from "../site/header-menu";
 import { Logo } from "../site/logo";
 import { BasicBlocks } from "./blocks/basic";
 import { RetroBlocks } from "./blocks/retro";
@@ -89,6 +88,7 @@ export function Customizer(): ReactElement {
   const [message, setMessage] = useState(first.message);
   const [fieldTest, setFieldTest] = useState(searchParams.get("view") === "field");
   const [slot, setSlot] = useState<GearSlot>("titleFont");
+  const [menuOpen, setMenuOpen] = useState(false);
   const [trayOpen, setTrayOpen] = useState(false);
   const [tried, setTried] = useState<Item>();
   const [dragged, setDragged] = useState<Item>();
@@ -234,6 +234,15 @@ export function Customizer(): ReactElement {
   );
   const getCode = <Button onClick={() => setDialogOpen(true)}>Get the code</Button>;
 
+  const tabs = (stacked: boolean) => (
+    <LoadoutTabs
+      state={state}
+      onSwitch={switchTo}
+      onRename={(index, name) => dispatch({ type: "rename", index, name })}
+      stacked={stacked}
+    />
+  );
+
   const moreActions = (
     <Menu>
       <MenuTrigger
@@ -250,9 +259,6 @@ export function Customizer(): ReactElement {
             {label}
           </MenuItem>
         ))}
-        <MenuSeparator />
-        <MenuLinkItem render={<Link to="/docs" />}>Docs</MenuLinkItem>
-        <MenuLinkItem render={<Link to="/components" />}>Components</MenuLinkItem>
       </MenuContent>
     </Menu>
   );
@@ -264,24 +270,25 @@ export function Customizer(): ReactElement {
     <IconPackageContext value={shown.icons}>
       <IconProvider icons={iconSets[shown.icons]}>
         <div className="flex h-dvh flex-col overflow-hidden [--font-mono:'IBM_Plex_Mono',monospace]">
-          <header className="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1.5 border-b-theme border-border bg-surface px-2 py-1.5 text-surface-foreground sm:px-4 lg:h-14 lg:flex-nowrap lg:gap-x-3 lg:py-0">
-            <Link to="/" className="flex items-center gap-2 focus-ring px-1 font-semibold">
+          <header className="flex h-14 shrink-0 items-center gap-2 border-b-theme border-border bg-surface px-2 text-surface-foreground sm:px-4 lg:gap-3">
+            <Link
+              to="/"
+              className="flex shrink-0 items-center gap-2 rounded-theme-sm px-1 font-semibold focus-ring"
+            >
               <Logo className="size-8 shrink-0" />
-              Loadout UI
+              <span className="max-lg:sr-only">Loadout UI</span>
             </Link>
-            <h1 className="mr-auto border-l border-border pl-2 lg:mr-2 lg:pl-3">Customizer</h1>
-            <LoadoutTabs
-              state={state}
-              onSwitch={switchTo}
-              onRename={(index, name) => dispatch({ type: "rename", index, name })}
-            />
-            <fieldset aria-label="View" className="flex gap-1">
+            <h1 className="mr-auto min-w-0 truncate max-[22rem]:sr-only border-l border-border pl-2 lg:mr-2 lg:shrink-0 lg:pl-3">
+              Customizer
+            </h1>
+            <div className="mr-auto min-w-0 max-lg:hidden">{tabs(false)}</div>
+            <fieldset aria-label="View" className="flex min-w-0 gap-1 lg:shrink-0">
               {[false, true].map((view) => (
                 <Button
                   key={String(view)}
                   variant={view === fieldTest ? "secondary" : "ghost"}
                   size="sm"
-                  className="max-lg:px-2"
+                  className="min-w-0 max-lg:shrink max-lg:overflow-hidden max-lg:px-2"
                   aria-pressed={view === fieldTest}
                   aria-keyshortcuts="F"
                   title="Press F to switch between loadout and field test"
@@ -291,7 +298,7 @@ export function Customizer(): ReactElement {
                 </Button>
               ))}
             </fieldset>
-            <nav aria-label="Main" className="flex gap-1 max-lg:hidden">
+            <nav aria-label="Main" className="flex shrink-0 gap-1 max-lg:hidden">
               <ButtonLink variant="ghost" size="sm" render={<Link to="/docs" />}>
                 Docs
               </ButtonLink>
@@ -299,6 +306,25 @@ export function Customizer(): ReactElement {
                 Components
               </ButtonLink>
             </nav>
+            <HeaderMenu open={menuOpen} onOpenChange={setMenuOpen}>
+              <nav aria-label="Main" className="flex flex-col gap-1">
+                {[
+                  { to: "/docs", label: "Docs" },
+                  { to: "/components", label: "Components" },
+                ].map(({ to, label }) => (
+                  <ButtonLink
+                    key={to}
+                    variant="ghost"
+                    size="sm"
+                    className="h-10 justify-start"
+                    render={<Link to={to} />}
+                  >
+                    {label}
+                  </ButtonLink>
+                ))}
+              </nav>
+              <div className="border-t-theme border-border pt-4">{tabs(true)}</div>
+            </HeaderMenu>
           </header>
 
           {message && (

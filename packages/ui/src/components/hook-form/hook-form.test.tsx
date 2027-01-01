@@ -9,13 +9,22 @@ import { expectAccessible } from "../../../test/accessibility";
 import { applyLook, looks } from "../../../test/themes";
 import { Button } from "../button/button";
 import { Checkbox } from "../checkbox/checkbox";
+import { Combobox } from "../combobox/combobox";
+import { DatePicker } from "../date-picker/date-picker";
 import { FormSubmit } from "../form/form";
 import { Input } from "../input/input";
 import { RadioGroup } from "../radio-group/radio-group";
 import { Select } from "../select/select";
 import { Switch } from "../switch/switch";
 import { Textarea } from "../textarea/textarea";
-import { checkboxProps, radioGroupProps, selectProps, switchProps } from "./control-props";
+import {
+  checkboxProps,
+  comboboxProps,
+  datePickerProps,
+  radioGroupProps,
+  selectProps,
+  switchProps,
+} from "./control-props";
 import { HookForm, HookFormField } from "./hook-form";
 
 const plans = [
@@ -244,3 +253,44 @@ it.each(looks)(
     await expectAccessible(screen.container);
   },
 );
+
+const tripSchema = z.object({
+  city: z.string("Pick a city.").min(1, "Pick a city."),
+  day: z.iso.date("Enter a day."),
+});
+
+function TripForm({ onSubmit }: { onSubmit: (values: z.infer<typeof tripSchema>) => void }) {
+  const form = useForm({
+    resolver: zodResolver(tripSchema),
+    defaultValues: { city: "", day: "" },
+  });
+  return (
+    <HookForm form={form} onSubmit={onSubmit}>
+      <HookFormField control={form.control} name="city" label="City">
+        {(field) => <Combobox {...comboboxProps(field)} items={[{ value: "os", label: "Oslo" }]} />}
+      </HookFormField>
+      <HookFormField control={form.control} name="day" label="Day">
+        {(field) => <DatePicker {...datePickerProps(field)} locale="en" />}
+      </HookFormField>
+      <FormSubmit>Book</FormSubmit>
+    </HookForm>
+  );
+}
+
+it("connects a Combobox and a DatePicker", async () => {
+  const onSubmit = vi.fn();
+  const screen = await render(<TripForm onSubmit={onSubmit} />);
+  const save = screen.getByRole("button", { name: "Book" });
+  await save.click();
+  await expect.element(screen.getByText("Pick a city.")).toBeVisible();
+  await expect.element(screen.getByText("Enter a day.")).toBeVisible();
+  const city = screen.getByRole("combobox", { name: "City" });
+  await expect.element(city).toHaveFocus();
+
+  await city.fill("os");
+  await screen.getByRole("option", { name: "Oslo" }).click();
+  await screen.getByRole("textbox", { name: "Day" }).fill("Jan 31, 2027");
+  await save.click();
+  await vi.waitFor(() => expect(onSubmit).toHaveBeenCalledOnce());
+  expect(onSubmit.mock.lastCall?.[0]).toEqual({ city: "os", day: "2027-01-31" });
+});

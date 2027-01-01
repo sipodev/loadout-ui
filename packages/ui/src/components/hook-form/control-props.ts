@@ -6,6 +6,8 @@ import type {
 } from "react-hook-form";
 
 import type { CheckboxProps } from "../checkbox/checkbox";
+import type { ComboboxProps } from "../combobox/combobox";
+import type { DatePickerProps } from "../date-picker/date-picker";
 import type { RadioGroupProps } from "../radio-group/radio-group";
 import type { SelectProps } from "../select/select";
 import type { SwitchProps } from "../switch/switch";
@@ -26,6 +28,35 @@ export function selectProps<Values extends FieldValues, Name extends FieldPath<V
 > {
   // An empty value shows the placeholder.
   return { value: value || null, onValueChange: onChange, ref, disabled };
+}
+
+/** Connects a Combobox to a HookFormField: `<Combobox {...comboboxProps(field)} items={cities} />`. */
+export function comboboxProps<Values extends FieldValues, Name extends FieldPath<Values>>({
+  value,
+  onChange,
+  onBlur,
+  ref,
+  disabled = false,
+}: ControllerRenderProps<Values, Name>): Required<
+  Pick<
+    ComboboxProps<TextOf<FieldPathValue<Values, Name>>>,
+    "value" | "onValueChange" | "onBlur" | "ref" | "disabled"
+  >
+> {
+  return { value: value || null, onValueChange: onChange, onBlur, ref, disabled };
+}
+
+/** Connects a DatePicker to a HookFormField: `<DatePicker {...datePickerProps(field)} />`. */
+export function datePickerProps<Values extends FieldValues, Name extends FieldPath<Values>>({
+  value,
+  onChange,
+  onBlur,
+  ref,
+  disabled = false,
+}: ControllerRenderProps<Values, Name>): Required<
+  Pick<DatePickerProps, "value" | "onValueChange" | "onBlur" | "ref" | "disabled">
+> {
+  return { value: value || null, onValueChange: onChange, onBlur, ref, disabled };
 }
 
 /** Connects a Checkbox to a HookFormField: `<Checkbox {...checkboxProps(field)}>Agree</Checkbox>`. */

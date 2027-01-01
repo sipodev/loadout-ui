@@ -1,14 +1,5 @@
 import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from "react";
-import {
-  Button,
-  ButtonLink,
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogTrigger,
-  IconProvider,
-  Toaster,
-} from "loadoutui";
+import { ButtonLink, IconProvider, Toaster } from "loadoutui";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 
 import "../customizer/fonts";
@@ -19,6 +10,7 @@ import { useShortcuts } from "../customizer/use-shortcuts";
 import { pages } from "../navigation";
 import { rememberPage } from "../search/recent-pages";
 import { Search } from "../search/search";
+import { HeaderMenu } from "./header-menu";
 import { LoadoutsProvider, useLoadouts } from "./loadouts";
 import { Logo } from "./logo";
 import { SideMenu } from "./side-menu";
@@ -77,6 +69,14 @@ function Frame() {
     <Lamp loadout={loadout} onChange={(next) => dispatch({ type: "change", loadout: next })} />
   );
 
+  const tabs = (stacked: boolean) => (
+    <LoadoutTabs
+      state={state}
+      onSwitch={(index) => dispatch({ type: "switch", index })}
+      stacked={stacked}
+    />
+  );
+
   return (
     <IconPackageContext value={loadout.icons}>
       <IconProvider icons={iconSets[loadout.icons]}>
@@ -94,15 +94,15 @@ function Frame() {
             ref={header}
             className="sticky top-0 z-10 border-b-theme border-border bg-surface text-surface-foreground"
           >
-            <div className="mx-auto flex max-w-[92rem] flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2 sm:px-6">
+            <div className="mx-auto flex max-w-[92rem] items-center gap-3 px-3 py-2 sm:px-6">
               <Link
                 to="/"
-                className="mr-auto flex items-center gap-2 rounded-theme-sm px-1 font-display text-display-sm font-(weight:--ui-display-weight) tracking-(--ui-display-tracking) focus-ring lg:mr-1"
+                className="mr-auto flex min-w-0 items-center gap-2 rounded-theme-sm px-1 font-display text-display-sm font-(weight:--ui-display-weight) tracking-(--ui-display-tracking) focus-ring lg:mr-0 lg:shrink-0"
               >
                 <Logo className="size-8 shrink-0" />
-                Loadout UI
+                <span className="truncate">Loadout UI</span>
               </Link>
-              <nav aria-label="Main" className="mr-auto flex gap-1 max-lg:hidden">
+              <nav aria-label="Main" className="mr-auto flex shrink-0 gap-1 max-lg:hidden">
                 {areas.map(({ to, label }) => (
                   <ButtonLink
                     key={to}
@@ -114,41 +114,32 @@ function Frame() {
                   </ButtonLink>
                 ))}
               </nav>
-              <div className="min-w-0 max-xl:order-last max-xl:w-full xl:*:mr-0">
-                <LoadoutTabs
-                  state={state}
-                  onSwitch={(index) => dispatch({ type: "switch", index })}
-                />
-              </div>
+              <div className="min-w-0 max-lg:hidden">{tabs(false)}</div>
               <Search />
-              <div className="flex max-lg:hidden">{lamp}</div>
-              <Dialog
+              <div className="flex shrink-0 max-lg:hidden">{lamp}</div>
+              <HeaderMenu
                 open={menuOpenAt === location}
                 onOpenChange={(open) => setMenuOpenAt(open ? location : undefined)}
               >
-                <DialogTrigger
-                  render={<Button variant="secondary" size="sm" className="lg:hidden" />}
-                >
-                  Menu
-                </DialogTrigger>
-                <DialogContent className="flex flex-col gap-5">
-                  <DialogTitle>Menu</DialogTitle>
-                  <nav aria-label="Main" className="flex flex-wrap gap-2">
-                    {areas.map(({ to, label }) => (
-                      <ButtonLink
-                        key={to}
-                        size="sm"
-                        variant="secondary"
-                        render={<NavLink to={to} />}
-                      >
-                        {label}
-                      </ButtonLink>
-                    ))}
-                  </nav>
+                <nav aria-label="Main" className="flex flex-col gap-1">
+                  {areas.map(({ to, label }) => (
+                    <ButtonLink
+                      key={to}
+                      size="sm"
+                      variant={pathname.startsWith(to) ? "secondary" : "ghost"}
+                      className="h-10 justify-start"
+                      render={<NavLink to={to} />}
+                    >
+                      {label}
+                    </ButtonLink>
+                  ))}
+                </nav>
+                <div className="flex flex-col gap-3 border-y-(length:--ui-border-width) border-border py-4">
+                  {tabs(true)}
                   <div className="flex">{lamp}</div>
-                  <SideMenu />
-                </DialogContent>
-              </Dialog>
+                </div>
+                <SideMenu />
+              </HeaderMenu>
             </div>
           </header>
           <Outlet />

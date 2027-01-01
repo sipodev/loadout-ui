@@ -58,6 +58,7 @@ export function Button({
   size = "md",
   loading = false,
   disabled = false,
+  focusableWhenDisabled = loading && !disabled,
   className,
   children,
   ...props
@@ -66,7 +67,7 @@ export function Button({
     <BaseButton
       {...props}
       disabled={disabled || loading}
-      focusableWhenDisabled={loading && !disabled}
+      focusableWhenDisabled={focusableWhenDisabled}
       aria-busy={loading || undefined}
       className={cn(buttonVariants({ variant, size }), className)}
     >

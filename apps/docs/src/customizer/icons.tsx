@@ -23,6 +23,7 @@ import CarbonCheckmark from "@carbon/icons-react/es/Checkmark.js";
 import CarbonSubtract from "@carbon/icons-react/es/Subtract.js";
 import CarbonClose from "@carbon/icons-react/es/Close.js";
 import CarbonWarningAlt from "@carbon/icons-react/es/WarningAlt.js";
+import CarbonCalendar from "@carbon/icons-react/es/Calendar.js";
 import CarbonChevronDown from "@carbon/icons-react/es/ChevronDown.js";
 import CarbonMap from "@carbon/icons-react/es/Map.js";
 import CarbonCurrency from "@carbon/icons-react/es/Currency.js";
@@ -33,6 +34,7 @@ import { clsx } from "clsx";
 import type { IconPackageId } from "loadoutui/loadout";
 import {
   Bell as LucideBell,
+  Calendar as LucideCalendar,
   Check as LucideCheck,
   ChevronDown as LucideChevronDown,
   Clock as LucideClock,
@@ -64,6 +66,7 @@ import {
   Zap as LucideZap,
 } from "lucide-react";
 import { Bell as PixelBell } from "pixelarticons/react/Bell.js";
+import { Calendar as PixelCalendar } from "pixelarticons/react/Calendar.js";
 import { Check as PixelCheck } from "pixelarticons/react/Check.js";
 import { ChevronDown as PixelChevronDown } from "pixelarticons/react/ChevronDown.js";
 import { Clock as PixelClock } from "pixelarticons/react/Clock.js";
@@ -126,6 +129,7 @@ const lucide = {
   close: LucideX,
   alert: LucideTriangleAlert,
   chevronDown: LucideChevronDown,
+  calendar: LucideCalendar,
   map: LucideMap,
   coins: LucideCoins,
   trophy: LucideTrophy,
@@ -162,6 +166,7 @@ const pixelarticons: Icons = {
   close: PixelClose,
   alert: PixelWarningDiamond,
   chevronDown: PixelChevronDown,
+  calendar: PixelCalendar,
   map: PixelMap,
   coins: PixelCoins,
   trophy: PixelTrophy,
@@ -195,6 +200,7 @@ const carbon: Icons = {
   close: CarbonClose,
   alert: CarbonWarningAlt,
   chevronDown: CarbonChevronDown,
+  calendar: CarbonCalendar,
   map: CarbonMap,
   coins: CarbonCurrency,
   trophy: CarbonTrophy,

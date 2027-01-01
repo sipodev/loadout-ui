@@ -13,10 +13,10 @@ export function SideMenu() {
         <div key={title}>
           <p className="mb-1 px-2 text-sm font-semibold">{title}</p>
           <ul className="flex flex-col gap-0.5">
-            {pages.map(({ path, title: name }) => (
+            {pages.map(({ path, title: name, shortTitle = name }) => (
               <li key={path}>
                 <NavLink to={path} end className={link}>
-                  {name}
+                  {shortTitle}
                 </NavLink>
               </li>
             ))}

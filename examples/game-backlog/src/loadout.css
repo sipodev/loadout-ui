@@ -1,0 +1,39 @@
+/* Loadout 5XzkTzreNP. The apply command replaces this file, so make changes somewhere else. */
+@import "loadoutui/core.css";
+@import "loadoutui/themes/basic.css";
+@import "loadoutui/themes/retro.css";
+@import "loadoutui/themes/terminal.css";
+@import "@fontsource/pixelify-sans/400.css";
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/jersey-10/400.css";
+@import "@fontsource/figtree/400.css";
+@import "@fontsource/figtree/500.css";
+@import "@fontsource/figtree/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+:root[data-theme="retro"] {
+  --ui-font-display: "Pixelify Sans", ui-sans-serif, system-ui, sans-serif;
+  --ui-display-weight: 400;
+  --ui-display-scale: 1;
+  --ui-font-body: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --ui-font-control: "Jersey 10", ui-sans-serif, system-ui, sans-serif;
+  --ui-control-weight: 400;
+  --ui-control-scale: 1.4;
+  --ui-radius: 0px;
+}
+
+:root[data-theme] {
+  font-size: 100%;
+
+  /* New Next.js projects, among others, take the page's colours from these two. */
+  --background: var(--ui-background);
+  --foreground: var(--ui-foreground);
+}
+
+:root[data-theme] body {
+  background-color: var(--ui-background);
+  color: var(--ui-foreground);
+  font-family: var(--ui-font-body);
+}

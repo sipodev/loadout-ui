@@ -1,21 +1,21 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Gamepad2 } from "lucide-react";
+import { useForm } from "react-hook-form";
+
+import { Button } from "./components/ui/button";
+import { Checkbox } from "./components/ui/checkbox";
 import {
-  Button,
-  Checkbox,
   Dialog,
   DialogClose,
   DialogContent,
   DialogFooter,
   DialogTitle,
-  FormSubmit,
-  Input,
-  Select,
-  Textarea,
-} from "loadoutui";
-import { checkboxProps, HookForm, HookFormField, selectProps } from "loadoutui/hook-form";
-import { Gamepad2 } from "lucide-react";
-import { useForm } from "react-hook-form";
-
+} from "./components/ui/dialog";
+import { FormSubmit } from "./components/ui/form";
+import { checkboxProps, HookForm, HookFormField, selectProps } from "./components/ui/hook-form";
+import { Input } from "./components/ui/input";
+import { Select } from "./components/ui/select";
+import { Textarea } from "./components/ui/textarea";
 import { type Game, type GameDetails, gameSchema, platforms, statuses } from "./games";
 
 interface GameDialogProps {

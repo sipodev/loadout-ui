@@ -1,4 +1,9 @@
-# Loadout UI
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="apps/docs/public/logo-name-dark.svg" />
+    <img src="apps/docs/public/logo-name-light.svg" alt="Loadout UI" height="64" />
+  </picture>
+</h1>
 
 Accessible React components that change their whole look with one attribute. Built on
 [Base UI](https://base-ui.com) and [Tailwind CSS](https://tailwindcss.com).

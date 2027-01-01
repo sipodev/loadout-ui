@@ -28,6 +28,7 @@ import type { ThemeId } from "loadoutui/themes";
 import { Ellipsis, Redo2, RotateCcw, Shuffle, Undo2, X } from "lucide-react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 
+import { Logo } from "../site/logo";
 import { BasicBlocks } from "./blocks/basic";
 import { RetroBlocks } from "./blocks/retro";
 import { TerminalBlocks } from "./blocks/terminal";
@@ -264,7 +265,8 @@ export function Customizer(): ReactElement {
       <IconProvider icons={iconSets[shown.icons]}>
         <div className="flex h-dvh flex-col overflow-hidden [--font-mono:'IBM_Plex_Mono',monospace]">
           <header className="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1.5 border-b-theme border-border bg-surface px-2 py-1.5 text-surface-foreground sm:px-4 lg:h-14 lg:flex-nowrap lg:gap-x-3 lg:py-0">
-            <Link to="/" className="focus-ring px-1 font-semibold">
+            <Link to="/" className="flex items-center gap-2 focus-ring px-1 font-semibold">
+              <Logo className="size-8 shrink-0" />
               Loadout UI
             </Link>
             <h1 className="mr-auto border-l border-border pl-2 lg:mr-2 lg:pl-3">Customizer</h1>

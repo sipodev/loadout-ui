@@ -20,6 +20,7 @@ import { pages } from "../navigation";
 import { rememberPage } from "../search/recent-pages";
 import { Search } from "../search/search";
 import { LoadoutsProvider, useLoadouts } from "./loadouts";
+import { Logo } from "./logo";
 import { SideMenu } from "./side-menu";
 
 const areas = [
@@ -96,8 +97,9 @@ function Frame() {
             <div className="mx-auto flex max-w-[92rem] flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2 sm:px-6">
               <Link
                 to="/"
-                className="mr-auto rounded-theme-sm px-1 font-display text-display-sm font-(weight:--ui-display-weight) tracking-(--ui-display-tracking) focus-ring lg:mr-1"
+                className="mr-auto flex items-center gap-2 rounded-theme-sm px-1 font-display text-display-sm font-(weight:--ui-display-weight) tracking-(--ui-display-tracking) focus-ring lg:mr-1"
               >
+                <Logo className="size-8 shrink-0" />
                 Loadout UI
               </Link>
               <nav aria-label="Main" className="mr-auto flex gap-1 max-lg:hidden">

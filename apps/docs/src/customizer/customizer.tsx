@@ -7,7 +7,6 @@ import {
   useReducer,
   useRef,
   useState,
-  useSyncExternalStore,
 } from "react";
 import { clsx } from "clsx";
 import {
@@ -21,23 +20,12 @@ import {
   MenuLinkItem,
   MenuSeparator,
   MenuTrigger,
-  restoreLook,
-  Switch,
   Toaster,
   Tooltip,
 } from "loadoutui";
 import { decodeLoadout, encodeLoadout, type Loadout } from "loadoutui/loadout";
 import type { ThemeId } from "loadoutui/themes";
-import {
-  Ellipsis,
-  Lightbulb,
-  LightbulbOff,
-  Redo2,
-  RotateCcw,
-  Shuffle,
-  Undo2,
-  X,
-} from "lucide-react";
+import { Ellipsis, Redo2, RotateCcw, Shuffle, Undo2, X } from "lucide-react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 
 import { BasicBlocks } from "./blocks/basic";
@@ -58,9 +46,11 @@ import {
 } from "./gear";
 import { frame, GearItem } from "./gear-item";
 import { IconPackageContext, iconSets } from "./icons";
+import { Lamp } from "./lamp";
 import { Leaders } from "./leaders";
 import { LoadoutTabs } from "./loadout-tabs";
 import { Rig } from "./rig";
+import { parts, rigLeaders } from "./rig-leaders";
 import { reducer, restoreLoadouts, saveLoadouts, type State } from "./saved-loadouts";
 import { pageScopeOf, scopeOf, takeOff, wear } from "./scope";
 import { Stats } from "./stats";
@@ -68,6 +58,8 @@ import { TakeHome } from "./take-home";
 import { ThemePicker } from "./theme-picker";
 import { Tray } from "./tray";
 import { usePopupScope } from "./use-popup-scope";
+import { useShortcuts } from "./use-shortcuts";
+import { useWide } from "./use-wide";
 
 const blocks: Record<ThemeId, () => ReactElement> = {
   basic: BasicBlocks,
@@ -77,12 +69,6 @@ const blocks: Record<ThemeId, () => ReactElement> = {
 
 /** How much larger the rig is than in a project. Each fills the stage at the largest text size. */
 const rigZoom: Record<ThemeId, number> = { basic: 1.4, retro: 1.3, terminal: 1.25 };
-
-const wide = window.matchMedia("(min-width: 64rem)");
-const subscribeToWide = (listener: () => void) => {
-  wide.addEventListener("change", listener);
-  return () => wide.removeEventListener("change", listener);
-};
 
 /** The saved loadouts, with the one from the page's address equipped in the active one. */
 function start(code: string | null): { state: State; message?: "invalid" | "opened" } {
@@ -108,7 +94,7 @@ export function Customizer(): ReactElement {
   const [equipped, setEquipped] = useState<{ slot: GearSlot; count: number }>();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [announcement, setAnnouncement] = useState("");
-  const isWide = useSyncExternalStore(subscribeToWide, () => wide.matches);
+  const isWide = useWide();
   const stage = useRef<HTMLDivElement>(null);
 
   const saved = state.saved[state.active];
@@ -124,15 +110,11 @@ export function Customizer(): ReactElement {
   );
   usePopupScope(canvas);
 
-  // The whole page wears the loadout, until someone goes back to the documentation.
-  useLayoutEffect(() => wear(document.documentElement, page), [page]);
-  useEffect(
-    () => () => {
-      takeOff(document.documentElement);
-      restoreLook();
-    },
-    [],
-  );
+  // The whole page wears the loadout.
+  useLayoutEffect(() => {
+    wear(document.documentElement, page);
+    return () => takeOff(document.documentElement);
+  }, [page]);
 
   useEffect(() => saveLoadouts(state), [state]);
 
@@ -171,22 +153,10 @@ export function Customizer(): ReactElement {
     setTrayOpen(false);
   }, []);
 
-  useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      const { target, key } = event;
-      if (event.ctrlKey || event.metaKey || event.altKey) return;
-      if (
-        target instanceof Element &&
-        target.closest("input:not([type=radio]), textarea, [role=combobox]")
-      )
-        return;
-      if (document.querySelector("[role=dialog], [role=menu], [role=listbox]")) return;
-      if (key.toLowerCase() === "f") showFieldTest(!fieldTest);
-      if (["1", "2", "3"].includes(key)) switchTo(Number(key) - 1);
-    }
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [fieldTest, showFieldTest, switchTo]);
+  useShortcuts((key) => {
+    if (key === "f") showFieldTest(!fieldTest);
+    if (["1", "2", "3"].includes(key)) switchTo(Number(key) - 1);
+  });
 
   const standard = standardLoadout(loadout.theme, loadout.mode);
   const actions = [
@@ -211,20 +181,7 @@ export function Customizer(): ReactElement {
     },
   ];
 
-  const lamp = (
-    <Switch
-      className="shrink-0 items-center self-center"
-      checked={loadout.mode === "light"}
-      onCheckedChange={(on) => change({ ...loadout, mode: on ? "light" : "dark" })}
-    >
-      {loadout.mode === "light" ? (
-        <Lightbulb className="size-4" />
-      ) : (
-        <LightbulbOff className="size-4" />
-      )}
-      <span className="max-lg:sr-only">Lamp</span>
-    </Switch>
-  );
+  const lamp = <Lamp loadout={loadout} onChange={change} compact />;
 
   const slotButton = ({ id, label }: (typeof gear)[number]) => {
     const open = id === slot;
@@ -293,7 +250,8 @@ export function Customizer(): ReactElement {
           </MenuItem>
         ))}
         <MenuSeparator />
-        <MenuLinkItem render={<Link to="/" />}>Documentation</MenuLinkItem>
+        <MenuLinkItem render={<Link to="/docs" />}>Docs</MenuLinkItem>
+        <MenuLinkItem render={<Link to="/components" />}>Components</MenuLinkItem>
       </MenuContent>
     </Menu>
   );
@@ -331,14 +289,14 @@ export function Customizer(): ReactElement {
                 </Button>
               ))}
             </fieldset>
-            <ButtonLink
-              variant="ghost"
-              size="sm"
-              className="max-lg:hidden"
-              render={<Link to="/" />}
-            >
-              Documentation
-            </ButtonLink>
+            <nav aria-label="Main" className="flex gap-1 max-lg:hidden">
+              <ButtonLink variant="ghost" size="sm" render={<Link to="/docs" />}>
+                Docs
+              </ButtonLink>
+              <ButtonLink variant="ghost" size="sm" render={<Link to="/components" />}>
+                Components
+              </ButtonLink>
+            </nav>
           </header>
 
           {message && (
@@ -423,7 +381,15 @@ export function Customizer(): ReactElement {
                     className="order-4 rounded-theme border-theme border-border bg-surface text-surface-foreground"
                   />
                 )}
-                <Leaders stage={stage} active={slot} withLines={isWide} equipped={equipped} />
+                <Leaders
+                  stage={stage}
+                  leaders={rigLeaders}
+                  body="rig"
+                  marks={parts[slot]}
+                  active={slot}
+                  withLines={isWide}
+                  equipped={equipped}
+                />
               </div>
             </main>
           )}

@@ -657,3 +657,15 @@ export function RetroBlocks(): ReactElement {
     </div>
   );
 }
+
+/** A few of the blocks, for the home page. */
+export function RetroSampler(): ReactElement {
+  const [hero, setHero] = useState(startHero);
+  return (
+    <div className="grid items-start gap-6 @3xl:grid-cols-12 @3xl:gap-8">
+      <Character hero={hero} setHero={setHero} />
+      <Inventory hero={hero} setHero={setHero} />
+      <Quests />
+    </div>
+  );
+}

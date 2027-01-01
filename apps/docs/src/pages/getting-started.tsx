@@ -5,7 +5,7 @@ export function GettingStartedPage() {
   return (
     <Page
       title="Getting started"
-      intro="React components with three themes and five palettes each. Pick a look at the top of the page to see everything change."
+      intro="Install the package, add the styles, and use your first component. It takes a few minutes."
     >
       <Section title="What you need">
         <Text>An app with React 19 and Tailwind CSS 4.</Text>

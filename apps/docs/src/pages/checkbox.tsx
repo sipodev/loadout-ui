@@ -44,7 +44,11 @@ const props: PropDoc[] = [
 
 export function CheckboxPage() {
   return (
-    <Page title="Checkbox" intro="Turns one option on or off, or picks several from a list.">
+    <Page
+      title="Checkbox"
+      stage="checkbox"
+      intro="Turns one option on or off, or picks several from a list."
+    >
       <Example
         title="Basic"
         description="Write the label so that ticking the box means yes."

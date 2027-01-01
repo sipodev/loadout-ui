@@ -30,7 +30,11 @@ const props: PropDoc[] = [
 
 export function TooltipPage() {
   return (
-    <Page title="Tooltip" intro="A short hint for a control, on hover and keyboard focus.">
+    <Page
+      title="Tooltip"
+      stage="tooltip"
+      intro="A short hint for a control, on hover and keyboard focus."
+    >
       <Example
         title="Basic"
         description="Keep it to a few words, and leave out anything people need. Touch screens don't show tooltips."

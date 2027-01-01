@@ -97,11 +97,14 @@ export function GearItem({ slot, loadout }: { slot: GearSlot; loadout: Loadout }
 }
 
 /** A tiny rig: a title, a line of text and two buttons. */
-export function MiniRig({ loadout }: { loadout: Loadout }) {
+export function MiniRig({ loadout, className }: { loadout: Loadout; className?: string }) {
   return (
     <InLoadout
       loadout={loadout}
-      className="flex h-10 w-12 shrink-0 flex-col justify-between rounded-theme-sm border-2 border-solid border-border bg-surface p-1 max-lg:hidden"
+      className={clsx(
+        "flex h-10 w-12 shrink-0 flex-col justify-between rounded-theme-sm border-2 border-solid border-border bg-surface p-1",
+        className,
+      )}
     >
       <span className="h-1 w-6 bg-surface-foreground" />
       <span className="h-0.5 bg-muted-foreground" />

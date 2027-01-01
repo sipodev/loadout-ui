@@ -1,23 +1,35 @@
 import type { ReactNode } from "react";
 import { Heading } from "loadoutui";
 
+import { Inspection } from "../stage/inspection";
+import { stages } from "../stage/stages";
+
 export function Page({
   title,
   intro,
+  stage: name,
   children,
 }: {
   title: string;
   intro: ReactNode;
+  /** The component to put on the inspection stage, by the end of its page's path. */
+  stage?: string;
   children: ReactNode;
 }) {
+  const stage = name === undefined ? undefined : stages[name];
   return (
-    <article className="max-w-3xl">
+    <article className="max-w-5xl">
       {/* The search moves focus to a heading, which needs a tabIndex for that. */}
       <Heading level={1} tabIndex={-1} className="outline-hidden">
         {title}
       </Heading>
       <p className="mt-3 max-w-prose text-lg text-muted-foreground">{intro}</p>
-      {children}
+      {name !== undefined && stage && (
+        <div className="mt-6">
+          <Inspection name={name} title={title} stage={stage} />
+        </div>
+      )}
+      <div className="max-w-3xl">{children}</div>
     </article>
   );
 }

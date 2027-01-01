@@ -39,6 +39,7 @@ export function RadioGroupPage() {
   return (
     <Page
       title="Radio group"
+      stage="radio-group"
       intro="Picks one option from a few that are all visible. For more than about five, use a Select."
     >
       <Example

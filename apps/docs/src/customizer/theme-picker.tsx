@@ -44,7 +44,7 @@ export function ThemePicker({
               onChange={() => onPick(id)}
               className="absolute inset-0 cursor-pointer appearance-none rounded-theme focus-ring"
             />
-            {!compact && <MiniRig loadout={standard} />}
+            {!compact && <MiniRig loadout={standard} className="max-lg:hidden" />}
             <span className="truncate" style={titleStyle(standard, compact ? "0.8125rem" : "1em")}>
               {label}
             </span>

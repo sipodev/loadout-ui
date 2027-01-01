@@ -22,7 +22,7 @@ const props: PropDoc[] = [
 
 export function HeadingPage() {
   return (
-    <Page title="Heading" intro="A heading in the theme's own font.">
+    <Page title="Heading" stage="heading" intro="A heading in the theme's own font.">
       <Example
         title="Sizes"
         description="Pick the level by where the heading sits on the page, since screen reader users jump between levels. If it then looks too large or small, set the size."

@@ -446,3 +446,13 @@ export function BasicBlocks(): ReactElement {
     </div>
   );
 }
+
+/** A few of the blocks, for the home page. */
+export function BasicSampler(): ReactElement {
+  return (
+    <div className="grid items-start gap-6 @3xl:grid-cols-12 @3xl:gap-8">
+      <Projects />
+      <Notifications />
+    </div>
+  );
+}

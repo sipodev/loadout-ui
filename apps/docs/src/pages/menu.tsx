@@ -64,7 +64,7 @@ const props: PropDoc[] = [
 
 export function MenuPage() {
   return (
-    <Page title="Menu" intro="A list of actions that opens from a button.">
+    <Page title="Menu" stage="menu" intro="A list of actions that opens from a button.">
       <Example
         title="Actions"
         description="Put the action that removes something last, apart from the others."

@@ -16,6 +16,20 @@ messages, which open outside your layout, get the same look.
 `data-mode` is `light` or `dark`, and every palette has both. Without it, a palette shows its own mode: Basic
 is light, Terminal is dark, and in Retro game `handheld` and `overworld` are light and the rest are dark.
 
+## Apply a loadout code
+
+A 10-character code from https://loadout-ui.web.app/customizer stands for a theme, colours, fonts, icons,
+corners and a text size. In a Vite or Next.js project with Tailwind CSS 4, run this in the app's folder
+(version 0.7.0 or later):
+
+```sh
+npx loadoutui@latest apply <code> --yes
+```
+
+It writes `loadout.css` and `loadout.tsx` beside the main style sheet and sets the `<html>` attributes. Put
+the `Loadout` component from `loadout.tsx` around the app. Don't edit those two files, because the next
+code replaces them. Without `--yes` the command shows its changes and waits for an answer.
+
 ## Ship only one theme
 
 Replace `loadoutui/styles.css` with the core and the theme you use:

@@ -47,8 +47,15 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
         title: "Getting started",
         description:
           "Install the package, add the styles, and use your first component. It takes a few minutes.",
-        keywords: "install setup npm styles fonts ai skill claude cursor codex agent",
-        headings: ["What you need", "Add the styles", "Use a component", "Work with AI tools"],
+        keywords:
+          "install setup npm styles fonts command cli apply code ai skill claude cursor codex agent",
+        headings: [
+          "What you need",
+          "Add the styles",
+          "Use a component",
+          "Start from a loadout",
+          "Work with AI tools",
+        ],
         element: <GettingStartedPage />,
       },
       {

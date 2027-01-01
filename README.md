@@ -82,6 +82,13 @@ To change the look, set the theme and palette on the page and import that theme'
 Every palette works in light and dark. Without `data-mode="light"` or `data-mode="dark"`, a palette uses
 the mode that suits it: Basic is light, Terminal is dark, and Retro game has both.
 
+Or pick a look in the [customizer](https://loadout-ui.web.app/customizer) and set it up in a Vite or Next.js
+project with the code it gives you:
+
+```sh
+npx loadoutui@latest apply <code>
+```
+
 The [package README](packages/ui/README.md) covers theme pickers, messages and form validation.
 
 ## Components

@@ -14,4 +14,5 @@ export {
   textSizes,
   themeOptions,
 } from "./loadout/options";
+export { loadoutAttributes, loadoutStyleSheet } from "./loadout/style-sheet";
 export { buttonFont, fontsOf, loadoutVariables } from "./loadout/variables";

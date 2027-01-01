@@ -1,43 +1,29 @@
 import { useRef, useState } from "react";
 import {
-  Button,
+  Check,
+  Clock,
+  Ellipsis,
+  type LucideIcon,
+  Pencil,
+  Play,
+  Plus,
+  RotateCcw,
+  Trash2,
+} from "lucide-react";
+
+import { Button, IconButton } from "./components/ui/button";
+import {
   Card,
   CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
-  Heading,
-  IconButton,
-  IconProvider,
-  Menu,
-  MenuContent,
-  MenuItem,
-  MenuSeparator,
-  MenuTrigger,
-  showToast,
-  Tab,
-  Tabs,
-  TabsList,
-  TabsPanel,
-  Toaster,
-} from "loadoutui";
-import {
-  Check,
-  ChevronDown,
-  CircleAlert,
-  Clock,
-  Ellipsis,
-  type LucideIcon,
-  Minus,
-  Pencil,
-  Play,
-  Plus,
-  RotateCcw,
-  Trash2,
-  X,
-} from "lucide-react";
-
+} from "./components/ui/card";
+import { Heading } from "./components/ui/heading";
+import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "./components/ui/menu";
+import { Tab, Tabs, TabsList, TabsPanel } from "./components/ui/tabs";
+import { showToast, Toaster } from "./components/ui/toast";
 import { GameDialog } from "./game-dialog";
 import { type Game, platforms, type Status, statuses, useGames } from "./games";
 import { LookPicker } from "./look-picker";
@@ -47,15 +33,6 @@ const moves: Record<Status, { to: Status; label: string; Icon: LucideIcon }> = {
   playing: { to: "finished", label: "Mark finished", Icon: Check },
   next: { to: "playing", label: "Start playing", Icon: Play },
   finished: { to: "playing", label: "Play again", Icon: RotateCcw },
-};
-
-/** Lucide for the icons that components draw themselves. */
-const icons = {
-  check: Check,
-  minus: Minus,
-  close: X,
-  alert: CircleAlert,
-  chevronDown: ChevronDown,
 };
 
 const listIcons: Record<Status, LucideIcon> = { playing: Play, next: Clock, finished: Check };
@@ -102,7 +79,7 @@ export function App() {
   }
 
   return (
-    <IconProvider icons={icons}>
+    <>
       <div className="mx-auto flex max-w-5xl flex-col gap-8 px-4 py-8 sm:px-6">
         <header className="flex flex-wrap items-center justify-between gap-4">
           <Heading level={1}>Game backlog</Heading>
@@ -219,6 +196,6 @@ export function App() {
         />
         <Toaster />
       </div>
-    </IconProvider>
+    </>
   );
 }

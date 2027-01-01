@@ -1,14 +1,14 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { restoreLook } from "loadoutui";
 
 import { App } from "./app";
+import { restoreLook } from "./hooks/use-look";
 import "./styles.css";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("index.html has no #root element");
 
-restoreLook({ theme: "retro" });
+restoreLook();
 createRoot(root).render(
   <StrictMode>
     <App />

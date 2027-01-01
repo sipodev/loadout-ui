@@ -10,12 +10,22 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@daypicker/react": "^10.0.3",
+    "@fontsource/figtree": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@fontsource/jersey-10": "^6.0.0",
+    "@fontsource/pixelify-sans": "^6.0.0",
+    "@fontsource/space-grotesk": "^6.0.1",
     "@hookform/resolvers": "^7.0.34",
-    "loadoutui": "0.6.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "loadoutui": "0.9.0",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.94.0",
+    "tailwind-merge": "^3.7.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {

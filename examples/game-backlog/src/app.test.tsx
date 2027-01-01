@@ -2,10 +2,11 @@ import axe from "axe-core";
 import { beforeEach, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
-import { closeToast, restoreLook } from "loadoutui";
 import { themes } from "loadoutui/themes";
 
 import { App } from "./app";
+import { closeToast } from "./components/ui/toast";
+import { restoreLook } from "./hooks/use-look";
 import "./styles.css";
 
 beforeEach(() => {
@@ -121,4 +122,13 @@ it("changes and remembers the look", async () => {
     palette: "plasma",
     mode: "light",
   });
+});
+
+it("shows the colours of the theme on the page", () => {
+  const { dataset } = document.documentElement;
+  const colours = themes.map(({ id, palettes }) => {
+    Object.assign(dataset, { theme: id, palette: palettes[0]?.id });
+    return getComputedStyle(document.documentElement).getPropertyValue("--ui-primary");
+  });
+  expect(new Set(colours).size).toBe(themes.length);
 });

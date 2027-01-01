@@ -19,22 +19,22 @@ pnpm dev      # docs site at http://localhost:5173, rebuilds as you edit
 pnpm check    # everything CI runs: formatting, lint, build, types and tests
 ```
 
-| Folder                      | What it holds                                                               |
-| --------------------------- | --------------------------------------------------------------------------- |
-| `packages/components`       | The components, as `loadoutui add` copies them into a project               |
-| `packages/ui`               | The npm package `loadoutui`: the styles, the command and the starter        |
-| `packages/starter`          | Makes the starter project, to run and test it                               |
-| `packages/create-loadoutui` | The npm package behind `npm create loadoutui`, which starts that command    |
-| `apps/docs`                 | The docs site, where `@/` is `packages/components/src`                      |
-| `examples/game-backlog`     | A small app that uses `loadoutui` from npm, not the code in this repository |
+| Folder                      | What it holds                                                            |
+| --------------------------- | ------------------------------------------------------------------------ |
+| `packages/components`       | The components, as `loadoutui add` copies them into a project            |
+| `packages/ui`               | The npm package `loadoutui`: the styles, the command and the starter     |
+| `packages/starter`          | Makes the starter project, to run and test it                            |
+| `packages/create-loadoutui` | The npm package behind `npm create loadoutui`, which starts that command |
+| `apps/docs`                 | The docs site, where `@/` is `packages/components/src`                   |
+| `examples/game-backlog`     | A small app that has components from npm, not from this repository       |
 
 `pnpm --filter starter dev` shows the starter project. Change it in `packages/ui/template`.
 
 To try the command in another project, run `pnpm build` and then
 `node <this folder>/packages/ui/dist/cli.mjs add button` there.
 
-Start the example with `pnpm --filter game-backlog dev`, at http://localhost:5174. After a release, move
-it to the new version to try that out.
+Start the example with `pnpm --filter game-backlog dev`, at http://localhost:5174. After a release, run
+`npx loadoutui@latest update` in its folder to try that out.
 
 ## How theming works
 

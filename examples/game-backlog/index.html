@@ -1,17 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html data-theme="retro" data-palette="console" data-mode="dark" lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Game backlog</title>
     <link rel="icon" href="data:," />
     <script>
-      // Sets the saved look before the first paint. A new visitor gets the retro theme.
-      let look = { theme: "retro", palette: "console" };
+      // Sets the saved look before the first paint. A new visitor gets the look on the html element.
       try {
-        look = JSON.parse(localStorage.getItem("loadoutui-look")) || look;
+        const look = JSON.parse(localStorage.getItem("loadoutui-look") || "{}");
+        Object.assign(document.documentElement.dataset, look);
       } catch {}
-      Object.assign(document.documentElement.dataset, look);
     </script>
   </head>
   <body class="bg-background font-body text-foreground">

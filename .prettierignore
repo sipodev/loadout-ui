@@ -1,3 +1,4 @@
 dist
 pnpm-lock.yaml
 packages/starter/app
+examples/game-backlog/loadout.json

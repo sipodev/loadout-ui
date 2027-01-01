@@ -1,5 +1,8 @@
-import { Select, setLook, Switch, useLook } from "loadoutui";
 import { themes } from "loadoutui/themes";
+
+import { Select } from "./components/ui/select";
+import { Switch } from "./components/ui/switch";
+import { setLook, useLook } from "./hooks/use-look";
 
 export function LookPicker() {
   const { theme, palette, mode } = useLook();

@@ -18,4 +18,12 @@ export default defineConfig([
     dts: true,
     clean: false,
   },
+  {
+    // The loadoutui command.
+    entry: { cli: "src/cli.ts" },
+    platform: "node",
+    target: "node20",
+    dts: false,
+    clean: false,
+  },
 ]);

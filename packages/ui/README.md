@@ -96,6 +96,20 @@ export function ThemePicker() {
 
 Call `restoreLook()` before your first render to bring the saved look back.
 
+## Loadouts
+
+In the [customizer](https://loadout-ui.web.app/customizer) you pick a theme, fonts, colours, icons, corners
+and a text size, and get a 10-character code for them. This sets the look up in a Vite or Next.js project
+with Tailwind CSS 4:
+
+```sh
+npx loadoutui@latest apply <code>
+```
+
+It installs what the look needs, writes `loadout.css` and `loadout.tsx` beside your main style sheet, and
+sets the theme on your `<html>` element. It shows every change and asks before it starts. Run it again with
+another code to change the look. `npx loadoutui --help` lists the options.
+
 ## Icons
 
 Loadout UI works with any package of React icons and installs none itself. For example, with

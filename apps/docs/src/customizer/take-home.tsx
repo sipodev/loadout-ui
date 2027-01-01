@@ -11,7 +11,14 @@ import {
   TabsList,
   TabsPanel,
 } from "loadoutui";
-import { fonts, fontsOf, iconPackages, type Loadout, loadoutVariables } from "loadoutui/loadout";
+import {
+  fonts,
+  fontsOf,
+  iconPackages,
+  type Loadout,
+  loadoutAttributes,
+  loadoutStyleSheet,
+} from "loadoutui/loadout";
 import { Check, Copy } from "lucide-react";
 import { Link } from "react-router";
 
@@ -23,32 +30,16 @@ const managers = { npm: "npm install", pnpm: "pnpm add", yarn: "yarn add", bun: 
 const iconPackageOf = ({ icons }: Loadout) =>
   iconPackages.find(({ id }) => id === icons) ?? iconPackages[0];
 
-/** A style sheet with the theme, the fonts and everything the loadout changes. */
-export function cssOf(loadout: Loadout, code: string): string {
-  const { theme, textSize } = loadout;
-  const fontImports = fontsOf(loadout).flatMap((id) =>
-    fonts[id].weights.map((weight) => `@import "${fonts[id].package}/${weight}.css";`),
-  );
-  const variables = Object.entries(loadoutVariables(loadout)).map(
-    ([name, value]) => `  ${name}: ${value};`,
-  );
-  return `/* Loadout ${code} */
-@import "tailwindcss";
-@import "loadoutui/core.css";
-@import "loadoutui/themes/${theme}.css";
-${fontImports.join("\n")}
+const runners = { npm: "npx", pnpm: "pnpm dlx", yarn: "yarn dlx", bun: "bunx" };
 
-:root[data-theme="${theme}"] {
-${textSize === 100 ? "" : `  font-size: ${textSize}%;\n`}${variables.join("\n")}
-}
-`;
-}
+/** The top of a project's main style sheet. */
+export const cssOf = (loadout: Loadout, code: string) =>
+  `/* Loadout ${code} */\n@import "tailwindcss";\n${loadoutStyleSheet(loadout)}`;
 
-function htmlOf({ theme, palette, mode }: Loadout): string {
-  // A custom palette is in the style sheet, on top of the theme's first palette.
-  const paletteAttribute = palette === "custom" ? "" : ` data-palette="${palette}"`;
-  return `<html data-theme="${theme}"${paletteAttribute} data-mode="${mode}">`;
-}
+const htmlOf = (loadout: Loadout) =>
+  `<html${Object.entries(loadoutAttributes(loadout))
+    .map(([name, value]) => ` ${name}="${value}"`)
+    .join("")}>`;
 
 /** How to use the loadout in a project. */
 export function TakeHome({
@@ -68,22 +59,7 @@ export function TakeHome({
   const steps: { title: string; content: ReactNode }[] = [
     {
       title: "Install the library, the fonts and the icons",
-      content: (
-        <Tabs defaultValue="npm">
-          <TabsList aria-label="Package manager">
-            {Object.keys(managers).map((name) => (
-              <Tab key={name} value={name}>
-                {name}
-              </Tab>
-            ))}
-          </TabsList>
-          {Object.entries(managers).map(([name, command]) => (
-            <TabsPanel key={name} value={name}>
-              <CodeBlock label={`${name} command`} code={`${command} ${packages.join(" ")}`} />
-            </TabsPanel>
-          ))}
-        </Tabs>
-      ),
+      content: <Commands label="install command" commands={managers} rest={packages.join(" ")} />,
     },
     {
       title: "Replace your main style sheet's imports with this CSS",
@@ -112,21 +88,61 @@ export function TakeHome({
       <DialogContent className="max-w-xl">
         <DialogTitle>Use this loadout in your project</DialogTitle>
         <DialogDescription>
-          Your project needs React and Tailwind CSS 4. Then it takes four steps.
+          Your project needs React 19 and Tailwind CSS 4. Run this in its folder.
         </DialogDescription>
-        <ol className="mt-5 flex list-decimal flex-col gap-5 pl-5">
-          {steps.map(({ title, content }) => (
-            <li key={title} className="font-medium">
-              {title}
-              <div className="mt-2 font-normal">{content}</div>
-            </li>
-          ))}
-        </ol>
+        <div className="mt-4">
+          <Commands label="command" commands={runners} rest={`loadoutui@latest apply ${code}`} />
+        </div>
+        <p className="mt-3 text-sm">
+          It installs the library, the fonts and the icons, and sets up your style sheet. First it
+          shows what it will change, and asks. It knows Vite and Next.js projects.
+        </p>
+        <details className="mt-5">
+          <summary className="w-fit cursor-pointer rounded-theme-sm font-medium focus-ring">
+            Set it up by hand
+          </summary>
+          <ol className="mt-4 flex list-decimal flex-col gap-5 pl-5">
+            {steps.map(({ title, content }) => (
+              <li key={title} className="font-medium">
+                {title}
+                <div className="mt-2 font-normal">{content}</div>
+              </li>
+            ))}
+          </ol>
+        </details>
         <DialogFooter>
           <CopyText text={link} label="Copy link to this loadout" done="Link copied" />
         </DialogFooter>
       </DialogContent>
     </Dialog>
+  );
+}
+
+/** The same command for each package manager. */
+function Commands({
+  label,
+  commands,
+  rest,
+}: {
+  label: string;
+  commands: Record<string, string>;
+  rest: string;
+}) {
+  return (
+    <Tabs defaultValue="npm">
+      <TabsList aria-label="Package manager">
+        {Object.keys(commands).map((name) => (
+          <Tab key={name} value={name}>
+            {name}
+          </Tab>
+        ))}
+      </TabsList>
+      {Object.entries(commands).map(([name, command]) => (
+        <TabsPanel key={name} value={name}>
+          <CodeBlock label={`${name} ${label}`} code={`${command} ${rest}`} />
+        </TabsPanel>
+      ))}
+    </Tabs>
   );
 }
 

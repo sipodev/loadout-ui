@@ -1,5 +1,10 @@
+import { defaultLoadout, encodeLoadout } from "loadoutui/loadout";
+import { Link } from "react-router";
+
 import { CodeBlock } from "../components/code-block";
 import { InlineCode, Page, Section, Text } from "../components/prose";
+
+const exampleCode = encodeLoadout(defaultLoadout("retro"));
 
 export function GettingStartedPage() {
   return (
@@ -37,6 +42,24 @@ export function SaveButton() {
   return <Button onClick={() => alert("Saved")}>Save changes</Button>;
 }`}
         />
+      </Section>
+      <Section title="Start from a loadout">
+        <Text>
+          Pick fonts, colours, icons and corners in the{" "}
+          <Link
+            to="/customizer"
+            className="rounded-theme-sm underline underline-offset-4 focus-ring"
+          >
+            customizer
+          </Link>
+          . It gives you a code, and this command sets that look up in a Vite or Next.js project. It
+          does the first two steps above too.
+        </Text>
+        <CodeBlock label="Loadout command" code={`npx loadoutui@latest apply ${exampleCode}`} />
+        <Text>
+          The command shows what it will change, and asks before it starts. Run it again with
+          another code to change the look.
+        </Text>
       </Section>
       <Section title="Work with AI tools">
         <Text>

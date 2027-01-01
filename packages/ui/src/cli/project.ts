@@ -2,9 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 
 import { hasTailwind } from "./edit";
-
-/** A problem the person can solve. Its message says how. */
-export class Problem extends Error {}
+import { Problem } from "./problem";
 
 const lockFiles = {
   "pnpm-lock.yaml": "pnpm",
@@ -21,6 +19,10 @@ export interface Project {
   manager: Manager;
   typescript: boolean;
   next: boolean;
+  /** Where the code is, "src" or the project's own folder. */
+  source: string;
+  /** The short way to import the project's files, such as "@/" for src. */
+  alias: { name: string; folder: string } | undefined;
   /** The names in package.json's dependencies. */
   dependencies: ReadonlySet<string>;
   /** The main style sheet, from the project's folder. */
@@ -79,6 +81,17 @@ export function versionOf(folder: string, name: string): string | undefined {
   }
 }
 
+/** Reads the alias for every file from tsconfig.json, which can have comments. */
+function aliasOf(folder: string): Project["alias"] {
+  for (const file of ["tsconfig.json", "tsconfig.app.json"]) {
+    const path = join(folder, file);
+    if (!existsSync(path)) continue;
+    const match = /"([@~]\/)\*"\s*:\s*\[\s*"(?:\.\/)?([^"]*)\*"/.exec(readFileSync(path, "utf8"));
+    if (match) return { name: match[1] ?? "", folder: (match[2] ?? "").replace(/\/$/, "") };
+  }
+  return undefined;
+}
+
 /** Finds out what the command has to work with, or says what is missing. */
 export function readProject(folder: string, chosenCss?: string): Project {
   const file = join(folder, "package.json");
@@ -120,6 +133,8 @@ export function readProject(folder: string, chosenCss?: string): Project {
     manager: managerOf(folder),
     typescript: existsSync(join(folder, "tsconfig.json")),
     next: all["next"] !== undefined,
+    source: existsSync(join(folder, "src")) ? "src" : "",
+    alias: aliasOf(folder),
     dependencies: new Set(Object.keys(all)),
     css: fromFolder(css),
     html: htmlFiles.find((path) => existsSync(join(folder, path))),

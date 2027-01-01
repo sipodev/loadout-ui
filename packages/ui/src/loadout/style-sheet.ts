@@ -1,37 +1,51 @@
-import { fonts, type Loadout } from "./options";
+import type { ThemeId } from "../themes";
+import { defaultLoadout, type FontId, fonts, type Loadout } from "./options";
 import { fontsOf, loadoutVariables } from "./variables";
 
 /**
- * A style sheet with the theme, the fonts and everything the loadout changes. Import it right after
- * Tailwind.
+ * A style sheet with the themes, the fonts and everything the loadout changes. Import it right after
+ * Tailwind. It has only the loadout's own theme, unless the app lets visitors pick from more.
  */
-export function loadoutStyleSheet(loadout: Loadout): string {
+export function loadoutStyleSheet(
+  loadout: Loadout,
+  themes: readonly ThemeId[] = [loadout.theme],
+): string {
   const { theme, textSize } = loadout;
-  const fontImports = fontsOf(loadout).flatMap((id) =>
+  const themeImports = themes.map((id) => `@import "loadoutui/themes/${id}.css";`);
+  const fontImports = fontsOfThemes(loadout, themes).flatMap((id) =>
     fonts[id].weights.map((weight) => `@import "${fonts[id].package}/${weight}.css";`),
   );
   const variables = Object.entries(loadoutVariables(loadout)).map(
     ([name, value]) => `  ${name}: ${value};`,
   );
   return `@import "loadoutui/core.css";
-@import "loadoutui/themes/${theme}.css";
+${themeImports.join("\n")}
 ${fontImports.join("\n")}
 
 :root[data-theme="${theme}"] {
-  font-size: ${textSize}%;
 ${variables.join("\n")}
+}
+
+:root {
+  font-size: ${textSize}%;
 
   /* New Next.js projects, among others, take the page's colours from these two. */
   --background: var(--ui-background);
   --foreground: var(--ui-foreground);
 }
 
-:root[data-theme="${theme}"] body {
+:root[data-theme] body {
   background-color: var(--ui-background);
   color: var(--ui-foreground);
   font-family: var(--ui-font-body);
 }
 `;
+}
+
+/** The fonts of the loadout, and the ones the other themes come with. */
+export function fontsOfThemes(loadout: Loadout, themes: readonly ThemeId[]): FontId[] {
+  const others = themes.filter((id) => id !== loadout.theme).map((id) => defaultLoadout(id));
+  return [...new Set([loadout, ...others].flatMap(fontsOf))];
 }
 
 /** The attributes for the html element. */

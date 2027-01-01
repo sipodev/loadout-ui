@@ -1,4 +1,4 @@
-import { Pagination } from "loadoutui";
+import { Pagination } from "@/components/ui/pagination";
 import { Link, useSearchParams } from "react-router";
 
 export default function LinksExample() {

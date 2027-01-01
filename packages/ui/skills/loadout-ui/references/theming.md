@@ -53,7 +53,9 @@ Without Basic there is no look by default, so `data-theme` must be set.
 - `setLook` doesn't load fonts, so import the font file of every theme you offer.
 
 ```tsx
-import { Select, setLook, Switch, useLook } from "loadoutui";
+import { Select } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
+import { setLook, useLook } from "@/hooks/use-look";
 import { themes } from "loadoutui/themes";
 
 export function LookPicker() {

@@ -1,4 +1,4 @@
-import type { IconSet } from "../lib/icon-set";
+import type { IconSet } from "../../../components/src/components/ui/icon/icon-set";
 import type { IconPackageId } from "../loadout/options";
 
 /** What each package calls the icons that components draw themselves. */

@@ -1,38 +1,33 @@
 // Retro game canvas: a pause menu. The blocks share one hero, so using a potion fills the HP bar.
 import { clsx } from "clsx";
 import { useState, type ReactElement } from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button, IconButton } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
-  Badge,
-  Button,
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  Checkbox,
   Dialog,
   DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogTitle,
-  Field,
-  Heading,
-  IconButton,
-  Input,
-  Progress,
+} from "@/components/ui/dialog";
+import { Field } from "@/components/ui/field";
+import { Heading } from "@/components/ui/heading";
+import { Input } from "@/components/ui/input";
+import {
   Menu,
   MenuContent,
   MenuGroup,
   MenuItem,
   MenuSeparator,
   MenuTrigger,
-  RadioGroup,
-  Tab,
-  Tabs,
-  TabsList,
-  TabsPanel,
-  showToast,
-} from "loadoutui";
+} from "@/components/ui/menu";
+import { Progress } from "@/components/ui/progress";
+import { RadioGroup } from "@/components/ui/radio-group";
+import { Tab, Tabs, TabsList, TabsPanel } from "@/components/ui/tabs";
+import { showToast } from "@/components/ui/toast";
 
 import { Ico, type IconName } from "../icons";
 

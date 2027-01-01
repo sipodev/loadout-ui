@@ -14,7 +14,7 @@ You need Node 22 or later and [pnpm](https://pnpm.io).
 
 ```sh
 pnpm install
-pnpm --filter loadoutui exec playwright install chromium
+pnpm --filter docs exec playwright install chromium
 pnpm dev      # docs site at http://localhost:5173, rebuilds as you edit
 pnpm check    # everything CI runs: formatting, lint, build, types and tests
 ```

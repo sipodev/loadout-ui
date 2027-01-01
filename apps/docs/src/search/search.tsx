@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Autocomplete } from "@base-ui/react/autocomplete";
-import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "loadoutui";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Search as SearchIcon } from "lucide-react";
 import { Link, useLocation } from "react-router";
 

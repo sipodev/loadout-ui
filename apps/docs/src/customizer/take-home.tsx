@@ -1,16 +1,13 @@
 import type { ReactNode } from "react";
+import { Button } from "@/components/ui/button";
 import {
-  Button,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogTitle,
-  Tab,
-  Tabs,
-  TabsList,
-  TabsPanel,
-} from "loadoutui";
+} from "@/components/ui/dialog";
+import { Tab, Tabs, TabsList, TabsPanel } from "@/components/ui/tabs";
 import {
   fonts,
   fontsOf,

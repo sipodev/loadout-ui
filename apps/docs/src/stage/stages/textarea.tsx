@@ -1,4 +1,4 @@
-import { Textarea } from "loadoutui";
+import { Textarea } from "@/components/ui/textarea";
 
 import { offOn } from "../on-off";
 import { defineStage, file, tag, importOf } from "../stage";

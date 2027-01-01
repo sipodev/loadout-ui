@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Button, Progress } from "loadoutui";
+import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
 
 export default function BasicExample() {
   const [files, setFiles] = useState(3);

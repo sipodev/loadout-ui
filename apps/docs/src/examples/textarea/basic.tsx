@@ -1,4 +1,5 @@
-import { Field, Textarea } from "loadoutui";
+import { Field } from "@/components/ui/field";
+import { Textarea } from "@/components/ui/textarea";
 
 export default function BasicExample() {
   return (

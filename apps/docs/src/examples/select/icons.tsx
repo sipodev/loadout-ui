@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Field, Select } from "loadoutui";
+import { Field } from "@/components/ui/field";
+import { Select } from "@/components/ui/select";
 import { Globe, Lock, Users } from "lucide-react";
 
 const withIcon = (icon: ReactNode, text: string) => (

@@ -1,4 +1,5 @@
-import { IconButton, Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "loadoutui";
+import { IconButton } from "@/components/ui/button";
+import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "@/components/ui/menu";
 import { Copy, Ellipsis, FolderInput, Pencil, Trash2 } from "lucide-react";
 
 export default function IconsExample() {

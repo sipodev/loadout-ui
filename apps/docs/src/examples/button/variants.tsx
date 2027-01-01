@@ -1,4 +1,4 @@
-import { Button } from "loadoutui";
+import { Button } from "@/components/ui/button";
 
 export default function Variants() {
   return (

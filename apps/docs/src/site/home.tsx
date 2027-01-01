@@ -1,6 +1,9 @@
 import { type ReactElement, useMemo, useRef, useState } from "react";
 import { clsx } from "clsx";
-import { ButtonLink, Heading, IconProvider, showToast } from "loadoutui";
+import { ButtonLink } from "@/components/ui/button";
+import { Heading } from "@/components/ui/heading";
+import { IconProvider } from "@/components/ui/icon";
+import { showToast } from "@/components/ui/toast";
 import type { Loadout } from "loadoutui/loadout";
 import { type ThemeId, themes } from "loadoutui/themes";
 import { Link } from "react-router";

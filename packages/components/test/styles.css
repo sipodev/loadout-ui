@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import "loadoutui/styles.css";
+@source "../src";
+
+/* Contrast is measured on the finished state, not halfway through a fade. */
+* {
+  transition: none !important;
+}

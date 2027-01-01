@@ -1,4 +1,4 @@
-import { ButtonLink } from "loadoutui";
+import { ButtonLink } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Link, Outlet, useLocation } from "react-router";
 

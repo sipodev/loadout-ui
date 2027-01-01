@@ -1,4 +1,10 @@
-import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger, Checkbox } from "loadoutui";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Tag, Users } from "lucide-react";
 
 export default function MultipleExample() {

@@ -1,4 +1,5 @@
-import { IconButton, Tooltip } from "loadoutui";
+import { IconButton } from "@/components/ui/button";
+import { Tooltip } from "@/components/ui/tooltip";
 import { Check, Copy } from "lucide-react";
 
 import { useCopy } from "./use-copy";

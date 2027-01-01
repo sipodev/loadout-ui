@@ -36,7 +36,7 @@ export function GettingStartedPage() {
       <Section title="Use a component">
         <CodeBlock
           label="Component code"
-          code={`import { Button } from "loadoutui";
+          code={`import { Button } from "@/components/ui/button";
 
 export function SaveButton() {
   return <Button onClick={() => alert("Saved")}>Save changes</Button>;

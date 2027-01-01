@@ -59,7 +59,9 @@ Apply the theme's colours and font to the page:
 ## Usage
 
 ```tsx
-import { Button, Field, Input } from "loadoutui";
+import { Button } from "@/components/ui/button";
+import { Field } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 
 export function ProjectName() {
   return (

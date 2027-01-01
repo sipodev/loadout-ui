@@ -1,4 +1,4 @@
-import { Badge } from "loadoutui";
+import { Badge } from "@/components/ui/badge";
 
 export default function VariantsExample() {
   return (

@@ -1,12 +1,12 @@
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
-  Button,
-  Checkbox,
   Popover,
   PopoverClose,
   PopoverContent,
   PopoverTitle,
   PopoverTrigger,
-} from "loadoutui";
+} from "@/components/ui/popover";
 
 export default function FormExample() {
   return (

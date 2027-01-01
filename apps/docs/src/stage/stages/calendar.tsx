@@ -1,4 +1,4 @@
-import { Calendar } from "loadoutui";
+import { Calendar } from "@/components/ui/calendar";
 
 import { offOn } from "../on-off";
 import { TextSketch } from "../sketches";

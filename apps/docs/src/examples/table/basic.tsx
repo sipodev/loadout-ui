@@ -1,5 +1,5 @@
+import { Badge } from "@/components/ui/badge";
 import {
-  Badge,
   Table,
   TableBody,
   TableCaption,
@@ -8,7 +8,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "loadoutui";
+} from "@/components/ui/table";
 
 const invoices = [
   { id: "INV-103", status: "Open", amount: "€250.00" },

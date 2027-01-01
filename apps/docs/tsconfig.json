@@ -1,5 +1,8 @@
 {
   "extends": "../../tsconfig.base.json",
-  "compilerOptions": { "types": ["vite/client", "@vitest/browser-playwright"] },
+  "compilerOptions": {
+    "types": ["vite/client", "@vitest/browser-playwright"],
+    "paths": { "@/*": ["../../packages/components/src/*"] }
+  },
   "include": ["src", "*.config.ts"]
 }

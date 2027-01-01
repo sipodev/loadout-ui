@@ -98,6 +98,9 @@ importers:
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
+      components:
+        specifier: workspace:*
+        version: link:../../packages/components
       loadoutui:
         specifier: workspace:*
         version: link:../../packages/ui
@@ -221,7 +224,7 @@ importers:
         specifier: ^2.3.0
         version: 2.3.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.2)
 
-  packages/ui:
+  packages/components:
     dependencies:
       '@base-ui/react':
         specifier: ^1.10.0
@@ -229,27 +232,24 @@ importers:
       '@daypicker/react':
         specifier: ^10.0.3
         version: 10.0.3(@types/react@19.3.4)(react@19.3.1)
-      '@fontsource/figtree':
-        specifier: ^6.0.0
-        version: 6.0.0
-      '@fontsource/ibm-plex-mono':
-        specifier: ^6.0.1
-        version: 6.0.1
-      '@fontsource/jersey-10':
-        specifier: ^6.0.0
-        version: 6.0.0
-      '@fontsource/pixelify-sans':
-        specifier: ^6.0.0
-        version: 6.0.0
-      '@fontsource/space-grotesk':
-        specifier: ^6.0.1
-        version: 6.0.1
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
+      loadoutui:
+        specifier: workspace:*
+        version: link:../ui
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
+      react-hook-form:
+        specifier: ^7.94.0
+        version: 7.94.0(@types/react@19.3.4)(react@19.3.1)
       tailwind-merge:
         specifier: ^3.7.3
         version: 3.7.3
@@ -281,24 +281,9 @@ importers:
       playwright:
         specifier: 1.63.0
         version: 1.63.0
-      publint:
-        specifier: ^0.3.25
-        version: 0.3.25
-      react:
-        specifier: ^19.3.1
-        version: 19.3.1
-      react-dom:
-        specifier: ^19.3.1
-        version: 19.3.1(react@19.3.1)
-      react-hook-form:
-        specifier: ^7.94.0
-        version: 7.94.0(@types/react@19.3.4)(react@19.3.1)
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
-      tsdown:
-        specifier: ^0.23.13
-        version: 0.23.13(publint@0.3.25)(typescript@7.1.2)
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -314,6 +299,39 @@ importers:
       zod:
         specifier: ^4.6.7
         version: 4.6.7
+
+  packages/ui:
+    devDependencies:
+      '@tailwindcss/vite':
+        specifier: ^4.3.5
+        version: 4.3.5(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0))
+      '@types/node':
+        specifier: ^26.6.12
+        version: 26.6.12
+      '@vitest/browser-playwright':
+        specifier: ^5.1.2
+        version: 5.1.2(playwright@1.63.0)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0))(vitest@5.1.2)
+      playwright:
+        specifier: 1.63.0
+        version: 1.63.0
+      publint:
+        specifier: ^0.3.25
+        version: 0.3.25
+      tailwindcss:
+        specifier: ^4.3.5
+        version: 4.3.5
+      tsdown:
+        specifier: ^0.23.13
+        version: 0.23.13(publint@0.3.25)(typescript@7.1.2)
+      typescript:
+        specifier: ^7.1.2
+        version: 7.1.2
+      vite:
+        specifier: ^8.4.6
+        version: 8.4.6(@types/node@26.6.12)(jiti@2.7.0)
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0))
 
 packages:
 

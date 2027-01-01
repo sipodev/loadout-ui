@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Field, Switch } from "loadoutui";
+import { Field } from "@/components/ui/field";
+import { Switch } from "@/components/ui/switch";
 
 export default function DescriptionExample() {
   const [reminders, setReminders] = useState(true);

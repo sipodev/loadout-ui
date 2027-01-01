@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { clsx } from "clsx";
-import { Heading } from "loadoutui";
+import { Heading } from "@/components/ui/heading";
 import { Link } from "react-router";
 
 import { frame } from "../customizer/gear-item";

@@ -39,7 +39,9 @@ Apply the theme's colours and font to the page:
 ## Usage
 
 ```tsx
-import { Button, Field, Input } from "loadoutui";
+import { Button } from "@/components/ui/button";
+import { Field } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 
 export function ProjectName() {
   return (
@@ -79,7 +81,8 @@ To let people pick a look, use `setLook`, which also remembers it for their next
 `theme`, a `palette` and a `mode`, and what you leave out stays the same:
 
 ```tsx
-import { Select, setLook, useLook } from "loadoutui";
+import { Select } from "@/components/ui/select";
+import { setLook, useLook } from "@/hooks/use-look";
 import { themes } from "loadoutui/themes";
 
 export function ThemePicker() {
@@ -117,7 +120,8 @@ Loadout UI works with any package of React icons and installs none itself. For e
 [Lucide](https://lucide.dev):
 
 ```tsx
-import { Button, IconButton, Input } from "loadoutui";
+import { Button, IconButton } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Mail, Plus, Settings } from "lucide-react";
 
 <Button>
@@ -139,7 +143,7 @@ To replace the icons that components draw themselves, such as the tick in a Chec
 Put one `<Toaster />` in your app, near the root. Then call `showToast` from anywhere:
 
 ```tsx
-import { showToast } from "loadoutui";
+import { showToast } from "@/components/ui/toast";
 
 showToast({ type: "success", title: "Project saved" });
 ```
@@ -154,8 +158,9 @@ npm install react-hook-form
 ```
 
 ```tsx
-import { FormSubmit, Input } from "loadoutui";
-import { HookForm, HookFormField } from "loadoutui/hook-form";
+import { FormSubmit } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { HookForm, HookFormField } from "@/components/ui/hook-form";
 import { useForm } from "react-hook-form";
 
 export function NameForm() {

@@ -1,5 +1,5 @@
 import { themes } from "loadoutui/themes";
-import { Button } from "loadoutui";
+import { Button } from "@/components/ui/button";
 
 import { CodeBlock } from "../components/code-block";
 import { InlineCode, Page, Section, Text } from "../components/prose";
@@ -72,7 +72,9 @@ export function ThemingPage() {
         </Text>
         <CodeBlock
           label="Look picker code"
-          code={`import { Select, setLook, Switch, useLook } from "loadoutui";
+          code={`import { Select } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
+import { setLook, useLook } from "@/hooks/use-look";
 import { themes } from "loadoutui/themes";
 
 export function ThemePicker() {
@@ -101,7 +103,7 @@ export function ThemePicker() {
         </Text>
         <CodeBlock
           label="Restore the look code"
-          code={`import { restoreLook } from "loadoutui";
+          code={`import { restoreLook } from "@/hooks/use-look";
 
 restoreLook({ theme: "retro" });
 createRoot(root).render(<App />);`}

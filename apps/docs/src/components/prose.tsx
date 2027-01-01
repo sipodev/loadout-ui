@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Heading } from "loadoutui";
+import { Heading } from "@/components/ui/heading";
 
 import { Inspection } from "../stage/inspection";
 import { stages } from "../stage/stages";

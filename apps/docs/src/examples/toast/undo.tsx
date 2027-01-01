@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Button, showToast } from "loadoutui";
+import { Button } from "@/components/ui/button";
+import { showToast } from "@/components/ui/toast";
 
 export default function UndoExample() {
   const [archived, setArchived] = useState(false);

@@ -1,5 +1,13 @@
 import { useState } from "react";
-import { Checkbox, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "loadoutui";
+import { Checkbox } from "@/components/ui/checkbox";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 const people = [
   { name: "Ada", role: "Owner" },

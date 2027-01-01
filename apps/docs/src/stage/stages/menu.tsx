@@ -1,12 +1,6 @@
-import {
-  Button,
-  Menu,
-  MenuContent,
-  MenuItem,
-  MenuSeparator,
-  MenuTrigger,
-  showToast,
-} from "loadoutui";
+import { Button } from "@/components/ui/button";
+import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "@/components/ui/menu";
+import { showToast } from "@/components/ui/toast";
 
 import { Ico } from "../../customizer/icons";
 import { PlacementSketch } from "../sketches";

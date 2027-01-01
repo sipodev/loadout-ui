@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { Field, Form, FormActions, FormSubmit, Input } from "loadoutui";
+import { Field } from "@/components/ui/field";
+import { Form, FormActions, FormSubmit } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
 
 export default function ServerErrorExample() {
   const [saved, setSaved] = useState<string>();

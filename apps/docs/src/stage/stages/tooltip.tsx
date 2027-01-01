@@ -1,4 +1,5 @@
-import { Button, Tooltip } from "loadoutui";
+import { Button } from "@/components/ui/button";
+import { Tooltip } from "@/components/ui/tooltip";
 
 import { PlacementSketch, TextSketch } from "../sketches";
 import { defineStage, file, tag, importOf } from "../stage";

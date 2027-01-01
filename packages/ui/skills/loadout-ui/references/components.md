@@ -30,7 +30,7 @@ part they are built on, and `className`. Live examples are at
 - `loading` (Button and IconButton): shows a spinner, blocks clicks and keeps keyboard focus
 
 ```tsx
-import { Button, ButtonLink, IconButton } from "loadoutui";
+import { Button, ButtonLink, IconButton } from "@/components/ui/button";
 import { Plus, Settings } from "lucide-react";
 
 export function Actions({ saving, onSave }: { saving: boolean; onSave: () => void }) {
@@ -60,7 +60,8 @@ Both need version 0.6.0 or later.
   draws that many blocks. Name it with `aria-label` or `aria-labelledby`.
 
 ```tsx
-import { Badge, Progress } from "loadoutui";
+import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
 
 export function Upload() {
   return (
@@ -80,16 +81,16 @@ export function Upload() {
 - CardTitle is an `h3`. Change the level with `render={<h2 />}`.
 
 ```tsx
+import { Button } from "@/components/ui/button";
 import {
-  Button,
   Card,
   CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
-  Heading,
-} from "loadoutui";
+} from "@/components/ui/card";
+import { Heading } from "@/components/ui/heading";
 
 export function Projects() {
   return (
@@ -119,7 +120,9 @@ export function Projects() {
 - Label: only for layouts Field doesn't cover, with `htmlFor`
 
 ```tsx
-import { Field, Input, Textarea } from "loadoutui";
+import { Field } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Mail } from "lucide-react";
 
 export function Contact() {
@@ -144,7 +147,9 @@ export function Contact() {
 
 ```tsx
 import { useState } from "react";
-import { Field, RadioGroup, Select } from "loadoutui";
+import { Field } from "@/components/ui/field";
+import { RadioGroup } from "@/components/ui/radio-group";
+import { Select } from "@/components/ui/select";
 
 const roles = [
   { value: "viewer", label: "Viewer" },
@@ -181,7 +186,8 @@ Needs version 0.8.0 or later.
 - `placeholder`, `emptyText`, `required`, `disabled`, `name`
 
 ```tsx
-import { Combobox, Field } from "loadoutui";
+import { Combobox } from "@/components/ui/combobox";
+import { Field } from "@/components/ui/field";
 
 const cities = [
   { value: "lj", label: "Ljubljana" },
@@ -209,7 +215,9 @@ Both need version 0.8.0 or later. Dates are text such as `"2027-01-31"`, which s
 - DatePicker also takes `required`, `disabled`, `name` and `placeholder`. People can type in it.
 
 ```tsx
-import { Calendar, DatePicker, Field } from "loadoutui";
+import { Calendar } from "@/components/ui/calendar";
+import { DatePicker } from "@/components/ui/date-picker";
+import { Field } from "@/components/ui/field";
 
 export function Booking({ onDay }: { onDay: (day: string) => void }) {
   return (
@@ -229,7 +237,8 @@ The label is the children. Use `checked` or `defaultChecked`, and `onCheckedChan
 Checkbox also has `indeterminate`.
 
 ```tsx
-import { Checkbox, Switch } from "loadoutui";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Switch } from "@/components/ui/switch";
 
 export function Settings({ onChange }: { onChange: (on: boolean) => void }) {
   return (
@@ -249,7 +258,7 @@ Give TabsList an `aria-label`. Each `Tab` and its `TabsPanel` share a `value`. C
 `onValueChange`.
 
 ```tsx
-import { Tab, Tabs, TabsList, TabsPanel } from "loadoutui";
+import { Tab, Tabs, TabsList, TabsPanel } from "@/components/ui/tabs";
 
 export function Project() {
   return (
@@ -271,7 +280,12 @@ Needs version 0.8.0 or later. `defaultValue` and `value` are arrays. Set `multip
 be open, and `level` (3) to the heading level of the titles.
 
 ```tsx
-import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from "loadoutui";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 export function Questions() {
   return (
@@ -299,8 +313,8 @@ Both need version 0.8.0 or later.
   `render={(page) => <Link to={...} />}`.
 
 ```tsx
+import { Pagination } from "@/components/ui/pagination";
 import {
-  Pagination,
   Table,
   TableBody,
   TableCaption,
@@ -309,7 +323,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "loadoutui";
+} from "@/components/ui/table";
 
 interface InvoicesProps {
   rows: { id: string; amount: string }[];
@@ -360,7 +374,8 @@ Both need version 0.8.0 or later.
 - ItemList: `divided` draws a line between the items
 
 ```tsx
-import { Button, Item, ItemList } from "loadoutui";
+import { Button } from "@/components/ui/button";
+import { Item, ItemList } from "@/components/ui/item";
 import { User } from "lucide-react";
 
 export function Team() {
@@ -385,7 +400,7 @@ Needs version 0.8.0 or later. Give it a height or width in `className`, and a na
 already scrolls, the class `scrollbar-theme` colours the browser's scrollbar.
 
 ```tsx
-import { ScrollArea } from "loadoutui";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 export function Log({ lines }: { lines: string[] }) {
   return (
@@ -404,15 +419,15 @@ Needs version 0.8.0 or later. Name it with a PopoverTitle, or `aria-label` on Po
 PopoverContent takes `side` (`bottom`) and `align` (`center`). Control it with `open` and `onOpenChange`.
 
 ```tsx
+import { Button } from "@/components/ui/button";
 import {
-  Button,
   Popover,
   PopoverClose,
   PopoverContent,
   PopoverDescription,
   PopoverTitle,
   PopoverTrigger,
-} from "loadoutui";
+} from "@/components/ui/popover";
 
 export function Share() {
   return (
@@ -434,8 +449,8 @@ Every dialog needs a `DialogTitle`. DialogContent adds the close button in the c
 close it from code, control it with `open` and `onOpenChange`.
 
 ```tsx
+import { Button } from "@/components/ui/button";
 import {
-  Button,
   Dialog,
   DialogClose,
   DialogContent,
@@ -443,7 +458,7 @@ import {
   DialogFooter,
   DialogTitle,
   DialogTrigger,
-} from "loadoutui";
+} from "@/components/ui/dialog";
 
 export function DeleteProject({ onDelete }: { onDelete: () => void }) {
   return (
@@ -473,8 +488,8 @@ export function DeleteProject({ onDelete }: { onDelete: () => void }) {
 - MenuGroup: groups items under a `label`
 
 ```tsx
+import { IconButton } from "@/components/ui/button";
 import {
-  IconButton,
   Menu,
   MenuCheckboxItem,
   MenuContent,
@@ -483,7 +498,7 @@ import {
   MenuLinkItem,
   MenuSeparator,
   MenuTrigger,
-} from "loadoutui";
+} from "@/components/ui/menu";
 import { Ellipsis, Pencil } from "lucide-react";
 
 interface TaskMenuProps {
@@ -534,7 +549,8 @@ Render one `<Toaster />` in the app. Then call `showToast` from any browser code
 - `id`: a new message with the same id replaces the old one. `closeToast(id)` closes it.
 
 ```tsx
-import { Button, showToast, Toaster } from "loadoutui";
+import { Button } from "@/components/ui/button";
+import { showToast, Toaster } from "@/components/ui/toast";
 
 export function App({ onUndo }: { onUndo: () => void }) {
   return (
@@ -562,7 +578,8 @@ Takes `content` and one element that can have focus. Touch screens don't show to
 information in one. An icon button still needs its `aria-label`.
 
 ```tsx
-import { IconButton, Tooltip } from "loadoutui";
+import { IconButton } from "@/components/ui/button";
+import { Tooltip } from "@/components/ui/tooltip";
 import { Plus } from "lucide-react";
 
 export function AddTask() {
@@ -583,7 +600,7 @@ Put it around the app. What you leave out stays the same.
 
 ```tsx
 import type { ReactNode } from "react";
-import { IconProvider } from "loadoutui";
+import { IconProvider } from "@/components/ui/icon";
 import { Check, ChevronDown, X } from "lucide-react";
 
 const icons = { check: Check, close: X, chevronDown: ChevronDown };

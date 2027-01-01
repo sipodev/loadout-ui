@@ -9,18 +9,11 @@ import {
   useState,
 } from "react";
 import { clsx } from "clsx";
-import {
-  Button,
-  ButtonLink,
-  IconButton,
-  IconProvider,
-  Menu,
-  MenuContent,
-  MenuItem,
-  MenuTrigger,
-  Toaster,
-  Tooltip,
-} from "loadoutui";
+import { Button, ButtonLink, IconButton } from "@/components/ui/button";
+import { IconProvider } from "@/components/ui/icon";
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/ui/menu";
+import { Toaster } from "@/components/ui/toast";
+import { Tooltip } from "@/components/ui/tooltip";
 import { decodeLoadout, encodeLoadout, type Loadout } from "loadoutui/loadout";
 import type { ThemeId } from "loadoutui/themes";
 import { Ellipsis, Redo2, RotateCcw, Shuffle, Undo2, X } from "lucide-react";

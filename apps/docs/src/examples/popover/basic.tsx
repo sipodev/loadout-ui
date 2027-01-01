@@ -1,12 +1,12 @@
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
-  Button,
-  Input,
   Popover,
   PopoverContent,
   PopoverDescription,
   PopoverTitle,
   PopoverTrigger,
-} from "loadoutui";
+} from "@/components/ui/popover";
 
 export default function BasicExample() {
   return (

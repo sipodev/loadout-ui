@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Button, Menu, MenuCheckboxItem, MenuContent, MenuGroup, MenuTrigger } from "loadoutui";
+import { Button } from "@/components/ui/button";
+import { Menu, MenuCheckboxItem, MenuContent, MenuGroup, MenuTrigger } from "@/components/ui/menu";
 
 const columns = ["Owner", "Due date", "Status"];
 

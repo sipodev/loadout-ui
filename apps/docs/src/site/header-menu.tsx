@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { IconButton, Popover, PopoverContent, PopoverTrigger } from "loadoutui";
+import { IconButton } from "@/components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Menu, X } from "lucide-react";
 
 /** Holds what a header has no room for, behind one button. For screens below `lg`. */

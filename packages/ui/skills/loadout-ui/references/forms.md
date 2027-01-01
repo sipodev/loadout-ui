@@ -16,16 +16,12 @@
 - `errors` is for a form that submits with `action` instead
 
 ```tsx
-import {
-  Checkbox,
-  Field,
-  Form,
-  FormActions,
-  FormSubmit,
-  Input,
-  Select,
-  showToast,
-} from "loadoutui";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Field } from "@/components/ui/field";
+import { Form, FormActions, FormSubmit } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
+import { showToast } from "@/components/ui/toast";
 
 interface Invite {
   email: string;
@@ -98,8 +94,11 @@ npm install react-hook-form zod @hookform/resolvers
 
 ```tsx
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Checkbox, FormActions, FormSubmit, Input, Select } from "loadoutui";
-import { checkboxProps, HookForm, HookFormField, selectProps } from "loadoutui/hook-form";
+import { Checkbox } from "@/components/ui/checkbox";
+import { FormActions, FormSubmit } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
+import { checkboxProps, HookForm, HookFormField, selectProps } from "@/components/ui/hook-form";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 

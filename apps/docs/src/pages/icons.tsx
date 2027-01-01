@@ -14,7 +14,11 @@ const iconSet: PropDoc[] = [
   { name: "minus", type: "component", description: "A Checkbox that is partly on." },
   { name: "close", type: "component", description: "The close button of a Dialog or message." },
   { name: "alert", type: "component", description: "Error messages." },
-  { name: "chevronDown", type: "component", description: "The arrow on a Select." },
+  {
+    name: "chevronDown",
+    type: "component",
+    description: "Every arrow, such as the one on a Select.",
+  },
 ];
 
 export function IconsPage() {

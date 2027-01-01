@@ -1,5 +1,10 @@
 import type { ReactElement } from "react";
+import { clsx } from "clsx";
 import {
+  Accordion,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
   Badge,
   Button,
   Card,
@@ -7,12 +12,22 @@ import {
   CardHeader,
   CardTitle,
   Checkbox,
+  Combobox,
+  DatePicker,
   Field,
   Input,
+  Item,
+  Pagination,
   Progress,
   RadioGroup,
   Select,
   Switch,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
   Tab,
   Tabs,
   TabsList,
@@ -29,8 +44,34 @@ const popup =
  * tooltip are drawn from the same classes, because the real ones only exist while they are open.
  */
 const previews: Record<string, () => ReactElement> = {
+  accordion: () => (
+    <Accordion defaultValue={["one"]} className="w-28 text-sm">
+      <AccordionItem value="one">
+        <AccordionTrigger className="min-h-0 py-1.5 text-sm">Plan</AccordionTrigger>
+        <AccordionPanel className="pb-2 text-sm">Team</AccordionPanel>
+      </AccordionItem>
+      <AccordionItem value="two">
+        <AccordionTrigger className="min-h-0 py-1.5 text-sm">Seats</AccordionTrigger>
+      </AccordionItem>
+    </Accordion>
+  ),
   badge: () => <Badge variant="primary">New</Badge>,
   button: () => <Button>Save</Button>,
+  calendar: () => (
+    <span className="grid grid-cols-5 gap-1 text-center text-xs tabular-nums">
+      {Array.from({ length: 20 }, (_, index) => (
+        <span
+          key={index}
+          className={clsx(
+            "flex size-5 items-center justify-center rounded-theme-xs",
+            index === 12 && "bg-primary text-primary-foreground",
+          )}
+        >
+          {index + 1}
+        </span>
+      ))}
+    </span>
+  ),
   card: () => (
     <Card className="w-28">
       <CardHeader className="p-3">
@@ -40,6 +81,17 @@ const previews: Record<string, () => ReactElement> = {
     </Card>
   ),
   checkbox: () => <Checkbox defaultChecked>Remember</Checkbox>,
+  combobox: () => (
+    <div className="flex flex-col gap-1">
+      <Combobox aria-label="City" placeholder="Os" items={[]} className="w-28" />
+      <p className={`${popup} p-1 text-sm`}>
+        <span className="block rounded-theme-sm bg-muted px-2 py-1">Oslo</span>
+      </p>
+    </div>
+  ),
+  "date-picker": () => (
+    <DatePicker aria-label="Date" defaultValue="2027-01-31" className="w-40 scale-[0.85]" />
+  ),
   dialog: () => (
     <div className={`${popup} p-3 text-sm`}>
       <p className="flex items-center justify-between font-medium">
@@ -72,11 +124,25 @@ const previews: Record<string, () => ReactElement> = {
       className="w-28"
     />
   ),
+  item: () => (
+    <Item media={<Ico name="mail" />} title="Email" description="Daily" className="w-32 p-0" />
+  ),
   menu: () => (
     <div className={`${popup} p-1 text-sm`}>
       <p className="px-2 py-1">Rename</p>
       <p className="rounded-theme-sm bg-muted px-2 py-1">Duplicate</p>
       <p className="px-2 py-1">Archive</p>
+    </div>
+  ),
+  pagination: () => (
+    <Pagination aria-label="Pages" page={2} pageCount={2} className="w-max scale-90" />
+  ),
+  popover: () => (
+    <div className="flex flex-col items-center gap-1.5">
+      <Button size="sm" variant="secondary">
+        Share
+      </Button>
+      <p className={`${popup} p-2 text-center text-sm`}>Link copied</p>
     </div>
   ),
   progress: () => <Progress value={60} aria-label="Progress" className="w-28" />,
@@ -90,6 +156,14 @@ const previews: Record<string, () => ReactElement> = {
       ]}
     />
   ),
+  "scroll-area": () => (
+    <span className="relative flex h-24 w-24 flex-col gap-1.5 overflow-hidden pr-4 text-sm">
+      {["Monday", "Tuesday", "Wednesday", "Thursday"].map((day) => (
+        <span key={day}>{day}</span>
+      ))}
+      <span className="absolute top-1 right-0 h-10 w-2 rounded-theme-xs bg-input" />
+    </span>
+  ),
   select: () => (
     <Select
       aria-label="Role"
@@ -99,6 +173,24 @@ const previews: Record<string, () => ReactElement> = {
     />
   ),
   switch: () => <Switch defaultChecked>Alerts</Switch>,
+  table: () => (
+    <div className="w-32">
+      <Table size="sm" aria-label="Team">
+        <TableHeader>
+          <TableRow>
+            <TableHead>Name</TableHead>
+            <TableHead numeric>Age</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell>Ada</TableCell>
+            <TableCell numeric>36</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    </div>
+  ),
   tabs: () => (
     <Tabs defaultValue="list">
       <TabsList aria-label="View">

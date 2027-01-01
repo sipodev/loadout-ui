@@ -20,6 +20,15 @@ import { RadioGroupPage } from "./pages/radio-group";
 import { SwitchPage } from "./pages/switch";
 import { ToastPage } from "./pages/toast";
 import { TooltipPage } from "./pages/tooltip";
+import { AccordionPage } from "./pages/accordion";
+import { CalendarPage } from "./pages/calendar";
+import { ComboboxPage } from "./pages/combobox";
+import { DatePickerPage } from "./pages/date-picker";
+import { ItemPage } from "./pages/item";
+import { PaginationPage } from "./pages/pagination";
+import { PopoverPage } from "./pages/popover";
+import { ScrollAreaPage } from "./pages/scroll-area";
+import { TablePage } from "./pages/table";
 import { GettingStartedPage } from "./pages/getting-started";
 import { ThemingPage } from "./pages/theming";
 
@@ -87,6 +96,14 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
     title: "Basic",
     pages: [
       {
+        path: "/components/accordion",
+        title: "Accordion",
+        description: "Sections that open and close under their titles.",
+        keywords: "collapse expand faq disclosure details",
+        headings: ["One at a time", "Several open"],
+        element: <AccordionPage />,
+      },
+      {
         path: "/components/badge",
         title: "Badge",
         description: "A short label for a status, a count or a category.",
@@ -111,6 +128,14 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
         element: <ButtonPage />,
       },
       {
+        path: "/components/calendar",
+        title: "Calendar",
+        description: "A month of days to pick one from.",
+        keywords: "date day month picker",
+        headings: ["Limits", "Another language"],
+        element: <CalendarPage />,
+      },
+      {
         path: "/components/card",
         title: "Card",
         description: "Groups related content and the actions for it.",
@@ -125,6 +150,22 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
         keywords: "tick multiple",
         headings: ["Mixed", "Error"],
         element: <CheckboxPage />,
+      },
+      {
+        path: "/components/combobox",
+        title: "Combobox",
+        description: "Picks one option from a long list, which gets shorter while people type.",
+        keywords: "autocomplete typeahead search select filter dropdown",
+        headings: ["With icons", "Loaded while typing"],
+        element: <ComboboxPage />,
+      },
+      {
+        path: "/components/date-picker",
+        title: "Date picker",
+        description: "A date people can type, or pick from a calendar.",
+        keywords: "calendar day birthday input form",
+        headings: ["In a form", "Far away dates"],
+        element: <DatePickerPage />,
       },
       {
         path: "/components/dialog",
@@ -160,12 +201,36 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
         element: <InputPage />,
       },
       {
+        path: "/components/item",
+        title: "Item",
+        description: "One thing in a few words, with room for a picture and an action.",
+        keywords: "list row media title description action",
+        headings: ["In a list", "As links", "With a setting"],
+        element: <ItemPage />,
+      },
+      {
         path: "/components/menu",
         title: "Menu",
         description: "A list of actions that opens from a button.",
         keywords: "dropdown actions context",
         headings: ["Actions", "Options to tick", "With icons"],
         element: <MenuPage />,
+      },
+      {
+        path: "/components/pagination",
+        title: "Pagination",
+        description: "Moves between the pages of a long list.",
+        keywords: "pages next previous table",
+        headings: ["As links"],
+        element: <PaginationPage />,
+      },
+      {
+        path: "/components/popover",
+        title: "Popover",
+        description: "A small box with anything in it, which opens from a button.",
+        keywords: "popup dropdown overlay flyout",
+        headings: ["With options"],
+        element: <PopoverPage />,
       },
       {
         path: "/components/progress",
@@ -185,10 +250,18 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
         element: <RadioGroupPage />,
       },
       {
+        path: "/components/scroll-area",
+        title: "Scroll area",
+        description: "Scrolls what doesn't fit, with a scrollbar in the theme's style.",
+        keywords: "scrollbar overflow custom scroll",
+        headings: ["Sideways"],
+        element: <ScrollAreaPage />,
+      },
+      {
         path: "/components/select",
         title: "Select",
         description: "Picks one option from a list.",
-        keywords: "dropdown picker combobox options",
+        keywords: "dropdown picker options",
         headings: ["Controlled", "With icons"],
         element: <SelectPage />,
       },
@@ -199,6 +272,14 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
         keywords: "toggle on off",
         headings: ["With a description"],
         element: <SwitchPage />,
+      },
+      {
+        path: "/components/table",
+        title: "Table",
+        description: "Rows and columns, for data people compare.",
+        keywords: "data grid rows columns sort",
+        headings: ["Sorting", "Picking rows"],
+        element: <TablePage />,
       },
       {
         path: "/components/tabs",

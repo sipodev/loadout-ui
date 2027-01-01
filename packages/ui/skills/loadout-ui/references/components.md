@@ -11,11 +11,17 @@ part they are built on, and `className`. Live examples are at
 | Several actions behind one button         | Menu                              |
 | Pick one of up to about five options      | RadioGroup                        |
 | Pick one of many options                  | Select                            |
+| Search in a long list and pick one        | Combobox                          |
+| Enter a date                              | DatePicker, or Calendar on a page |
 | Turn a setting on right away              | Switch                            |
 | Tick an option that is saved with a form  | Checkbox                          |
 | Ask before something that can't be undone | Dialog                            |
 | Say what just happened                    | showToast                         |
 | Show a status or a count                  | Badge                             |
+| Show anything beside a button             | Popover                           |
+| Hide text until someone wants it          | Accordion                         |
+| Compare rows of data                      | Table, with Pagination            |
+| List things with a picture and an action  | ItemList and Item                 |
 
 ## Button, IconButton and ButtonLink
 
@@ -165,6 +171,58 @@ export function Access() {
 }
 ```
 
+## Combobox
+
+Needs version 0.8.0 or later.
+
+- `items`: `{ value, label, icon?, disabled? }`. The label is text, because people search in it.
+- `value` or `defaultValue`, and `onValueChange`, which gets the value, or `null` when it is emptied
+- `onSearch`: gets the text, to load matching items. Keep the picked item among them.
+- `placeholder`, `emptyText`, `required`, `disabled`, `name`
+
+```tsx
+import { Combobox, Field } from "loadoutui";
+
+const cities = [
+  { value: "lj", label: "Ljubljana" },
+  { value: "os", label: "Oslo" },
+];
+
+export function City({ onPick }: { onPick: (city: string | null) => void }) {
+  return (
+    <Field label="City">
+      <Combobox items={cities} placeholder="Type to search" onValueChange={onPick} />
+    </Field>
+  );
+}
+```
+
+## DatePicker and Calendar
+
+Both need version 0.8.0 or later. Dates are text such as `"2027-01-31"`, which sort and compare in order.
+
+- `value` or `defaultValue`, and `onValueChange`. A DatePicker gives `null` when it is emptied.
+- `min`, `max`, `isDateDisabled(date)`: the dates people can pick
+- `monthSelect`: lets people jump to a year, such as for a date of birth
+- `weekStartsOn`: 1 (Monday) by default, 0 for Sunday
+- `locale`: the page's `lang` by default. `labels` translates the rest.
+- DatePicker also takes `required`, `disabled`, `name` and `placeholder`. People can type in it.
+
+```tsx
+import { Calendar, DatePicker, Field } from "loadoutui";
+
+export function Booking({ onDay }: { onDay: (day: string) => void }) {
+  return (
+    <>
+      <Field label="Start date" name="start">
+        <DatePicker required min="2027-01-01" />
+      </Field>
+      <Calendar aria-label="Day of the visit" onValueChange={onDay} />
+    </>
+  );
+}
+```
+
 ## Checkbox and Switch
 
 The label is the children. Use `checked` or `defaultChecked`, and `onCheckedChange`, which gets a boolean.
@@ -203,6 +261,169 @@ export function Project() {
       <TabsPanel value="overview">12 open tasks</TabsPanel>
       <TabsPanel value="members">Ada, Grace and Alan</TabsPanel>
     </Tabs>
+  );
+}
+```
+
+## Accordion
+
+Needs version 0.8.0 or later. `defaultValue` and `value` are arrays. Set `multiple` to let several sections
+be open, and `level` (3) to the heading level of the titles.
+
+```tsx
+import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from "loadoutui";
+
+export function Questions() {
+  return (
+    <Accordion defaultValue={["refund"]}>
+      <AccordionItem value="refund">
+        <AccordionTrigger>Can I get a refund?</AccordionTrigger>
+        <AccordionPanel>Yes, within 30 days.</AccordionPanel>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+```
+
+## Table and Pagination
+
+Both need version 0.8.0 or later.
+
+- Table: `size` (`sm`, `md`) and `striped`. Name it with a TableCaption or `aria-label`. It scrolls sideways
+  on its own.
+- `numeric` on TableHead and TableCell lines numbers up on the right
+- TableHead `sort` (`ascending`, `descending`, `none`) and `onSort`: you sort the rows. Use
+  `scope="row"` for the cell that names a row.
+- TableRow `selected`. TableFooter holds totals.
+- Pagination: `page` starts at 1, `pageCount`, `onPageChange`. For links, `href={(page) => ...}` or
+  `render={(page) => <Link to={...} />}`.
+
+```tsx
+import {
+  Pagination,
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "loadoutui";
+
+interface InvoicesProps {
+  rows: { id: string; amount: string }[];
+  total: string;
+  page: number;
+  onPage: (page: number) => void;
+}
+
+export function Invoices({ rows, total, page, onPage }: InvoicesProps) {
+  return (
+    <>
+      <Table>
+        <TableCaption>Invoices</TableCaption>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Number</TableHead>
+            <TableHead numeric>Amount</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {rows.map(({ id, amount }) => (
+            <TableRow key={id}>
+              <TableHead scope="row">{id}</TableHead>
+              <TableCell numeric>{amount}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+        <TableFooter>
+          <TableRow>
+            <TableHead scope="row">Total</TableHead>
+            <TableCell numeric>{total}</TableCell>
+          </TableRow>
+        </TableFooter>
+      </Table>
+      <Pagination page={page} pageCount={12} onPageChange={onPage} />
+    </>
+  );
+}
+```
+
+## Item and ItemList
+
+Both need version 0.8.0 or later.
+
+- Item: `title`, `description`, `media` (an icon or an `img`), `action` (any control), `variant` (`plain`,
+  `outline`)
+- `href`, or `render={<Link to="/team" />}`, makes the whole item a link. The action stays separate.
+- ItemList: `divided` draws a line between the items
+
+```tsx
+import { Button, Item, ItemList } from "loadoutui";
+import { User } from "lucide-react";
+
+export function Team() {
+  return (
+    <ItemList aria-label="Team" divided>
+      <Item
+        media={<User />}
+        title="Ada"
+        description="Owner"
+        action={<Button size="sm">Edit</Button>}
+      />
+      <Item media={<User />} title="Grace" href="/team/grace" />
+    </ItemList>
+  );
+}
+```
+
+## ScrollArea
+
+Needs version 0.8.0 or later. Give it a height or width in `className`, and a name. `orientation` is
+`vertical`, `horizontal` or `both`, and `scrollbars` is `always` or `hover`. For your own element that
+already scrolls, the class `scrollbar-theme` colours the browser's scrollbar.
+
+```tsx
+import { ScrollArea } from "loadoutui";
+
+export function Log({ lines }: { lines: string[] }) {
+  return (
+    <ScrollArea aria-label="Log" className="h-48">
+      {lines.map((line) => (
+        <p key={line}>{line}</p>
+      ))}
+    </ScrollArea>
+  );
+}
+```
+
+## Popover
+
+Needs version 0.8.0 or later. Name it with a PopoverTitle, or `aria-label` on PopoverContent.
+PopoverContent takes `side` (`bottom`) and `align` (`center`). Control it with `open` and `onOpenChange`.
+
+```tsx
+import {
+  Button,
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+} from "loadoutui";
+
+export function Share() {
+  return (
+    <Popover>
+      <PopoverTrigger render={<Button variant="secondary" />}>Share</PopoverTrigger>
+      <PopoverContent>
+        <PopoverTitle>Share this project</PopoverTitle>
+        <PopoverDescription>Anyone with the link can see it.</PopoverDescription>
+        <PopoverClose render={<Button size="sm" />}>Done</PopoverClose>
+      </PopoverContent>
+    </Popover>
   );
 }
 ```
@@ -357,7 +578,7 @@ export function AddTask() {
 
 ## IconProvider
 
-Replaces the icons that components draw themselves: `check`, `minus`, `close`, `alert` and `chevronDown`.
+Replaces the icons that components draw themselves: `check`, `minus`, `close`, `alert`, `chevronDown` and `calendar`.
 Put it around the app. What you leave out stays the same.
 
 ```tsx

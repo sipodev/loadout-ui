@@ -1,6 +1,6 @@
 {
   "name": "loadoutui",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Accessible React components with basic, retro game and terminal themes, built on Base UI and Tailwind CSS.",
   "keywords": [
     "react",
@@ -45,10 +45,11 @@
     "./styles.css": "./dist/styles/index.css",
     "./core.css": "./dist/styles/core.css",
     "./themes/*.css": "./dist/styles/themes/*.css",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./cli": "./dist/cli.mjs"
   },
   "scripts": {
-    "build": "tsdown && node scripts/copy-registry.js",
+    "build": "tsdown && node scripts/copy-files.js",
     "dev": "tsdown --watch --no-clean",
     "typecheck": "tsc",
     "test": "vitest run",

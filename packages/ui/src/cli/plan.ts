@@ -21,9 +21,8 @@ interface FileChange {
 }
 
 export interface Plan {
-  /** Packages to add, and the ones only for development. */
+  /** The npm packages to add. */
   packages: string[];
-  devPackages: string[];
   files: FileChange[];
   settings: Settings;
   /** What the command leaves to the person. */
@@ -126,7 +125,6 @@ export function planLook(
     .filter((name) => !dependencies.has(name));
   return {
     packages: [...missingLibrary(project, version), ...missing],
-    devPackages: [],
     files,
     settings,
     next,
@@ -142,7 +140,6 @@ function missingLibrary({ folder, dependencies }: Project, version: string): str
 /** A plan that changes nothing yet, for a project that has its look. */
 export const planNothing = (project: Project, settings: Settings, version: string): Plan => ({
   packages: missingLibrary(project, version),
-  devPackages: [],
   files: [],
   settings,
   next: [],
@@ -175,18 +172,12 @@ export function planCopies(
   );
 
   const packages = [...new Set([...plan.packages, ...packagesFor(copies, registry, project)])];
-  const carbonTypes = "@types/carbon__icons-react";
   return {
     copies,
     kept,
     plan: {
       ...plan,
       packages,
-      // Carbon is the only one of the packages that comes without its types.
-      devPackages:
-        packages.includes("@carbon/icons-react") && !project.dependencies.has(carbonTypes)
-          ? [carbonTypes]
-          : [],
       files: [
         ...plan.files,
         ...written.map(({ path, newest, state }) => ({

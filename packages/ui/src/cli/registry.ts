@@ -51,7 +51,7 @@ export function findNames({ names }: Registry, asked: readonly string[]): string
   const unknown = found.filter((name) => !names.includes(name));
   if (unknown.length > 0)
     throw new Problem(
-      `There is no component ${unknown.join(" or ")}. loadoutui list shows what there is.`,
+      `There is no component ${unknown.join(" or ")}. npx loadoutui list shows what there is.`,
     );
   return [...new Set(found)];
 }

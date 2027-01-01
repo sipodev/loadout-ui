@@ -1,6 +1,15 @@
 import type { ThemeId } from "../themes";
+import { customPalette } from "./custom-palette";
 import { defaultLoadout, type FontId, fonts, type Loadout } from "./options";
-import { fontsOf, loadoutVariables } from "./variables";
+import { fontAndShapeVariables, fontsOf } from "./variables";
+
+const rule = (selector: string, variables: Record<string, string>) =>
+  `${selector} {
+${Object.entries(variables)
+  .map(([name, value]) => `  ${name}: ${value};`)
+  .join("\n")}
+}
+`;
 
 /**
  * A style sheet with the themes, the fonts and everything the loadout changes. Import it right after
@@ -15,18 +24,25 @@ export function loadoutStyleSheet(
   const fontImports = fontsOfThemes(loadout, themes).flatMap((id) =>
     fonts[id].weights.map((weight) => `@import "${fonts[id].package}/${weight}.css";`),
   );
-  const variables = Object.entries(loadoutVariables(loadout)).map(
-    ([name, value]) => `  ${name}: ${value};`,
-  );
+  // The colours of a custom palette depend on the mode, and make way for a palette someone picks.
+  const { color } = loadout;
+  const ownColours =
+    loadout.palette === "custom" && color !== undefined
+      ? (["light", "dark"] as const)
+          .map((mode) =>
+            rule(
+              `:root[data-theme="${theme}"][data-mode="${mode}"]:not([data-palette])`,
+              customPalette(theme, mode, color).variables,
+            ),
+          )
+          .join("\n")
+      : "";
   return `@import "loadoutui/core.css";
 ${themeImports.join("\n")}
 ${fontImports.join("\n")}
 
-:root[data-theme="${theme}"] {
-${variables.join("\n")}
-}
-
-:root {
+${rule(`:root[data-theme="${theme}"]`, fontAndShapeVariables(loadout))}${ownColours && `\n${ownColours}`}
+:root[data-theme] {
   font-size: ${textSize}%;
 
   /* New Next.js projects, among others, take the page's colours from these two. */

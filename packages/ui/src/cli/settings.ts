@@ -34,7 +34,7 @@ export function readSettings(folder: string): Settings | undefined {
   const file = join(folder, settingsFile);
   if (!existsSync(file)) return undefined;
   const wrong = new Problem(
-    `${settingsFile} isn't right any more. Restore it from Git, or delete it and run loadoutui init.`,
+    `${settingsFile} isn't right any more. Restore it from Git, or delete it and run npx loadoutui init.`,
   );
   let value: Partial<Settings>;
   try {

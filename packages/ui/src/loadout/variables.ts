@@ -1,6 +1,8 @@
 import { customPalette } from "./custom-palette";
 import { corners, type FontId, fonts, type Loadout, themeOptions } from "./options";
 
+type Variables = Record<`--ui-${string}`, string>;
+
 const stackOf = (id: FontId) => `"${fonts[id].name}", ${fonts[id].fallback}`;
 
 /**
@@ -21,7 +23,17 @@ export function fontsOf(loadout: Loadout): FontId[] {
  * The tokens a loadout sets on top of its theme and palette. Put them on the element that has the
  * data-theme attribute. Text size isn't one of them: it's the font size of the html element.
  */
-export function loadoutVariables(loadout: Loadout): Record<`--ui-${string}`, string> {
+export function loadoutVariables(loadout: Loadout): Variables {
+  return {
+    ...fontAndShapeVariables(loadout),
+    ...(loadout.palette === "custom" &&
+      loadout.color !== undefined &&
+      customPalette(loadout.theme, loadout.mode, loadout.color).variables),
+  };
+}
+
+/** The ones that don't depend on the colours. */
+export function fontAndShapeVariables(loadout: Loadout): Variables {
   const title = fonts[loadout.titleFont];
   const button = buttonFont(loadout);
   const radius = corners.find(({ id }) => id === loadout.corners)?.radius ?? 0;
@@ -34,8 +46,5 @@ export function loadoutVariables(loadout: Loadout): Record<`--ui-${string}`, str
     "--ui-control-weight": String(fonts[button].buttonWeight),
     "--ui-control-scale": String(fonts[button].buttonScale),
     "--ui-radius": `${radius}px`,
-    ...(loadout.palette === "custom" &&
-      loadout.color !== undefined &&
-      customPalette(loadout.theme, loadout.mode, loadout.color).variables),
   };
 }

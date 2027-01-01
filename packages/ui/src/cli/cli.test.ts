@@ -8,6 +8,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { encodeLoadout } from "../loadout/code";
 import { defaultLoadout, iconPackages, type Loadout } from "../loadout/options";
 import { importLoadout, setLook, styledTags } from "./edit";
+import { starterNames, writeStarter } from "./create";
 import { iconsFile } from "./icons-file";
 import { filesToWrite, type Plan, planCopies, planLook, planNothing, readCode } from "./plan";
 import { readProject } from "./project";
@@ -57,10 +58,9 @@ function apply(loadout: Loadout) {
 describe("in a Vite project", () => {
   it("adds the packages, writes the look and changes two files", () => {
     add(vite);
-    const { packages, devPackages, files } = apply(defaultLoadout("basic"));
+    const { packages, files } = apply(defaultLoadout("basic"));
     expect(readProject(folder).manager).toBe("pnpm");
     expect(packages).toEqual(["loadoutui@0.9.0", "@fontsource/figtree"]);
-    expect(devPackages).toEqual([]);
     expect(files.map(({ path }) => path)).toEqual([
       "src/loadout.css",
       "src/index.css",
@@ -234,6 +234,8 @@ describe("the components", () => {
   });
 });
 
+const paths = ({ files }: Plan) => files.map(({ path }) => path);
+
 describe("adding components", () => {
   /** Adds them to a project with the basic look, or to the project as it is now. */
   function equip(
@@ -247,7 +249,6 @@ describe("adding components", () => {
     write(result.plan);
     return { ...result.plan, kept: result.kept.map(({ path }) => path) };
   }
-  const paths = ({ files }: Plan) => files.map(({ path }) => path);
   /** The components as a later version could have them. */
   const newer = {
     ...registry,
@@ -348,4 +349,41 @@ it("explains a broken settings file", () => {
   expect(() => readSettings(folder)).toThrow("isn't right any more");
   add({ "loadout.json": '{ "code": "a" }' });
   expect(() => readSettings(folder)).toThrow("isn't right any more");
+});
+
+describe("a new project", () => {
+  const template = fileURLToPath(new URL("../../template/", import.meta.url));
+  const start = (path: string, loadout: Loadout) =>
+    writeStarter(
+      join(folder, path),
+      { template, registry, version: "0.9.0" },
+      encodeLoadout(loadout),
+    );
+
+  it("has the starter components, every theme and its own name", () => {
+    const { plan: made } = start("My Shop", defaultLoadout("retro"));
+    expect(JSON.parse(read("My Shop/package.json")).name).toBe("my-shop");
+    expect(read("My Shop/.gitignore")).toContain("node_modules");
+    expect(read("My Shop/index.html")).toContain('data-theme="retro"');
+    expect(read("My Shop/src/loadout.css")).toContain("loadoutui/themes/terminal.css");
+    expect(read("My Shop/src/components/ui/button/button.tsx")).toContain('"@/lib/utils"');
+    expect(made.packages).toContain("pixelarticons");
+    expect(made.packages).toContain("loadoutui@0.9.0");
+  });
+
+  it("has every component its pages use", () => {
+    start("app", defaultLoadout("basic"));
+    const files = Object.keys(readSettings(join(folder, "app"))?.files ?? {});
+    for (const name of starterNames.filter((id) => id !== "use-look"))
+      expect(files).toContain(`src/components/ui/${name}/index.ts`);
+  });
+
+  it("gives a colour of someone's own in light and dark", () => {
+    start("app", { ...defaultLoadout("basic"), palette: "custom", color: "#c2410c" });
+    const css = read("app/src/loadout.css");
+    for (const mode of ["light", "dark"])
+      expect(css).toContain(
+        `:root[data-theme="basic"][data-mode="${mode}"]:not([data-palette]) {\n  --ui-`,
+      );
+  });
 });

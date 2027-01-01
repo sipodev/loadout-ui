@@ -35,13 +35,15 @@ function look({ folder, css }: Context): Found {
 
 function needSettings(context: Context): { project: Project; settings: Settings } {
   const { project, settings } = look(context);
-  if (!settings) throw new Problem(`There is no ${settingsFile} here. Start with loadoutui init.`);
+  if (!settings)
+    throw new Problem(`There is no ${settingsFile} here. Start with npx loadoutui init.`);
   return { project, settings };
 }
 
+const codeOf = (theme: ThemeId) => encodeLoadout(defaultLoadout(theme));
+
 /** The code of the theme someone picks. Basic if nobody can answer. */
 export async function askTheme(yes: boolean): Promise<string> {
-  const codeOf = (theme: ThemeId) => encodeLoadout(defaultLoadout(theme));
   if (yes || !canAsk()) return codeOf("basic");
   console.log(`\n${bold("Pick a theme")}`);
   for (const [index, { label }] of themes.entries()) console.log(`  ${index + 1}. ${label}`);
@@ -68,9 +70,8 @@ function showLook(code: string) {
 
 /** Lists the files, and a component's files as one line. */
 function show(plan: Plan, { manager, folder }: Project) {
-  const packages = [...plan.packages, ...plan.devPackages];
-  if (packages.length > 0)
-    console.log(`${bold("Install")} with ${manager}\n  ${packages.join("\n  ")}\n`);
+  if (plan.packages.length > 0)
+    console.log(`${bold("Install")} with ${manager}\n  ${plan.packages.join("\n  ")}\n`);
 
   const lines = new Map<string, { path: string; reason: string; count: number }>();
   for (const { path, reason } of filesToWrite(plan, folder)) {
@@ -101,7 +102,6 @@ async function carryOut(plan: Plan, project: Project, { yes }: Context, done: st
     }
   }
   install(project.manager, project.folder, plan.packages);
-  install(project.manager, project.folder, plan.devPackages, true);
   write(project.folder, files);
 
   console.log(`\n${green(done)}`);
@@ -117,7 +117,7 @@ export function write(folder: string, files: readonly { path: string; content: s
 }
 
 const isEmpty = (plan: Plan, { folder }: Project) =>
-  plan.packages.length + plan.devPackages.length + filesToWrite(plan, folder).length === 0;
+  plan.packages.length + filesToWrite(plan, folder).length === 0;
 
 /** The components the project has. */
 function addedNames({ registry }: Context, { files, folders }: Settings): string[] {
@@ -134,7 +134,7 @@ export async function init(context: Context, code: string | undefined) {
   const { settings } = look(context);
   if (settings && code === undefined) {
     console.log(
-      `This project is ready. Equip a component with ${bold("loadoutui add button")}, or change the look with ${bold("loadoutui apply <code>")}.`,
+      `This project is ready. Equip a component with ${bold("npx loadoutui add button")}, or change the look with ${bold("npx loadoutui apply <code>")}.`,
     );
     return;
   }
@@ -174,7 +174,7 @@ export async function add(
   const names = all ? registry.names : findNames(registry, asked);
   if (names.length === 0)
     throw new Problem(
-      "Name a component, such as loadoutui add button. See them with loadoutui list.",
+      "Name a component, such as npx loadoutui add button. See them with npx loadoutui list.",
     );
 
   const { project, settings } = look(context);
@@ -203,7 +203,7 @@ export async function add(
 function showKept(kept: readonly Copy[]) {
   if (kept.length === 0) return;
   console.log(
-    `\nYou changed these, so they stay as they are. There is a newer version of each:\n  ${kept.map(({ path }) => path).join("\n  ")}\nSee what differs with ${bold("loadoutui diff")}.`,
+    `\nYou changed these, so they stay as they are. There is a newer version of each:\n  ${kept.map(({ path }) => path).join("\n  ")}\nSee what differs with ${bold("npx loadoutui diff")}.`,
   );
 }
 
@@ -250,7 +250,7 @@ function namesIn(context: Context, settings: Settings, asked: readonly string[])
   const missing = names.filter((name) => !had.includes(name));
   if (missing.length > 0)
     throw new Problem(
-      `This project doesn't have ${missing.join(" or ")}. Equip it with loadoutui add ${missing.join(" ")}.`,
+      `This project doesn't have ${missing.join(" or ")}. Equip it with npx loadoutui add ${missing.join(" ")}.`,
     );
   return names;
 }
@@ -279,7 +279,8 @@ export async function update(
     names,
     ({ path }) => overwrite || replaced.has(path),
   );
-  if (isEmpty(plan, project)) console.log("You have the newest version of everything else.");
-  else if (!(await carryOut(plan, project, context, "Your components are up to date."))) return;
+  if (isEmpty(plan, project)) {
+    if (kept.length === 0) console.log("You have the newest version.");
+  } else if (!(await carryOut(plan, project, context, "Your components are up to date."))) return;
   showKept(kept);
 }

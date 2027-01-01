@@ -10,15 +10,21 @@ export const dim = (text: string) => styleText("dim", text);
 export const green = (text: string) => styleText("green", text);
 export const red = (text: string) => styleText("red", text);
 
-const words: Record<Manager, { add: string; dev: string; run: string; exec: string }> = {
-  npm: { add: "install", dev: "--save-dev", run: "npm run", exec: "npx" },
-  pnpm: { add: "add", dev: "--save-dev", run: "pnpm", exec: "pnpm" },
-  yarn: { add: "add", dev: "--dev", run: "yarn", exec: "yarn" },
-  bun: { add: "add", dev: "--dev", run: "bun run", exec: "bunx" },
+const words: Record<Manager, { add: string; run: string; exec: string }> = {
+  npm: { add: "install", run: "npm run", exec: "npx" },
+  pnpm: { add: "add", run: "pnpm", exec: "pnpm" },
+  yarn: { add: "add", run: "yarn", exec: "yarn" },
+  bun: { add: "add", run: "bun run", exec: "bunx" },
 };
 
 export const runWith = (manager: Manager, script: string) => `${words[manager].run} ${script}`;
 export const execWith = (manager: Manager, command: string) => `${words[manager].exec} ${command}`;
+
+/** What follows the package manager's name to add packages. */
+export const installWords = (manager: Manager, packages: readonly string[]) => [
+  words[manager].add,
+  ...packages,
+];
 
 /** Runs the package manager, and tells whether it worked. */
 export function runManager(manager: Manager, folder: string, args: readonly string[]): boolean {
@@ -35,15 +41,9 @@ export function runManager(manager: Manager, folder: string, args: readonly stri
   return status === 0;
 }
 
-export function install(
-  manager: Manager,
-  folder: string,
-  packages: readonly string[],
-  dev = false,
-): void {
+export function install(manager: Manager, folder: string, packages: readonly string[]): void {
   if (packages.length === 0) return;
-  const { add, dev: flag } = words[manager];
-  if (!runManager(manager, folder, [add, ...(dev ? [flag] : []), ...packages]))
+  if (!runManager(manager, folder, installWords(manager, packages)))
     throw new Problem(`${manager} couldn't install the packages, so no files were changed.`);
 }
 

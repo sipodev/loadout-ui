@@ -54,13 +54,14 @@ function show(look: ChosenLook) {
 }
 
 /**
- * Shows the look this visitor picked before, or `fallback` for a new visitor. Call it once, before
- * the first render.
+ * Shows the look this visitor picked before. A new visitor gets `fallback`, or else the look that
+ * the html element has. Call it once, before the first render.
  */
-export function restoreLook(
-  fallback: { theme: ThemeId; palette?: string; mode?: Mode } = defaultLook,
-): void {
-  show(savedLook() ?? toLook(fallback) ?? defaultLook);
+export function restoreLook(fallback?: { theme: ThemeId; palette?: string; mode?: Mode }): void {
+  const look = savedLook() ?? toLook(fallback ?? null);
+  if (look) show(look);
+  // Leaves the page alone if it has a look, because that can be a palette of its own.
+  else if (!toLook(document.documentElement.dataset)) show(defaultLook);
 }
 
 /**

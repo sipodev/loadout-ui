@@ -4,6 +4,7 @@ import { parseArgs } from "node:util";
 
 import { version } from "../package.json";
 import { add, apply, type Context, diff, init, list, update } from "./cli/commands";
+import { create } from "./cli/create";
 import { Problem } from "./cli/problem";
 import { readRegistry } from "./cli/registry";
 
@@ -11,6 +12,7 @@ const help = `Loadout UI ${version}
 
 Equip a React project with Loadout UI. Components become files in your project, so you can change them.
 
+  create <folder>     Start a new app, with components and example pages
   init [code]         Set up the look, in a React project with Tailwind CSS 4
   add <components>    Copy components into your project, such as: add button card
   list                Show every component, and the ones you have
@@ -20,12 +22,17 @@ Equip a React project with Loadout UI. Components become files in your project, 
 
 Get a code at https://loadout-ui.web.app/customizer
 
+  --loadout <code>  With create: start with this look
+  --no-install  With create: don't install packages
   --all         With add: every component
   --overwrite   With add and update: replace files you changed
   --css <file>  Your main style sheet, if the command picks another one
   --yes, -y     Don't ask before changing anything
   --help, -h    Show this
   --version     Show the version`;
+
+/** The build puts the components and the starter beside this file. */
+const beside = (name: string) => fileURLToPath(new URL(name, import.meta.url));
 
 async function run() {
   const { values, positionals } = parseArgs({
@@ -34,6 +41,8 @@ async function run() {
       all: { type: "boolean", default: false },
       overwrite: { type: "boolean", default: false },
       css: { type: "string" },
+      loadout: { type: "string" },
+      "no-install": { type: "boolean", default: false },
       yes: { type: "boolean", short: "y", default: false },
       help: { type: "boolean", short: "h", default: false },
       version: { type: "boolean", default: false },
@@ -44,16 +53,26 @@ async function run() {
   if (values.version) return console.log(version);
   if (values.help || command === undefined) return console.log(help);
 
-  // The build puts the components beside this file.
-  const registry = fileURLToPath(new URL("./registry", import.meta.url));
+  const registry = readRegistry(beside("./registry"), beside("./registry/package.json"));
   const context: Context = {
     folder: process.cwd(),
-    registry: readRegistry(registry, `${registry}/package.json`),
+    registry,
     version,
     yes: values.yes,
     ...(values.css !== undefined && { css: values.css }),
   };
-  if (command === "init") await init(context, names[0]);
+  if (command === "create")
+    await create(
+      names[0],
+      { template: beside("./template"), registry, version },
+      {
+        from: context.folder,
+        loadout: values.loadout,
+        yes: values.yes,
+        installs: !values["no-install"],
+      },
+    );
+  else if (command === "init") await init(context, names[0]);
   else if (command === "add") await add(context, names, { all, overwrite });
   else if (command === "list") list(context);
   else if (command === "diff") diff(context, names);

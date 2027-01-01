@@ -20,7 +20,7 @@
     "@hookform/resolvers": "^7.0.34",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "loadoutui": "0.9.0",
+    "loadoutui": "0.9.1",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

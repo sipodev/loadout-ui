@@ -196,8 +196,8 @@ importers:
         specifier: ^2.1.1
         version: 2.1.1
       loadoutui:
-        specifier: 0.9.0
-        version: 0.9.0(tailwindcss@4.3.5)
+        specifier: 0.9.1
+        version: 0.9.1(tailwindcss@4.3.5)
       lucide-react:
         specifier: ^1.96.0
         version: 1.96.0(@types/react@19.3.4)(react@19.3.1)
@@ -1401,8 +1401,8 @@ packages:
     resolution: {integrity: sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==}
     engines: {node: '>= 12.0.0'}
 
-  loadoutui@0.9.0:
-    resolution: {integrity: sha512-2gjnCOtCoUNDxx6pp3e/Wt5h3AJ9hpmpilEGNCAxYwjMWM3DmutPBuXenhf4XtGR0eH6FtU2L9gprhWBBa9ECQ==}
+  loadoutui@0.9.1:
+    resolution: {integrity: sha512-cN+PBHiE3tOukMPdZAHqfqOkDAmESfGnoxp+cnYYG0nOUX/PhJZlI0vZl405bB/guxD14ydZY0gN8NtPHcwGNw==}
     hasBin: true
     peerDependencies:
       tailwindcss: ^4.0.0
@@ -2448,7 +2448,7 @@ snapshots:
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
 
-  loadoutui@0.9.0(tailwindcss@4.3.5):
+  loadoutui@0.9.1(tailwindcss@4.3.5):
     dependencies:
       tailwindcss: 4.3.5
 

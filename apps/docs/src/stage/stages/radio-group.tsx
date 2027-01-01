@@ -1,4 +1,4 @@
-import { RadioGroup } from "loadoutui";
+import { RadioGroup } from "@/components/ui/radio-group";
 
 import { offOn } from "../on-off";
 import { defineStage, file, tag, importOf } from "../stage";

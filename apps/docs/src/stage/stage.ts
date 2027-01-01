@@ -1,3 +1,4 @@
+import sizes from "./sizes.json";
 import type { ReactElement, ReactNode } from "react";
 
 /** Something people can change about the component on the stage. It gets a slot. */
@@ -87,13 +88,37 @@ export function tag(name: string, props: readonly Part[], ...children: Part[]): 
   return `${open}\n${indent(inside.join("\n"))}\n</${name}>`;
 }
 
-/** Writes an import from the library, on several lines when it's long. */
+/** The folder of each part that isn't named after it. */
+const folders: Record<string, string> = {
+  ButtonLink: "button",
+  IconButton: "button",
+  Tab: "tabs",
+  Toaster: "toast",
+  showToast: "toast",
+};
+
+/** The folder of a part: DialogTitle is in dialog, and DatePicker in date-picker. */
+function folderOf(part: string): string {
+  const words = part.replaceAll(/(?<=[a-z])(?=[A-Z])/g, "-").toLowerCase();
+  const folder = folders[part] ?? Object.keys(sizes).find((id) => `${words}-`.startsWith(`${id}-`));
+  if (folder === undefined) throw new Error(`${part} has no folder`);
+  return folder;
+}
+
+/** Writes the imports of these parts, one for each component. Long ones get several lines. */
 export function importOf(...names: Part[]): string {
-  const all = present(names).toSorted((a, b) => a.localeCompare(b));
-  const oneLine = `import { ${all.join(", ")} } from "loadoutui";`;
-  return oneLine.length <= 80
-    ? oneLine
-    : `import {\n${all.map((name) => `  ${name},\n`).join("")}} from "loadoutui";`;
+  const parts = present(names).toSorted((a, b) => a.localeCompare(b));
+  return [...new Set(parts.map(folderOf))]
+    .toSorted((a, b) => a.localeCompare(b))
+    .map((folder) => {
+      const inFolder = parts.filter((name) => folderOf(name) === folder);
+      const from = `from "@/components/ui/${folder}";`;
+      const oneLine = `import { ${inFolder.join(", ")} } ${from}`;
+      return oneLine.length <= 80
+        ? oneLine
+        : `import {\n${inFolder.map((name) => `  ${name},\n`).join("")}} ${from}`;
+    })
+    .join("\n");
 }
 
 /** Puts the imports above the rest, with an empty line between the parts. */

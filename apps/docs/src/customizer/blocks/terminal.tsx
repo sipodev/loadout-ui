@@ -1,23 +1,19 @@
 // Terminal canvas: panes of a server console, drawn edge to edge with shared borders.
 import { clsx } from "clsx";
 import { useEffect, useState, type ReactElement, type ReactNode } from "react";
-import {
-  Badge,
-  Button,
-  Checkbox,
-  Field,
-  Form,
-  FormActions,
-  FormSubmit,
-  Heading,
-  Input,
-  Progress,
-  RadioGroup,
-  Select,
-  Switch,
-  Textarea,
-  showToast,
-} from "loadoutui";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Field } from "@/components/ui/field";
+import { Form, FormActions, FormSubmit } from "@/components/ui/form";
+import { Heading } from "@/components/ui/heading";
+import { Input } from "@/components/ui/input";
+import { Progress } from "@/components/ui/progress";
+import { RadioGroup } from "@/components/ui/radio-group";
+import { Select } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
+import { Textarea } from "@/components/ui/textarea";
+import { showToast } from "@/components/ui/toast";
 
 import { Ico, type IconName } from "../icons";
 

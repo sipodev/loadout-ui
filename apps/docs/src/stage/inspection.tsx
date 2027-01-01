@@ -1,6 +1,6 @@
 import { type ReactNode, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { clsx } from "clsx";
-import { Button, ButtonLink } from "loadoutui";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { Check } from "lucide-react";
 import { Link } from "react-router";
 

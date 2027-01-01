@@ -1,5 +1,5 @@
+import { Button } from "@/components/ui/button";
 import {
-  Button,
   Dialog,
   DialogClose,
   DialogContent,
@@ -7,7 +7,7 @@ import {
   DialogFooter,
   DialogTitle,
   DialogTrigger,
-} from "loadoutui";
+} from "@/components/ui/dialog";
 
 import { offOn } from "../on-off";
 import { DialogSketch } from "../sketches";

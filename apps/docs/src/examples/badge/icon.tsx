@@ -1,4 +1,4 @@
-import { Badge } from "loadoutui";
+import { Badge } from "@/components/ui/badge";
 import { Check, Clock } from "lucide-react";
 
 export default function IconExample() {

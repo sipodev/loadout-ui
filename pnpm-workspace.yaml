@@ -1,5 +1,7 @@
 packages:
   - packages/*
+  # It uses the published loadoutui, which has no place in this lock file.
+  - "!packages/create-loadoutui"
   - apps/*
   - examples/*
 onlyBuiltDependencies:

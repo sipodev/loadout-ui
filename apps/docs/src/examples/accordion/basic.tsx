@@ -1,4 +1,9 @@
-import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from "loadoutui";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 const questions = [
   {

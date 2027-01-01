@@ -1,0 +1,8 @@
+@import "../app/src/index.css";
+/* Tailwind skips files that Git ignores, unless they are named. */
+@source "../app/src";
+
+/* Contrast is measured on the finished state, not halfway through a fade. */
+* {
+  transition: none !important;
+}

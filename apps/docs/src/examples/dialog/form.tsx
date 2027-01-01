@@ -1,15 +1,15 @@
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import {
-  Button,
   Dialog,
   DialogClose,
   DialogContent,
   DialogFooter,
   DialogTitle,
   DialogTrigger,
-  Field,
-  Input,
-} from "loadoutui";
+} from "@/components/ui/dialog";
+import { Field } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 
 export default function FormExample() {
   const [open, setOpen] = useState(false);

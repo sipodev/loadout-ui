@@ -1,5 +1,12 @@
 @import "tailwindcss";
 @import "loadoutui/styles.css";
-@import "loadoutui/fonts/basic.css";
-@import "loadoutui/fonts/retro.css";
-@import "loadoutui/fonts/terminal.css";
+@import "@fontsource/figtree/400.css";
+@import "@fontsource/figtree/500.css";
+@import "@fontsource/figtree/600.css";
+@import "@fontsource/pixelify-sans/400.css";
+@import "@fontsource/jersey-10/400.css";
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@source "../../../packages/components/src";

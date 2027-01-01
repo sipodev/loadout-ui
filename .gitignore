@@ -6,3 +6,4 @@ __screenshots__
 .DS_Store
 .firebase
 firebase-debug.log
+packages/starter/app

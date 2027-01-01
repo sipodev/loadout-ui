@@ -1,4 +1,4 @@
-import { Progress } from "loadoutui";
+import { Progress } from "@/components/ui/progress";
 
 export default function SegmentsExample() {
   return (

@@ -1,0 +1,36 @@
+{
+  "name": "create-loadoutui",
+  "version": "0.1.0",
+  "description": "Starts a React app with Loadout UI components, themes and example pages.",
+  "keywords": [
+    "react",
+    "starter",
+    "components",
+    "ui",
+    "tailwindcss",
+    "base-ui",
+    "themes"
+  ],
+  "homepage": "https://loadout-ui.web.app",
+  "bugs": "https://github.com/sipodev/loadout-ui/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sipodev/loadout-ui.git",
+    "directory": "packages/create-loadoutui"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": "./index.js",
+  "files": [
+    "index.js"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "loadoutui": "latest"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

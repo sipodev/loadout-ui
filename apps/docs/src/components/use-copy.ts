@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { showToast } from "loadoutui";
+import { showToast } from "@/components/ui/toast";
 
 /** Copies text, and says so for two seconds. */
 export function useCopy(text: string) {

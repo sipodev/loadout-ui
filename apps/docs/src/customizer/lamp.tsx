@@ -1,5 +1,5 @@
 import { clsx } from "clsx";
-import { Switch } from "loadoutui";
+import { Switch } from "@/components/ui/switch";
 import type { Loadout } from "loadoutui/loadout";
 import { Lightbulb, LightbulbOff } from "lucide-react";
 

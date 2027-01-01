@@ -34,6 +34,7 @@ export function FormPage() {
   return (
     <Page
       title="Form"
+      equip="form"
       intro="Collects the values of its fields, checks them, and moves focus to the first problem."
     >
       <Example

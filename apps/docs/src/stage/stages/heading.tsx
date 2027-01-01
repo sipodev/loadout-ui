@@ -1,4 +1,4 @@
-import { Heading } from "loadoutui";
+import { Heading } from "@/components/ui/heading";
 
 import { TextSketch } from "../sketches";
 import { defineStage, file, tag, importOf } from "../stage";

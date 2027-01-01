@@ -1,4 +1,4 @@
-import { Combobox } from "loadoutui";
+import { Combobox } from "@/components/ui/combobox";
 
 import { Ico } from "../../customizer/icons";
 import { offOn } from "../on-off";

@@ -1,4 +1,5 @@
-import { Field, Select } from "loadoutui";
+import { Field } from "@/components/ui/field";
+import { Select } from "@/components/ui/select";
 
 const roles = [
   { value: "viewer", label: "Viewer" },

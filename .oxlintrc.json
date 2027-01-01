@@ -9,5 +9,5 @@
     "jsx-a11y/heading-has-content": "off",
     "jsx-a11y/no-noninteractive-tabindex": ["error", { "tags": ["section"] }]
   },
-  "ignorePatterns": ["**/dist"]
+  "ignorePatterns": ["**/dist", "packages/starter/app"]
 }

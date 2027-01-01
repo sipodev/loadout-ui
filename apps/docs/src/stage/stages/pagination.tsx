@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pagination } from "loadoutui";
+import { Pagination } from "@/components/ui/pagination";
 
 import { TextSketch } from "../sketches";
 import { defineStage, file, importOf, tag } from "../stage";

@@ -11,35 +11,50 @@ themes (Basic, Retro game and Terminal) and five palettes for each. It is built 
 ![The same app in the Basic, Retro game and Terminal themes](https://loadout-ui.web.app/themes.png)
 
 > **Loadout UI is an open demo.** It is published so that you can try it and share feedback. Component
-> names, props and styles can change in any release before the full release, 1.0.0. If you use it in a
-> project, install an exact version.
+> names, props and styles can change in any release before the full release, 1.0.0.
 
 ## Installation
 
-Loadout UI requires React 19 and Tailwind CSS 4.
+### A new app
 
 ```sh
-npm install --save-exact loadoutui
+npm create loadoutui@latest my-app
 ```
 
-Import the styles in your main CSS file, after Tailwind:
+You get a project with Vite, TypeScript and Tailwind CSS, a first set of components, example pages and a
+menu that changes the theme. It also works with `pnpm create`, `yarn create` and `bun create`, without
+`@latest`.
 
-```css
-@import "tailwindcss";
-@import "loadoutui/styles.css";
-@import "loadoutui/fonts/basic.css";
+### An app you have
+
+Loadout UI requires React 19, TypeScript and Tailwind CSS 4. Run these in your app's folder:
+
+```sh
+npx loadoutui@latest init
+npx loadoutui@latest add button field input
 ```
 
-Apply the theme's colours and font to the page:
+`init` asks for a theme and sets up the styles, without any components. `add` copies components into
+`src/components/ui` and installs the packages they need. Both show what they will change, and ask first.
 
-```html
-<body class="bg-background font-body text-foreground"></body>
-```
+## Commands
+
+| Command                      | What it does                                                          |
+| ---------------------------- | --------------------------------------------------------------------- |
+| `npx loadoutui list`         | Shows every component, and the ones you have                          |
+| `npx loadoutui diff button`  | Shows how your copy differs from the newest version                   |
+| `npx loadoutui update`       | Gets the newest version, and asks before it replaces what you changed |
+| `npx loadoutui apply <code>` | Changes the look to a loadout from the customizer                     |
+| `npx loadoutui --help`       | Shows all commands and options                                        |
+
+Commit `loadout.json`. It remembers your look and which files the command wrote.
 
 ## Usage
 
 ```tsx
-import { Button, Field, Input } from "loadoutui";
+import { Button } from "@/components/ui/button";
+import { Field } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 
 export function ProjectName() {
   return (
@@ -59,8 +74,7 @@ Table, Tabs, Textarea, Toast and Tooltip.
 
 ## Themes
 
-Set the theme and palette on the page, and import that theme's fonts, such as
-`loadoutui/fonts/retro.css`.
+The theme and palette are attributes of the page. `init` and `apply` set them, and load the theme's fonts.
 
 ```html
 <html data-theme="retro" data-palette="handheld"></html>
@@ -75,11 +89,14 @@ the mode that suits it: Basic is light, Terminal is dark, and Retro game has bot
 | `retro`    | `console`, `handheld`, `overworld`, `cga`, `arcade` |
 | `terminal` | `amber`, `green`, `white`, `plasma`, `dos`          |
 
-To let people pick a look, use `setLook`, which also remembers it for their next visit. It takes a
+A new app has a menu that lets people pick a look. In your own app, run `npx loadoutui add use-look select`
+and list the themes you offer under `themes` in `loadout.json`, then run `npx loadoutui apply <code>` again.
+Use `setLook`, which also remembers it for their next visit. It takes a
 `theme`, a `palette` and a `mode`, and what you leave out stays the same:
 
 ```tsx
-import { Select, setLook, useLook } from "loadoutui";
+import { Select } from "@/components/ui/select";
+import { setLook, useLook } from "@/hooks/use-look";
 import { themes } from "loadoutui/themes";
 
 export function ThemePicker() {
@@ -107,17 +124,18 @@ with Tailwind CSS 4:
 npx loadoutui@latest apply <code>
 ```
 
-It installs what the look needs, writes `loadout.css` and `loadout.tsx` beside your main style sheet, and
-sets the theme on your `<html>` element. It shows every change and asks before it starts. Run it again with
-another code to change the look. `npx loadoutui --help` lists the options.
+It installs the fonts, writes `loadout.css` beside your main style sheet, sets the theme on your `<html>`
+element and gives your components the icons of the loadout. Run it again with another code to change the
+look. To start a new app with it, run `npm create loadoutui@latest my-app -- --loadout <code>`.
 
 ## Icons
 
-Loadout UI works with any package of React icons and installs none itself. For example, with
+Components have room for icons from any package of React icons. For example, with
 [Lucide](https://lucide.dev):
 
 ```tsx
-import { Button, IconButton, Input } from "loadoutui";
+import { Button, IconButton } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Mail, Plus, Settings } from "lucide-react";
 
 <Button>
@@ -130,32 +148,32 @@ import { Mail, Plus, Settings } from "lucide-react";
 <Input type="email" aria-label="Email" start={<Mail />} />
 ```
 
-To replace the icons that components draw themselves, such as the tick in a Checkbox, put
-`<IconProvider icons={{ check: Check, close: X }}>` around your app. The names are `check`, `minus`,
-`close`, `alert`, `chevronDown` and `calendar`.
+Components draw a few icons themselves, such as the tick in a Checkbox. Those come from your loadout's
+package, and you can change them in `src/components/ui/icon/icons.tsx`.
 
 ## Messages
 
 Put one `<Toaster />` in your app, near the root. Then call `showToast` from anywhere:
 
 ```tsx
-import { showToast } from "loadoutui";
+import { showToast } from "@/components/ui/toast";
 
 showToast({ type: "success", title: "Project saved" });
 ```
 
 ## Form validation
 
-`Form` uses the browser's own validation. For your own rules and messages, `loadoutui/hook-form`
-connects the fields to [React Hook Form](https://react-hook-form.com), which you install yourself:
+`Form` uses the browser's own validation. For your own rules and messages, `hook-form` connects the fields
+to [React Hook Form](https://react-hook-form.com):
 
 ```sh
-npm install react-hook-form
+npx loadoutui add hook-form
 ```
 
 ```tsx
-import { FormSubmit, Input } from "loadoutui";
-import { HookForm, HookFormField } from "loadoutui/hook-form";
+import { FormSubmit } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { HookForm, HookFormField } from "@/components/ui/hook-form";
 import { useForm } from "react-hook-form";
 
 export function NameForm() {
@@ -171,7 +189,7 @@ export function NameForm() {
 }
 ```
 
-Some controls need a helper from `loadoutui/hook-form`: spread `selectProps(field)` on a Select,
+Some controls need a helper from the same folder: spread `selectProps(field)` on a Select,
 `comboboxProps(field)` on a Combobox, `datePickerProps(field)` on a DatePicker, `checkboxProps(field)` on a
 Checkbox, `radioGroupProps(field)` on a RadioGroup and `switchProps(field)` on a Switch.
 

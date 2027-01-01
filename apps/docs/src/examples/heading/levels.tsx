@@ -1,4 +1,4 @@
-import { Heading } from "loadoutui";
+import { Heading } from "@/components/ui/heading";
 
 export default function LevelsExample() {
   return (

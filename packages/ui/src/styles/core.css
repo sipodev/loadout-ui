@@ -5,9 +5,6 @@
  * component never needs to know which theme is active.
  */
 
-/* Lets Tailwind find the classes used inside the built components. */
-@source "../*.js";
-
 @theme inline {
   --color-background: var(--ui-background);
   --color-foreground: var(--ui-foreground);

@@ -1,4 +1,4 @@
-import { CodeBlock } from "../components/code-block";
+import { Commands } from "../components/commands";
 import { Example } from "../components/example";
 import { InlineCode, Page, Section, Text } from "../components/prose";
 import { type PropDoc, PropsTable } from "../components/props-table";
@@ -32,7 +32,7 @@ export function IconsPage() {
           Any package with React components that draw an <InlineCode>{"<svg>"}</InlineCode> works.
           These pages use Lucide.
         </Text>
-        <CodeBlock label="Install command" code="pnpm add lucide-react" />
+        <Commands label="install command" start="add" rest="lucide-react" />
       </Section>
       <Example
         title="Beside text"
@@ -48,14 +48,14 @@ export function IconsPage() {
       />
       <Example
         title="Icons the components draw"
-        description="Some components draw an icon themselves, such as the tick in a Checkbox. To take those from your package too, put an IconProvider around your app."
+        description="Some components draw an icon themselves, such as the tick in a Checkbox. They come from your loadout's package, and you can change them in src/components/ui/icon/icons.tsx. To use others in one part of an app, put an IconProvider around it."
         component={ProviderExample}
         source={providerSource}
       />
       <Section title="Props">
         <Text>
           <InlineCode>IconProvider</InlineCode> takes <InlineCode>icons</InlineCode> with the names
-          below. Leave a name out to keep the built-in icon. You can change the icons at any time.
+          below. Leave a name out to keep the icon it has. You can change the icons at any time.
         </Text>
         <PropsTable props={iconSet} />
       </Section>

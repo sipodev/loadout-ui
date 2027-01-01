@@ -19,47 +19,64 @@ Accessible React components that change their whole look with one attribute. Bui
 
 > [!IMPORTANT]
 > **Loadout UI is an open demo.** It is published so that you can try it and share feedback. Component
-> names, props and styles can change in any release before the full release, 1.0.0. If you use it in a
-> project, install an exact version.
+> names, props and styles can change in any release before the full release, 1.0.0.
 
 ## Features
 
 - **Three themes, fifteen palettes, light and dark.** Basic, Retro game and Terminal each have five
   palettes, and every palette has both modes. Switch at any time without changing a component.
+- **Yours to change.** Equip only the components you need. Each one becomes a file in your project.
 - **Accessible by default.** Components support keyboards and screen readers. Automated tests check
   every palette against WCAG AA contrast.
 - **Your icons.** Buttons, inputs, menus, tabs and selects have room for icons from any React package,
   such as Lucide.
 - **Forms included.** Use the browser's own validation, or connect React Hook Form for your own rules.
 - **Typed.** Written in TypeScript, with types for every component and prop.
-- **Yours to adjust.** Themes are plain CSS variables, and components accept Tailwind classes.
+- **Plain styles.** Themes are CSS variables, and components accept Tailwind classes.
 
 ## Installation
 
-Loadout UI requires React 19 and Tailwind CSS 4.
+### A new app
 
 ```sh
-npm install --save-exact loadoutui
+npm create loadoutui@latest my-app
 ```
 
-Import the styles in your main CSS file, after Tailwind:
+You get a project with Vite, TypeScript and Tailwind CSS, a first set of components, example pages and a
+menu that changes the theme. It also works with `pnpm create`, `yarn create` and `bun create`, without
+`@latest`.
 
-```css
-@import "tailwindcss";
-@import "loadoutui/styles.css";
-@import "loadoutui/fonts/basic.css";
+### An app you have
+
+Loadout UI requires React 19, TypeScript and Tailwind CSS 4. Run these in your app's folder:
+
+```sh
+npx loadoutui@latest init
+npx loadoutui@latest add button field input
 ```
 
-Apply the theme's colours and font to the page:
+`init` asks for a theme and sets up the styles, without any components. `add` copies components into
+`src/components/ui` and installs the packages they need. Both show what they will change, and ask first.
 
-```html
-<body class="bg-background font-body text-foreground"></body>
-```
+| Command                      | What it does                                                          |
+| ---------------------------- | --------------------------------------------------------------------- |
+| `npx loadoutui list`         | Shows every component, and the ones you have                          |
+| `npx loadoutui diff button`  | Shows how your copy differs from the newest version                   |
+| `npx loadoutui update`       | Gets the newest version, and asks before it replaces what you changed |
+| `npx loadoutui apply <code>` | Changes the look to a loadout from the customizer                     |
+| `npx loadoutui --help`       | Shows all commands and options                                        |
+
+Commit `loadout.json`. It remembers your look and which files the command wrote.
+
+Does your app use 0.8 or older, where components came from the package? The
+[guide](https://loadout-ui.web.app/docs#move-from-0-8) shows how to move it.
 
 ## Usage
 
 ```tsx
-import { Button, Field, Input } from "loadoutui";
+import { Button } from "@/components/ui/button";
+import { Field } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 
 export function ProjectName() {
   return (
@@ -73,7 +90,7 @@ export function ProjectName() {
 }
 ```
 
-To change the look, set the theme and palette on the page and import that theme's fonts:
+The theme and palette are attributes of the page:
 
 ```html
 <html data-theme="retro" data-palette="handheld"></html>
@@ -82,8 +99,8 @@ To change the look, set the theme and palette on the page and import that theme'
 Every palette works in light and dark. Without `data-mode="light"` or `data-mode="dark"`, a palette uses
 the mode that suits it: Basic is light, Terminal is dark, and Retro game has both.
 
-Or pick a look in the [customizer](https://loadout-ui.web.app/customizer) and set it up in a Vite or Next.js
-project with the code it gives you:
+To change the whole look, pick it in the [customizer](https://loadout-ui.web.app/customizer) and run the
+command it gives you:
 
 ```sh
 npx loadoutui@latest apply <code>

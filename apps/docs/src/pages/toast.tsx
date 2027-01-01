@@ -72,7 +72,7 @@ export function ToastPage() {
         </Text>
         <CodeBlock
           label="Toaster code"
-          code={`import { Toaster } from "loadoutui";
+          code={`import { Toaster } from "@/components/ui/toast";
 
 export function App() {
   return (

@@ -1,13 +1,13 @@
+import { Button } from "@/components/ui/button";
 import {
-  Button,
   Menu,
   MenuContent,
   MenuItem,
   MenuLinkItem,
   MenuSeparator,
   MenuTrigger,
-  showToast,
-} from "loadoutui";
+} from "@/components/ui/menu";
+import { showToast } from "@/components/ui/toast";
 
 export default function BasicExample() {
   return (

@@ -1,4 +1,4 @@
-import { ScrollArea } from "loadoutui";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 import { defineStage, file, importOf, tag } from "../stage";
 

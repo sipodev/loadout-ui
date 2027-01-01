@@ -1,4 +1,6 @@
-import { Checkbox, IconProvider, Select } from "loadoutui";
+import { Checkbox } from "@/components/ui/checkbox";
+import { IconProvider } from "@/components/ui/icon";
+import { Select } from "@/components/ui/select";
 import { Check, ChevronDown, CircleAlert, Minus, X } from "lucide-react";
 
 const icons = {

@@ -1,4 +1,4 @@
-import { Button } from "loadoutui";
+import { Button } from "@/components/ui/button";
 import { Download, Plus, Trash2 } from "lucide-react";
 
 export default function IconsExample() {

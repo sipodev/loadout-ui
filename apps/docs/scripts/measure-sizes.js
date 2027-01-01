@@ -1,6 +1,7 @@
 // Measures what an app downloads when it uses only one component, and writes src/stage/sizes.json.
-// Build the library first, then run `pnpm --filter docs measure`.
+// Run `pnpm --filter docs measure`.
 import { writeFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import { build } from "vite";
 
@@ -36,16 +37,22 @@ const parts = {
 };
 
 /** Compressed kilobytes, with everything a component needs except React. */
-async function measure(names) {
+async function measure(name, names) {
   const { output } = await build({
     configFile: false,
     logLevel: "silent",
     publicDir: false,
+    resolve: {
+      alias: {
+        "@": fileURLToPath(new URL("../../../packages/components/src", import.meta.url)),
+      },
+    },
     plugins: [
       {
         name: "entry",
         resolveId: (id) => (id === "entry" ? "\0entry" : null),
-        load: (id) => (id === "\0entry" ? `export { ${names} } from "loadoutui";` : null),
+        load: (id) =>
+          id === "\0entry" ? `export { ${names} } from "@/components/ui/${name}";` : null,
       },
     ],
     build: {
@@ -62,7 +69,7 @@ async function measure(names) {
 }
 
 const sizes = {};
-for (const [name, names] of Object.entries(parts)) sizes[name] = await measure(names);
+for (const [name, names] of Object.entries(parts)) sizes[name] = await measure(name, names);
 await writeFile(
   new URL("../src/stage/sizes.json", import.meta.url),
   `${JSON.stringify(sizes, null, 2)}\n`,

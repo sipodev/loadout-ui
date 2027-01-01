@@ -1,4 +1,5 @@
-import { Button, Item } from "loadoutui";
+import { Button } from "@/components/ui/button";
+import { Item } from "@/components/ui/item";
 
 import { Ico } from "../../customizer/icons";
 import { offOn } from "../on-off";

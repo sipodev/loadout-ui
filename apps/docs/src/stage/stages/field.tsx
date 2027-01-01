@@ -1,4 +1,7 @@
-import { Field, Input, Select, Textarea } from "loadoutui";
+import { Field } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 
 import { offOn } from "../on-off";
 import { defineStage, file, tag, importOf } from "../stage";

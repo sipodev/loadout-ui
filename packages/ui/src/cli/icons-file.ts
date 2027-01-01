@@ -1,4 +1,4 @@
-import type { IconSet } from "../lib/icon-set";
+import type { IconSet } from "../../../components/src/components/ui/icon/icon-set";
 import type { IconPackageId } from "../loadout/options";
 
 /** What each package calls the icons that components draw themselves. */
@@ -40,22 +40,15 @@ function importsOf(icons: IconPackageId): string {
   return `import { ${all.join(", ")} } from "${from}";`;
 }
 
-/** A component that gives the library's components the loadout's icons. */
-export function iconsFile(
-  icons: IconPackageId,
-  { code, typescript, next }: { code: string; typescript: boolean; next: boolean },
-): string {
+/** The file with the icons that components draw themselves, from the loadout's icon package. */
+export function iconsFile(icons: IconPackageId): string {
   const entries = Object.entries(names[icons]).map(([name, icon]) => `  ${name}: ${icon},\n`);
-  return `${next ? '"use client";\n\n' : ""}// Loadout ${code}. The apply command replaces this file, so make changes somewhere else.
-${typescript ? 'import type { ReactNode } from "react";\n' : ""}import { IconProvider } from "loadoutui";
-${importsOf(icons)}
+  return `${importsOf(icons)}
 
-const icons = {
+import type { IconSet } from "./icon-set";
+
+/** The icons components draw themselves. Change any of them here. */
+export const defaultIcons: IconSet = {
 ${entries.join("")}};
-
-/** Gives the components their icons. Put it around your app. */
-export function Loadout({ children }${typescript ? ": { children: ReactNode }" : ""}) {
-  return <IconProvider icons={icons}>{children}</IconProvider>;
-}
 `;
 }

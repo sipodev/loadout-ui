@@ -1,4 +1,5 @@
-import { Field, Switch } from "loadoutui";
+import { Field } from "@/components/ui/field";
+import { Switch } from "@/components/ui/switch";
 
 import { offOn } from "../on-off";
 import { defineStage, file, tag, importOf } from "../stage";

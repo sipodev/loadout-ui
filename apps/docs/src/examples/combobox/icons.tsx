@@ -1,4 +1,5 @@
-import { Combobox, Field } from "loadoutui";
+import { Combobox } from "@/components/ui/combobox";
+import { Field } from "@/components/ui/field";
 import { Bug, CircleHelp, Lightbulb } from "lucide-react";
 
 const kinds = [

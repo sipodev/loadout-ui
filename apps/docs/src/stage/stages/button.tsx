@@ -1,4 +1,5 @@
-import { Button, IconButton, showToast } from "loadoutui";
+import { Button, IconButton } from "@/components/ui/button";
+import { showToast } from "@/components/ui/toast";
 
 import { Ico } from "../../customizer/icons";
 import { offOn } from "../on-off";

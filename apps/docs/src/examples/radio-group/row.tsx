@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Field, RadioGroup } from "loadoutui";
+import { Field } from "@/components/ui/field";
+import { RadioGroup } from "@/components/ui/radio-group";
 
 type Size = "s" | "m" | "l";
 

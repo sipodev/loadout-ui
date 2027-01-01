@@ -1,42 +1,29 @@
 // Basic theme canvas: parts of a team app. Every block works on its own state.
 import { useState, type ReactElement } from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button, IconButton } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
-  Badge,
-  Button,
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  Checkbox,
   Dialog,
   DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogTitle,
-  Field,
-  Form,
-  FormActions,
-  FormSubmit,
-  Heading,
-  IconButton,
-  Input,
-  Progress,
-  Menu,
-  MenuContent,
-  MenuItem,
-  MenuTrigger,
-  RadioGroup,
-  Select,
-  Switch,
-  Tab,
-  Tabs,
-  TabsList,
-  TabsPanel,
-  Tooltip,
-  showToast,
-} from "loadoutui";
+} from "@/components/ui/dialog";
+import { Field } from "@/components/ui/field";
+import { Form, FormActions, FormSubmit } from "@/components/ui/form";
+import { Heading } from "@/components/ui/heading";
+import { Input } from "@/components/ui/input";
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/ui/menu";
+import { Progress } from "@/components/ui/progress";
+import { RadioGroup } from "@/components/ui/radio-group";
+import { Select } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
+import { Tab, Tabs, TabsList, TabsPanel } from "@/components/ui/tabs";
+import { showToast } from "@/components/ui/toast";
+import { Tooltip } from "@/components/ui/tooltip";
 
 import { Ico } from "../icons";
 

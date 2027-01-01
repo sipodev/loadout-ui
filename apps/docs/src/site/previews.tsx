@@ -5,34 +5,31 @@ import {
   AccordionItem,
   AccordionPanel,
   AccordionTrigger,
-  Badge,
-  Button,
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  Checkbox,
-  Combobox,
-  DatePicker,
-  Field,
-  Input,
-  Item,
-  Pagination,
-  Progress,
-  RadioGroup,
-  Select,
-  Switch,
+} from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Combobox } from "@/components/ui/combobox";
+import { DatePicker } from "@/components/ui/date-picker";
+import { Field } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Item } from "@/components/ui/item";
+import { Pagination } from "@/components/ui/pagination";
+import { Progress } from "@/components/ui/progress";
+import { RadioGroup } from "@/components/ui/radio-group";
+import { Select } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
+import {
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
-  Tab,
-  Tabs,
-  TabsList,
-  Textarea,
-} from "loadoutui";
+} from "@/components/ui/table";
+import { Tab, Tabs, TabsList } from "@/components/ui/tabs";
+import { Textarea } from "@/components/ui/textarea";
 
 import { Ico } from "../customizer/icons";
 

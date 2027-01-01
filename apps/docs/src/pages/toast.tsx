@@ -60,7 +60,11 @@ const props: PropDoc[] = [
 
 export function ToastPage() {
   return (
-    <Page title="Toast" intro="A short message in the corner that says what just happened.">
+    <Page
+      title="Toast"
+      stage="toast"
+      intro="A short message in the corner that says what just happened."
+    >
       <Section title="Set up">
         <Text>
           Put one <InlineCode>Toaster</InlineCode> in your app, near the root. Then call{" "}

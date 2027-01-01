@@ -1,6 +1,6 @@
 {
   "name": "loadoutui",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Accessible React components with basic, retro game and terminal themes, built on Base UI and Tailwind CSS.",
   "keywords": [
     "react",
@@ -23,7 +23,8 @@
   "license": "MIT",
   "type": "module",
   "files": [
-    "dist"
+    "dist",
+    "skills"
   ],
   "publishConfig": {
     "access": "public"
@@ -43,6 +44,10 @@
     "./themes": {
       "types": "./dist/themes.d.ts",
       "default": "./dist/themes.js"
+    },
+    "./loadout": {
+      "types": "./dist/loadout.d.ts",
+      "default": "./dist/loadout.js"
     },
     "./styles.css": "./dist/styles/index.css",
     "./core.css": "./dist/styles/core.css",

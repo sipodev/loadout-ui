@@ -15,7 +15,11 @@ const props: PropDoc[] = [
 
 export function TextareaPage() {
   return (
-    <Page title="Textarea" intro="A text box for several lines, such as a note or a description.">
+    <Page
+      title="Textarea"
+      stage="textarea"
+      intro="A text box for several lines, such as a note or a description."
+    >
       <Example
         title="Basic"
         description="Set rows to the length you expect. People can drag the corner to make it taller."

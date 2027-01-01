@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
-import { IconButton, showToast, Tooltip } from "loadoutui";
+import { IconButton, Tooltip } from "loadoutui";
 import { Check, Copy } from "lucide-react";
+
+import { useCopy } from "./use-copy";
 
 export function CodeBlock({ code, label }: { code: string; label: string }) {
   const text = code.trim();
@@ -23,26 +24,7 @@ export function CodeBlock({ code, label }: { code: string; label: string }) {
 }
 
 function CopyButton({ text, label }: { text: string; label: string }) {
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), 2000);
-    return () => clearTimeout(timer);
-  }, [copied]);
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-    } catch {
-      showToast({
-        type: "error",
-        title: "The code wasn't copied",
-        description: "Your browser blocked it. Select the code and copy it yourself.",
-      });
-    }
-  }
+  const { copied, copy } = useCopy(text);
 
   return (
     <div className="shrink-0 p-2">

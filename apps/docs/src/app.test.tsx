@@ -1,6 +1,6 @@
 import axe from "axe-core";
 import { beforeEach, expect, it, vi } from "vitest";
-import { userEvent } from "vitest/browser";
+import { page as browser, userEvent } from "vitest/browser";
 import { MemoryRouter } from "react-router";
 import { render } from "vitest-browser-react";
 
@@ -24,7 +24,7 @@ const open = (path: string) =>
     </MemoryRouter>,
   );
 
-it.each([...pages.map((page) => page.path), "/nowhere"])(
+it.each(["/", ...pages.map((page) => page.path), "/nowhere"])(
   "%s has no accessibility problems",
   async (path) => {
     const screen = await open(path);
@@ -34,28 +34,72 @@ it.each([...pages.map((page) => page.path), "/nowhere"])(
   },
 );
 
-it("changes and remembers the theme, palette and mode", async () => {
+it("wears the active loadout on every page, and remembers it", async () => {
+  await browser.viewport(1280, 800);
+  const root = document.documentElement;
   const screen = await open("/");
-  await screen.getByRole("combobox", { name: "Theme" }).click();
-  await screen.getByRole("option", { name: "Retro game" }).click();
-  const darkMode = screen.getByRole("switch", { name: "Dark mode" });
-  await expect.element(darkMode).toBeChecked();
-  expect(document.documentElement.dataset).toMatchObject({ theme: "retro", palette: "console" });
+  const saved = screen.getByRole("group", { name: "Saved loadouts" });
+  await saved.getByRole("button", { name: "Loadout 2" }).click();
+  expect(root.dataset).toMatchObject({ theme: "retro", palette: "console" });
 
-  await screen.getByRole("combobox", { name: "Palette" }).click();
-  await screen.getByRole("option", { name: "Handheld" }).click();
-  await expect
-    .element(screen.getByRole("combobox", { name: "Palette" }))
-    .toHaveTextContent("Handheld");
-  expect(document.documentElement.dataset.palette).toBe("handheld");
-  await expect.element(darkMode).not.toBeChecked();
-  await darkMode.click();
-  expect(getComputedStyle(document.documentElement).colorScheme).toBe("dark");
+  const lamp = screen.getByRole("switch", { name: "Lamp" });
+  await expect.element(lamp).not.toBeChecked();
+  await lamp.click();
+  expect(getComputedStyle(root).colorScheme).toBe("light");
   expect(JSON.parse(localStorage.getItem("loadoutui-look") ?? "")).toEqual({
     theme: "retro",
-    palette: "handheld",
-    mode: "dark",
+    palette: "console",
+    mode: "light",
   });
+
+  await screen.getByRole("link", { name: "Components" }).click();
+  await expect.element(screen.getByRole("heading", { level: 1, name: "Badge" })).toBeVisible();
+  expect(root.dataset).toMatchObject({ theme: "retro", mode: "light" });
+
+  await screen.unmount();
+  const again = await open("/docs");
+  await expect.element(again.getByRole("switch", { name: "Lamp" })).toBeChecked();
+  expect(root.dataset.theme).toBe("retro");
+  await browser.viewport(414, 896);
+});
+
+it("tries on a theme from the home page, and can undo it", async () => {
+  const screen = await open("/");
+  await screen.getByRole("button", { name: /^Terminal/ }).click();
+  await expect.poll(() => document.documentElement.dataset.theme).toBe("terminal");
+  await screen.getByRole("button", { name: "Undo" }).click();
+  await expect.poll(() => document.documentElement.dataset.theme).toBe("basic");
+});
+
+it("has short names for the form pages in the menu", async () => {
+  await browser.viewport(1280, 800);
+  const screen = await open("/components/form");
+  const menu = screen.getByRole("navigation", { name: "Pages", exact: true });
+  await menu.getByRole("link", { name: "Validation", exact: true }).click();
+  await expect
+    .element(screen.getByRole("heading", { level: 1, name: "Form validation" }))
+    .toBeVisible();
+  await menu.getByRole("link", { name: "Basic", exact: true }).click();
+  await expect.element(screen.getByRole("heading", { level: 1, name: "Form" })).toBeVisible();
+  await browser.viewport(414, 896);
+});
+
+it("closes the menu on a phone after picking a page", async () => {
+  const screen = await open("/");
+  await screen.getByRole("button", { name: "Menu" }).click();
+  const menu = screen.getByRole("dialog");
+  await menu.getByRole("link", { name: "Theming" }).click();
+  await expect.element(screen.getByRole("heading", { level: 1, name: "Theming" })).toBeVisible();
+  await expect.element(menu).not.toBeInTheDocument();
+});
+
+it.each([
+  ["/theming", "Theming"],
+  ["/icons", "Icons"],
+  ["/components", "Badge"],
+])("sends the old address %s to %s", async (path, name) => {
+  const screen = await open(path);
+  await expect.element(screen.getByRole("heading", { level: 1, name })).toBeVisible();
 });
 
 it("shows and hides a password", async () => {
@@ -120,7 +164,7 @@ it.each(pages)("the search knows what is on $title", async (page) => {
 });
 
 it("finds a page with the keyboard", async () => {
-  const screen = await open("/");
+  const screen = await open("/docs");
   await userEvent.keyboard("{Control>}k{/Control}");
   const input = screen.getByRole("combobox", { name: "Search the documentation" });
   await expect.element(input).toHaveFocus();

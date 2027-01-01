@@ -1,4 +1,9 @@
-# Loadout UI
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="apps/docs/public/logo-name-dark.svg" />
+    <img src="apps/docs/public/logo-name-light.svg" alt="Loadout UI" height="64" />
+  </picture>
+</h1>
 
 Accessible React components that change their whole look with one attribute. Built on
 [Base UI](https://base-ui.com) and [Tailwind CSS](https://tailwindcss.com).
@@ -87,10 +92,22 @@ The [package README](packages/ui/README.md) covers theme pickers, messages and f
 | Form controls | Checkbox, Field, Input, Label, Radio group, Select, Switch, Textarea  |
 | Forms         | Form, and HookForm for [React Hook Form](https://react-hook-form.com) |
 | Layout        | Card, Heading, Tabs                                                   |
+| Status        | Badge, Progress                                                       |
 | Over the page | Dialog, Toast, Tooltip                                                |
 
 The [documentation](https://loadout-ui.web.app) has live examples, code and props for each of them. For a
 complete app, see [`examples/game-backlog`](examples/game-backlog).
+
+## Work with AI tools
+
+A skill teaches AI tools such as Claude Code, Cursor and Codex how to use the components, forms and
+themes. Add it to your project with [skills](https://github.com/vercel-labs/skills):
+
+```sh
+npx skills add sipodev/loadout-ui
+```
+
+The package contains the same skill. `npx skills sync` adds the one that matches your installed version.
 
 ## Project status
 

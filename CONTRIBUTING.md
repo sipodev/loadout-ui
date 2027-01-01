@@ -52,6 +52,10 @@ Without `data-mode`, a palette shows its own mode, which `themes.ts` lists.
    its category in `apps/docs/src/navigation.tsx`: Basic, or Forms for what is built from basic components.
    Add its description, headings and other names there too, which is what the search looks through.
 
+4. Describe it in the skill for AI tools, in `packages/ui/skills/loadout-ui/references/components.md`. A test
+   fails while something the library exports is missing there. Also update the skill when you rename or
+   change a prop.
+
 Draw icons inside a component with `<Icon name="..." />`, so an app can replace them. Don't import an icon
 package in `packages/ui`.
 
@@ -88,7 +92,8 @@ To move work from `standby` to `main`:
 
 1. Raise `version` in `packages/ui/package.json`, and move that through `standby` to `main`. Until 1.0,
    raise the middle number for new components or a change that breaks existing code, and the last number
-   for fixes.
+   for fixes. Run `pnpm build` and `pnpm --filter docs measure` too, so the docs site shows the
+   components' current download sizes.
 2. On an up-to-date `main`, run `npm login`, then `pnpm publish` in `packages/ui`. It builds first.
 
 A published version can't be replaced, so a mistake needs a new version.

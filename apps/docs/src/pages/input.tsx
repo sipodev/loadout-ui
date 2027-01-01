@@ -35,7 +35,11 @@ const props: PropDoc[] = [
 
 export function InputPage() {
   return (
-    <Page title="Input" intro="A text box for one line, such as a name or an email address.">
+    <Page
+      title="Input"
+      stage="input"
+      intro="A text box for one line, such as a name or an email address."
+    >
       <Example
         title="Basic"
         description="Set type so phones show the right keyboard, and autoComplete so browsers can fill it in."

@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 
 import { FormValidationPage } from "./pages/form-validation";
+import { BadgePage } from "./pages/badge";
 import { ButtonPage } from "./pages/button";
 import { DialogPage } from "./pages/dialog";
 import { FieldPage } from "./pages/field";
@@ -14,6 +15,7 @@ import { CardPage } from "./pages/card";
 import { CheckboxPage } from "./pages/checkbox";
 import { SelectPage } from "./pages/select";
 import { MenuPage } from "./pages/menu";
+import { ProgressPage } from "./pages/progress";
 import { RadioGroupPage } from "./pages/radio-group";
 import { SwitchPage } from "./pages/switch";
 import { ToastPage } from "./pages/toast";
@@ -25,6 +27,8 @@ import { ThemingPage } from "./pages/theming";
 export interface DocsPage {
   path: string;
   title: string;
+  /** A shorter name for lists where the section is above it. Without it, they use the title. */
+  shortTitle?: string;
   /** The page's own introduction. */
   description: string;
   /** Other words people may search for. */
@@ -39,16 +43,16 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
     title: "Guides",
     pages: [
       {
-        path: "/",
+        path: "/docs",
         title: "Getting started",
         description:
-          "React components with three themes and five palettes each. Pick a look at the top of the page to see everything change.",
-        keywords: "install setup npm styles fonts",
-        headings: ["What you need", "Add the styles", "Use a component"],
+          "Install the package, add the styles, and use your first component. It takes a few minutes.",
+        keywords: "install setup npm styles fonts ai skill claude cursor codex agent",
+        headings: ["What you need", "Add the styles", "Use a component", "Work with AI tools"],
         element: <GettingStartedPage />,
       },
       {
-        path: "/theming",
+        path: "/docs/theming",
         title: "Theming",
         description: "Attributes on the html element choose the look. Components stay the same.",
         keywords: "dark mode light colours colors palette css tokens variables",
@@ -63,7 +67,7 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
         element: <ThemingPage />,
       },
       {
-        path: "/icons",
+        path: "/docs/icons",
         title: "Icons",
         description: "Components have room for icons, and you choose the package they come from.",
         keywords: "lucide svg package iconprovider",
@@ -75,6 +79,14 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
   {
     title: "Basic",
     pages: [
+      {
+        path: "/components/badge",
+        title: "Badge",
+        description: "A short label for a status, a count or a category.",
+        keywords: "tag chip pill status label",
+        headings: ["Variants", "With icons"],
+        element: <BadgePage />,
+      },
       {
         path: "/components/button",
         title: "Button",
@@ -149,6 +161,14 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
         element: <MenuPage />,
       },
       {
+        path: "/components/progress",
+        title: "Progress",
+        description: "Shows how far along something is.",
+        keywords: "bar loading percent health meter",
+        headings: ["In segments", "When you don't know how long"],
+        element: <ProgressPage />,
+      },
+      {
         path: "/components/radio-group",
         title: "Radio group",
         description:
@@ -213,6 +233,7 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
       {
         path: "/components/form",
         title: "Form",
+        shortTitle: "Basic",
         description:
           "Collects the values of its fields, checks them, and moves focus to the first problem.",
         keywords: "submit required",
@@ -222,6 +243,7 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
       {
         path: "/components/form-validation",
         title: "Form validation",
+        shortTitle: "Validation",
         description:
           "For forms with their own rules and messages. React Hook Form handles the values, and Zod describes what is valid.",
         keywords: "react hook form zod schema rules errors",
@@ -240,3 +262,6 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
 ];
 
 export const pages = sections.flatMap((section) => section.pages);
+
+/** The pages about a component, in the order of the menu. */
+export const componentPages = pages.filter(({ path }) => path.startsWith("/components/"));

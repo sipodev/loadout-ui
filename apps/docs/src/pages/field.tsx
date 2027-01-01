@@ -40,6 +40,7 @@ export function FieldPage() {
   return (
     <Page
       title="Field"
+      stage="field"
       intro="Gives a control its label, help and error, and connects them for screen readers."
     >
       <Example

@@ -5,7 +5,7 @@ export function GettingStartedPage() {
   return (
     <Page
       title="Getting started"
-      intro="React components with three themes and five palettes each. Pick a look at the top of the page to see everything change."
+      intro="Install the package, add the styles, and use your first component. It takes a few minutes."
     >
       <Section title="What you need">
         <Text>An app with React 19 and Tailwind CSS 4.</Text>
@@ -37,6 +37,18 @@ export function SaveButton() {
   return <Button onClick={() => alert("Saved")}>Save changes</Button>;
 }`}
         />
+      </Section>
+      <Section title="Work with AI tools">
+        <Text>
+          Loadout UI has a skill that teaches AI tools such as Claude Code, Cursor and Codex its
+          components, forms and themes. Add it to your project with one command.
+        </Text>
+        <CodeBlock label="Skill command" code="npx skills add sipodev/loadout-ui" />
+        <Text>
+          The package contains the same skill. To use the one that matches your installed version,
+          run this instead, and again after you update.
+        </Text>
+        <CodeBlock label="Skill sync command" code="npx skills sync" />
       </Section>
     </Page>
   );

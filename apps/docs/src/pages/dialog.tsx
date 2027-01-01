@@ -38,7 +38,11 @@ const props: PropDoc[] = [
 
 export function DialogPage() {
   return (
-    <Page title="Dialog" intro="Asks a question or shows a short form on top of the page.">
+    <Page
+      title="Dialog"
+      stage="dialog"
+      intro="Asks a question or shows a short form on top of the page."
+    >
       <Example
         title="Confirm"
         description="Name the thing that will be deleted, and repeat the action on the button instead of writing OK."

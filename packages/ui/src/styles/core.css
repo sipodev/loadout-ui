@@ -38,6 +38,8 @@
 
   --radius-theme: var(--ui-radius);
   --radius-theme-sm: max(0px, calc(var(--ui-radius) - 4px));
+  /* For small boxes. The limit keeps a checkbox from turning into a circle, like a radio. */
+  --radius-theme-xs: clamp(0px, calc(var(--ui-radius) - 4px), 4px);
 
   --shadow-theme: var(--ui-shadow);
   --shadow-control: var(--ui-shadow-control);
@@ -54,6 +56,23 @@
 
 @utility border-b-theme {
   border-bottom-width: var(--ui-border-width);
+}
+
+/* Headings. The scale evens out fonts that draw large or small for their size. */
+@utility text-display-sm {
+  font-size: calc(1.125rem * var(--ui-display-scale, 1));
+}
+
+@utility text-display-md {
+  font-size: calc(1.25rem * var(--ui-display-scale, 1));
+}
+
+@utility text-display-lg {
+  font-size: calc(1.5rem * var(--ui-display-scale, 1));
+}
+
+@utility text-display-xl {
+  font-size: calc(1.875rem * var(--ui-display-scale, 1));
 }
 
 /* Text on controls. The scale evens out fonts that draw small for their size. */

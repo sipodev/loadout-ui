@@ -16,8 +16,8 @@ export interface ResultGroup {
 }
 
 const recommended = [
-  "/",
-  "/theming",
+  "/docs",
+  "/docs/theming",
   "/components/button",
   "/components/dialog",
   "/components/form",

@@ -13,7 +13,7 @@ export default defineConfig([
   },
   {
     // Plain data with no React in it, so a server component can read it.
-    entry: { themes: "src/themes.ts" },
+    entry: { themes: "src/themes.ts", loadout: "src/loadout.ts" },
     platform: "neutral",
     dts: true,
     clean: false,

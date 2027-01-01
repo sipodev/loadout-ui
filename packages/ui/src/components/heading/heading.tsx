@@ -4,10 +4,10 @@ import { cn } from "../../lib/cn";
 import { headingFont } from "../../lib/title-styles";
 
 const sizes = {
-  sm: "text-lg",
-  md: "text-xl",
-  lg: "text-2xl",
-  xl: "text-3xl",
+  sm: "text-display-sm",
+  md: "text-display-md",
+  lg: "text-display-lg",
+  xl: "text-display-xl",
 } as const;
 
 const sizeOfLevel = { 1: "xl", 2: "lg", 3: "md", 4: "sm", 5: "sm", 6: "sm" } as const;

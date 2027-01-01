@@ -38,7 +38,7 @@ const props: PropDoc[] = [
 
 export function SelectPage() {
   return (
-    <Page title="Select" intro="Picks one option from a list.">
+    <Page title="Select" stage="select" intro="Picks one option from a list.">
       <Example
         title="Basic"
         description="Good for about five options or more. With fewer, radio buttons show every choice at once."

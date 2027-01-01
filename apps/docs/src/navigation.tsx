@@ -27,6 +27,8 @@ import { ThemingPage } from "./pages/theming";
 export interface DocsPage {
   path: string;
   title: string;
+  /** A shorter name for lists where the section is above it. Without it, they use the title. */
+  shortTitle?: string;
   /** The page's own introduction. */
   description: string;
   /** Other words people may search for. */
@@ -231,6 +233,7 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
       {
         path: "/components/form",
         title: "Form",
+        shortTitle: "Basic",
         description:
           "Collects the values of its fields, checks them, and moves focus to the first problem.",
         keywords: "submit required",
@@ -240,6 +243,7 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
       {
         path: "/components/form-validation",
         title: "Form validation",
+        shortTitle: "Validation",
         description:
           "For forms with their own rules and messages. React Hook Form handles the values, and Zod describes what is valid.",
         keywords: "react hook form zod schema rules errors",

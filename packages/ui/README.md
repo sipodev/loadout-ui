@@ -1,3 +1,5 @@
+<img src="https://loadout-ui.web.app/logo.svg" alt="" width="64" height="64" />
+
 # Loadout UI
 
 Accessible React components that change their whole look with one attribute. Loadout UI comes with three

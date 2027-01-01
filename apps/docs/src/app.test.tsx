@@ -71,6 +71,19 @@ it("tries on a theme from the home page, and can undo it", async () => {
   await expect.poll(() => document.documentElement.dataset.theme).toBe("basic");
 });
 
+it("has short names for the form pages in the menu", async () => {
+  await browser.viewport(1280, 800);
+  const screen = await open("/components/form");
+  const menu = screen.getByRole("navigation", { name: "Pages", exact: true });
+  await menu.getByRole("link", { name: "Validation", exact: true }).click();
+  await expect
+    .element(screen.getByRole("heading", { level: 1, name: "Form validation" }))
+    .toBeVisible();
+  await menu.getByRole("link", { name: "Basic", exact: true }).click();
+  await expect.element(screen.getByRole("heading", { level: 1, name: "Form" })).toBeVisible();
+  await browser.viewport(414, 896);
+});
+
 it("closes the menu on a phone after picking a page", async () => {
   const screen = await open("/");
   await screen.getByRole("button", { name: "Menu" }).click();

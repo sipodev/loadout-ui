@@ -20,6 +20,7 @@ import { usePopupScope } from "../customizer/use-popup-scope";
 import { useWide } from "../customizer/use-wide";
 import { Armory } from "./armory";
 import { useLoadouts } from "./loadouts";
+import { Logo } from "./logo";
 
 const samplers: Record<ThemeId, () => ReactElement> = {
   basic: BasicSampler,
@@ -80,6 +81,7 @@ export function Home() {
           )}
         >
           <div className="flex max-w-xl flex-col gap-4">
+            <Logo className="size-16" />
             <Heading level={1} id="intro" tabIndex={-1} className="outline-hidden">
               Loadout UI
             </Heading>

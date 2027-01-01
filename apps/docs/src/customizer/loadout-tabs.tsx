@@ -2,6 +2,7 @@ import { useState } from "react";
 import { IconButton, Input, Tooltip } from "loadoutui";
 import { Pencil } from "lucide-react";
 
+import { Gem } from "../site/logo";
 import { frame, InLoadout } from "./gear-item";
 import { nameLength, type State } from "./saved-loadouts";
 
@@ -57,10 +58,9 @@ export function LoadoutTabs({
               "h-9 min-w-0 flex-1 gap-1.5 px-1.5 text-sm focus-ring lg:w-40 lg:flex-none lg:px-2.5",
             )}
           >
-            <InLoadout
-              loadout={present}
-              className="size-3 shrink-0 border border-solid border-foreground bg-primary"
-            />
+            <InLoadout loadout={present} className="shrink-0">
+              <Gem className="size-3.5" />
+            </InLoadout>
             <span className="grow truncate text-left">{name}</span>
           </button>
         ),

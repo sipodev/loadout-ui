@@ -63,7 +63,7 @@ export function Armory() {
                       onBlur={() => setFocused(undefined)}
                       className="rounded-theme-sm px-1 focus-ring after:absolute after:inset-0"
                     >
-                      {page.title}
+                      {page.shortTitle ?? page.title}
                     </Link>
                   </li>
                 );

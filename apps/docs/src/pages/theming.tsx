@@ -2,6 +2,7 @@ import { themes } from "loadoutui/themes";
 import { Button } from "@/components/ui/button";
 
 import { CodeBlock } from "../components/code-block";
+import { Commands } from "../components/commands";
 import { InlineCode, Page, Section, Text } from "../components/prose";
 
 export function ThemingPage() {
@@ -30,8 +31,8 @@ export function ThemingPage() {
           code={`<html data-theme="basic" data-palette="blue" data-mode="dark">`}
         />
         <Text>
-          Load the matching font file too, such as{" "}
-          <InlineCode>loadoutui/fonts/retro.css</InlineCode>.
+          The <InlineCode>init</InlineCode> and <InlineCode>apply</InlineCode> commands set these
+          for you, and load the theme's fonts.
         </Text>
       </Section>
       <Section title="All looks">
@@ -64,6 +65,18 @@ export function ThemingPage() {
         ))}
       </Section>
       <Section title="Let people pick a look">
+        <Text>A new app has a menu for this. In your own app, start with the hook.</Text>
+        <Commands
+          label="hook command"
+          start="run"
+          rest="loadoutui@latest add use-look select switch"
+        />
+        <Text>
+          Then list the themes your app offers under <InlineCode>themes</InlineCode> in{" "}
+          <InlineCode>loadout.json</InlineCode>, such as <InlineCode>["basic", "retro"]</InlineCode>
+          , and run <InlineCode>npx loadoutui apply</InlineCode> with your code again. That adds
+          their styles and fonts.
+        </Text>
         <Text>
           <InlineCode>setLook</InlineCode> changes the look and remembers it in the browser.{" "}
           <InlineCode>useLook</InlineCode> gives the current one, and{" "}
@@ -130,15 +143,6 @@ restoreLook({ theme: "basic", mode: dark ? "dark" : "light" });`}
 </script>`}
         />
       </Section>
-      <Section title="Ship only the themes you use">
-        <CodeBlock
-          label="Single theme imports"
-          code={`@import "tailwindcss";
-@import "loadoutui/core.css";
-@import "loadoutui/themes/terminal.css";
-@import "loadoutui/fonts/terminal.css";`}
-        />
-      </Section>
       <Section title="Use the theme in your own code">
         <Text>
           The theme's values are Tailwind classes, so your own layout can follow the active theme
@@ -149,9 +153,10 @@ restoreLook({ theme: "basic", mode: dark ? "dark" : "light" });`}
       </Section>
       <Section title="Make your own theme">
         <Text>
-          Copy one of the theme files, rename its selector to your theme's name and change the
-          values. Every theme has to set the same tokens. A palette is a second rule that changes
-          only the colours it needs. Add <InlineCode>[data-mode="light"]</InlineCode> or{" "}
+          Copy a theme file from <InlineCode>node_modules/loadoutui/dist/styles/themes</InlineCode>{" "}
+          into your project, rename its selector to your theme's name and change the values. Every
+          theme has to set the same tokens. A palette is a second rule that changes only the colours
+          it needs. Add <InlineCode>[data-mode="light"]</InlineCode> or{" "}
           <InlineCode>[data-mode="dark"]</InlineCode> to a rule to give it the other mode.
         </Text>
         <CodeBlock

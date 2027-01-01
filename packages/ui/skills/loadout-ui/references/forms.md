@@ -69,10 +69,9 @@ export function InviteForm({ send }: { send: (invite: Invite) => Promise<{ taken
 
 ## HookForm, for React Hook Form
 
-The app installs these itself:
-
 ```sh
-npm install react-hook-form zod @hookform/resolvers
+npx loadoutui@latest add hook-form
+npm install zod @hookform/resolvers
 ```
 
 - `HookForm` takes `form`, which is what `useForm` returned, and `onSubmit`, which gets the checked values.

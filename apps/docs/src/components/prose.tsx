@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Heading } from "@/components/ui/heading";
 
+import { Equip } from "./equip";
 import { Inspection } from "../stage/inspection";
 import { stages } from "../stage/stages";
 
@@ -8,12 +9,15 @@ export function Page({
   title,
   intro,
   stage: name,
+  equip = name,
   children,
 }: {
   title: string;
   intro: ReactNode;
   /** The component to put on the inspection stage, by the end of its page's path. */
   stage?: string;
+  /** The component that the page's command adds. The same one, unless the page says another. */
+  equip?: string | undefined;
   children: ReactNode;
 }) {
   const stage = name === undefined ? undefined : stages[name];
@@ -29,7 +33,10 @@ export function Page({
           <Inspection name={name} title={title} stage={stage} />
         </div>
       )}
-      <div className="max-w-3xl">{children}</div>
+      <div className="max-w-3xl">
+        {equip !== undefined && <Equip name={equip} />}
+        {children}
+      </div>
     </article>
   );
 }

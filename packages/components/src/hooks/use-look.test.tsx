@@ -47,8 +47,17 @@ it("keeps each palette's own mode until someone chooses one", async () => {
   expect(dataset).toMatchObject({ theme: "basic", palette: "blue", mode: "dark" });
 
   localStorage.clear();
+  delete dataset.theme;
   restoreLook();
   expect(dataset.mode).toBeUndefined();
+});
+
+it("leaves the page's own look alone for a new visitor", () => {
+  // Without data-palette, because the colours are the app's own.
+  delete dataset.palette;
+  Object.assign(dataset, { theme: "retro", mode: "light" });
+  restoreLook();
+  expect({ ...dataset }).toEqual({ theme: "retro", mode: "light" });
 });
 
 it("remembers the look, and uses the fallback only for a new visitor", () => {

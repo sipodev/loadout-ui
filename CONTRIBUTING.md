@@ -19,11 +19,19 @@ pnpm dev      # docs site at http://localhost:5173, rebuilds as you edit
 pnpm check    # everything CI runs: formatting, lint, build, types and tests
 ```
 
-| Folder                  | What it holds                                                               |
-| ----------------------- | --------------------------------------------------------------------------- |
-| `packages/ui`           | The library                                                                 |
-| `apps/docs`             | The docs site, which uses the built library the way any app would           |
-| `examples/game-backlog` | A small app that uses `loadoutui` from npm, not the code in this repository |
+| Folder                      | What it holds                                                               |
+| --------------------------- | --------------------------------------------------------------------------- |
+| `packages/components`       | The components, as `loadoutui add` copies them into a project               |
+| `packages/ui`               | The npm package `loadoutui`: the styles, the command and the starter        |
+| `packages/starter`          | Makes the starter project, to run and test it                               |
+| `packages/create-loadoutui` | The npm package behind `npm create loadoutui`, which starts that command    |
+| `apps/docs`                 | The docs site, where `@/` is `packages/components/src`                      |
+| `examples/game-backlog`     | A small app that uses `loadoutui` from npm, not the code in this repository |
+
+`pnpm --filter starter dev` shows the starter project. Change it in `packages/ui/template`.
+
+To try the command in another project, run `pnpm build` and then
+`node <this folder>/packages/ui/dist/cli.mjs add button` there.
 
 Start the example with `pnpm --filter game-backlog dev`, at http://localhost:5174. After a release, move
 it to the new version to try that out.
@@ -44,8 +52,9 @@ Without `data-mode`, a palette shows its own mode, which `themes.ts` lists.
 
 ## Add a component
 
-1. Create `packages/ui/src/components/<name>/<name>.tsx` and export it from `src/index.ts`. Start from
-   the matching Base UI part and use theme classes, not fixed colours.
+1. Create `packages/components/src/components/ui/<name>/<name>.tsx`, and an `index.ts` beside it that exports
+   it. Start from the matching Base UI part and use theme classes, not fixed colours. Import other files by
+   their relative path. The command finds everything a component needs from its imports.
 2. Add `<name>.test.tsx` beside it. Tests run in a real browser. Cover the keyboard, and run axe over
    every look, as `button.test.tsx` does.
 3. Add examples to `apps/docs/src/examples/<name>`, a page to `apps/docs/src/pages`, and the page to
@@ -56,12 +65,12 @@ Without `data-mode`, a palette shows its own mode, which `themes.ts` lists.
    fails while something the library exports is missing there. Also update the skill when you rename or
    change a prop.
 
-Draw icons inside a component with `<Icon name="..." />`, so an app can replace them. Don't import an icon
-package in `packages/ui`.
+Draw icons inside a component with `<Icon name="..." />`, so they come from the app's loadout. Don't import an
+icon package in `packages/components`.
 
-For something large, such as form state, build on a widely used and maintained package. Give it its own
-entry like `src/hook-form.ts`, so apps that don't use it don't have to install it. Write small things
-yourself.
+For something large, such as form state, build on a widely used and maintained package, and list it in
+`packages/components/package.json`. The command installs it only with the components that import it. Write
+small things yourself.
 
 ## Add a theme or palette
 
@@ -70,7 +79,7 @@ yourself.
 2. Give it its other mode in one more rule, with `[data-mode="light"]` or `[data-mode="dark"]` at the end
    of its selector.
 3. List it in `packages/ui/src/themes.ts` with its own mode. For a theme, also import it in `src/styles/index.css` and
-   add its fonts to `src/styles/fonts`.
+   add what it offers to `src/loadout/options.ts`.
 
 The tests then check that it sets every token and that its contrast meets WCAG AA in both modes.
 
@@ -95,6 +104,9 @@ To move work from `standby` to `main`:
    for fixes. Run `pnpm build` and `pnpm --filter docs measure` too, so the docs site shows the
    components' current download sizes.
 2. On an up-to-date `main`, run `npm login`, then `pnpm publish` in `packages/ui`. It builds first.
+
+`create-loadoutui` always starts the newest `loadoutui`. Publish it, with `pnpm publish` in
+`packages/create-loadoutui`, only when something in that folder changes.
 
 A published version can't be replaced, so a mistake needs a new version.
 

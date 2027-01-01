@@ -171,7 +171,8 @@ it.each(pages)("the search knows what is on $title", async (page) => {
   const main = screen.getByRole("main").element();
   expect(main.querySelector("h1 + p")?.textContent).toBe(page.description);
   const headings = [...main.querySelectorAll("section[id] > h2")].map((h2) => h2.textContent);
-  expect(headings.filter((title) => title !== "Props" && title !== "Basic")).toEqual(page.headings);
+  const shared = ["Props", "Basic", "Equip it"];
+  expect(headings.filter((title) => !shared.includes(title))).toEqual(page.headings);
 });
 
 it("finds a page with the keyboard", async () => {
@@ -226,4 +227,26 @@ it("keeps the result under the pointer picked after the pointer leaves the searc
   await userEvent.hover(document.documentElement, { position: { x: 1, y: 1 }, force: true });
   await new Promise((resolve) => setTimeout(resolve, 100));
   await expect.element(button).toHaveAttribute("data-highlighted");
+});
+
+it("gives the command and the source of a component, for the package manager someone uses", async () => {
+  const screen = await open("/components/date-picker");
+  await expect
+    .element(screen.getByRole("region", { name: "npm equip command" }))
+    .toHaveTextContent("npx loadoutui@latest add date-picker");
+  await screen.getByRole("tab", { name: "pnpm" }).click();
+  await screen.getByText("Show its source code").click();
+  const source = screen.getByRole("region", {
+    name: "src/components/ui/date-picker/date-picker.tsx",
+  });
+  await expect.element(source).toBeVisible();
+  expect(source.element().textContent).toContain("export function DatePicker");
+
+  // The other pages know it too.
+  await screen.unmount();
+  const docs = await open("/docs");
+  await expect
+    .element(docs.getByRole("region", { name: "pnpm starter command" }))
+    .toHaveTextContent("pnpm create loadoutui my-app");
+  await docs.getByRole("tab", { name: "npm", exact: true }).first().click();
 });

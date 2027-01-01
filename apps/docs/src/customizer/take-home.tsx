@@ -7,27 +7,18 @@ import {
   DialogFooter,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Tab, Tabs, TabsList, TabsPanel } from "@/components/ui/tabs";
 import {
   fonts,
   fontsOf,
-  iconPackages,
   type Loadout,
   loadoutAttributes,
   loadoutStyleSheet,
 } from "loadoutui/loadout";
 import { Check, Copy } from "lucide-react";
-import { Link } from "react-router";
 
 import { CodeBlock } from "../components/code-block";
+import { Commands } from "../components/commands";
 import { useCopy } from "../components/use-copy";
-
-const managers = { npm: "npm install", pnpm: "pnpm add", yarn: "yarn add", bun: "bun add" };
-
-const iconPackageOf = ({ icons }: Loadout) =>
-  iconPackages.find(({ id }) => id === icons) ?? iconPackages[0];
-
-const runners = { npm: "npx", pnpm: "pnpm dlx", yarn: "yarn dlx", bun: "bunx" };
 
 /** The top of a project's main style sheet. */
 export const cssOf = (loadout: Loadout, code: string) =>
@@ -50,13 +41,12 @@ export function TakeHome({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
-  const icons = iconPackageOf(loadout);
-  const packages = ["loadoutui", ...fontsOf(loadout).map((id) => fonts[id].package), icons.package];
+  const packages = ["loadoutui", ...fontsOf(loadout).map((id) => fonts[id].package)];
   const link = new URL(`/customizer?custom=${code}`, window.location.href).href;
   const steps: { title: string; content: ReactNode }[] = [
     {
-      title: "Install the library, the fonts and the icons",
-      content: <Commands label="install command" commands={managers} rest={packages.join(" ")} />,
+      title: "Install the styles and the fonts",
+      content: <Commands label="install command" start="add" rest={packages.join(" ")} />,
     },
     {
       title: "Replace your main style sheet's imports with this CSS",
@@ -66,18 +56,6 @@ export function TakeHome({
       title: "Set the theme on the html element",
       content: <CodeBlock label="HTML" code={htmlOf(loadout)} />,
     },
-    {
-      title: `Give the components their ${icons.label} icons`,
-      content: (
-        <p className="text-sm">
-          The{" "}
-          <Link to="/docs/icons" className="focus-ring underline underline-offset-4">
-            Icons page
-          </Link>{" "}
-          shows how, with Lucide as the example.
-        </p>
-      ),
-    },
   ];
 
   return (
@@ -85,15 +63,25 @@ export function TakeHome({
       <DialogContent className="max-w-xl">
         <DialogTitle>Use this loadout in your project</DialogTitle>
         <DialogDescription>
-          Your project needs React 19 and Tailwind CSS 4. Run this in its folder.
+          Equip a project you have, or start a new one with this look.
         </DialogDescription>
-        <div className="mt-4">
-          <Commands label="command" commands={runners} rest={`loadoutui@latest apply ${code}`} />
-        </div>
-        <p className="mt-3 text-sm">
-          It installs the library, the fonts and the icons, and sets up your style sheet. First it
-          shows what it will change, and asks. It knows Vite and Next.js projects.
-        </p>
+        <section aria-labelledby="existing" className="mt-4 flex flex-col gap-2">
+          <h3 id="existing" className="font-medium">
+            In your project
+          </h3>
+          <Commands label="command" start="run" rest={`loadoutui@latest apply ${code}`} />
+          <p className="text-sm">
+            It sets up the styles and fonts in a project with React 19 and Tailwind CSS 4. First it
+            shows what it will change, and asks. Components you add later get these icons.
+          </p>
+        </section>
+        <section aria-labelledby="new" className="mt-5 flex flex-col gap-2">
+          <h3 id="new" className="font-medium">
+            In a new app
+          </h3>
+          <Commands label="starter command" start="create" rest={`my-app --loadout ${code}`} />
+          <p className="text-sm">It comes with a first set of components and example pages.</p>
+        </section>
         <details className="mt-5">
           <summary className="w-fit cursor-pointer rounded-theme-sm font-medium focus-ring">
             Set it up by hand
@@ -112,34 +100,6 @@ export function TakeHome({
         </DialogFooter>
       </DialogContent>
     </Dialog>
-  );
-}
-
-/** The same command for each package manager. */
-function Commands({
-  label,
-  commands,
-  rest,
-}: {
-  label: string;
-  commands: Record<string, string>;
-  rest: string;
-}) {
-  return (
-    <Tabs defaultValue="npm">
-      <TabsList aria-label="Package manager">
-        {Object.keys(commands).map((name) => (
-          <Tab key={name} value={name}>
-            {name}
-          </Tab>
-        ))}
-      </TabsList>
-      {Object.entries(commands).map(([name, command]) => (
-        <TabsPanel key={name} value={name}>
-          <CodeBlock label={`${name} ${label}`} code={`${command} ${rest}`} />
-        </TabsPanel>
-      ))}
-    </Tabs>
   );
 }
 

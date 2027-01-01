@@ -7,11 +7,11 @@ messages, which open outside your layout, get the same look.
 <html data-theme="retro" data-palette="handheld" data-mode="dark"></html>
 ```
 
-| `data-theme` | `data-palette`, default first                       | Font file                      |
-| ------------ | --------------------------------------------------- | ------------------------------ |
-| `basic`      | `blue`, `amber`, `cyan`, `emerald`, `indigo`        | `loadoutui/fonts/basic.css`    |
-| `retro`      | `console`, `handheld`, `overworld`, `cga`, `arcade` | `loadoutui/fonts/retro.css`    |
-| `terminal`   | `amber`, `green`, `white`, `plasma`, `dos`          | `loadoutui/fonts/terminal.css` |
+| `data-theme` | `data-palette`, default first                       |
+| ------------ | --------------------------------------------------- |
+| `basic`      | `blue`, `amber`, `cyan`, `emerald`, `indigo`        |
+| `retro`      | `console`, `handheld`, `overworld`, `cga`, `arcade` |
+| `terminal`   | `amber`, `green`, `white`, `plasma`, `dos`          |
 
 `data-mode` is `light` or `dark`, and every palette has both. Without it, a palette shows its own mode: Basic
 is light, Terminal is dark, and in Retro game `handheld` and `overworld` are light and the rest are dark.
@@ -19,38 +19,28 @@ is light, Terminal is dark, and in Retro game `handheld` and `overworld` are lig
 ## Apply a loadout code
 
 A 10-character code from https://loadout-ui.web.app/customizer stands for a theme, colours, fonts, icons,
-corners and a text size. In a Vite or Next.js project with Tailwind CSS 4, run this in the app's folder
-(version 0.7.0 or later):
+corners and a text size. Run this in the folder of a Vite or Next.js app with Tailwind CSS 4:
 
 ```sh
-npx loadoutui@latest apply <code> --yes
+npx loadoutui@latest apply <code>
 ```
 
-It writes `loadout.css` and `loadout.tsx` beside the main style sheet and sets the `<html>` attributes. Put
-the `Loadout` component from `loadout.tsx` around the app. Don't edit those two files, because the next
-code replaces them. Without `--yes` the command shows its changes and waits for an answer.
-
-## Ship only one theme
-
-Replace `loadoutui/styles.css` with the core and the theme you use:
-
-```css
-@import "tailwindcss";
-@import "loadoutui/core.css";
-@import "loadoutui/themes/terminal.css";
-@import "loadoutui/fonts/terminal.css";
-```
-
-Without Basic there is no look by default, so `data-theme` must be set.
+It writes `loadout.css` beside the main style sheet, installs the fonts, sets the `<html>` attributes and gives
+the components the loadout's icons. Don't edit `loadout.css`, because the next code replaces it. Put changes
+after its import in the main style sheet.
 
 ## Let people pick a look
+
+Add the hook with `npx loadoutui@latest add use-look`.
 
 - `setLook({ theme, palette, mode })` changes the page and remembers it in the browser. What you leave out
   stays the same, except that a new theme starts with its first palette.
 - `useLook()` returns the current `{ theme, palette, mode }`.
 - `themes` from `loadoutui/themes` lists every theme with its palettes.
 - `restoreLook(fallback?)` brings the saved look back. Call it once in the browser, before the first render.
-- `setLook` doesn't load fonts, so import the font file of every theme you offer.
+- The app loads only the themes in `loadout.json`. To offer more, add them to `themes` there, such as
+  `["basic", "retro"]`, and run `npx loadoutui apply` with the same code again. An app made with
+  `npm create loadoutui` has all three.
 
 ```tsx
 import { Select } from "@/components/ui/select";

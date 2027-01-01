@@ -1,6 +1,7 @@
 # Components
 
-Everything here is imported from `loadoutui`. Components also accept the props of the element or Base UI
+Add what the project doesn't have yet with `npx loadoutui@latest add <name>`. The name is the folder in each
+import below, such as `date-picker`. Components also accept the props of the element or Base UI
 part they are built on, and `className`. Live examples are at
 `https://loadout-ui.web.app/components/<name>`, such as `/components/radio-group`.
 
@@ -52,8 +53,6 @@ export function Actions({ saving, onSave }: { saving: boolean; onSave: () => voi
 ```
 
 ## Badge and Progress
-
-Both need version 0.6.0 or later.
 
 - Badge `variant`: `primary`, `secondary` (default), `outline`, `destructive`
 - Progress `value`: a number from `min` (0) to `max` (100), or `null` when it isn't known. `segments`
@@ -178,8 +177,6 @@ export function Access() {
 
 ## Combobox
 
-Needs version 0.8.0 or later.
-
 - `items`: `{ value, label, icon?, disabled? }`. The label is text, because people search in it.
 - `value` or `defaultValue`, and `onValueChange`, which gets the value, or `null` when it is emptied
 - `onSearch`: gets the text, to load matching items. Keep the picked item among them.
@@ -205,7 +202,7 @@ export function City({ onPick }: { onPick: (city: string | null) => void }) {
 
 ## DatePicker and Calendar
 
-Both need version 0.8.0 or later. Dates are text such as `"2027-01-31"`, which sort and compare in order.
+Dates are text such as `"2027-01-31"`, which sort and compare in order.
 
 - `value` or `defaultValue`, and `onValueChange`. A DatePicker gives `null` when it is emptied.
 - `min`, `max`, `isDateDisabled(date)`: the dates people can pick
@@ -213,6 +210,7 @@ Both need version 0.8.0 or later. Dates are text such as `"2027-01-31"`, which s
 - `weekStartsOn`: 1 (Monday) by default, 0 for Sunday
 - `locale`: the page's `lang` by default. `labels` translates the rest.
 - DatePicker also takes `required`, `disabled`, `name` and `placeholder`. People can type in it.
+- In Next.js with Cache Components, put `<Suspense>` around a Calendar, because it reads the current date.
 
 ```tsx
 import { Calendar } from "@/components/ui/calendar";
@@ -276,7 +274,7 @@ export function Project() {
 
 ## Accordion
 
-Needs version 0.8.0 or later. `defaultValue` and `value` are arrays. Set `multiple` to let several sections
+`defaultValue` and `value` are arrays. Set `multiple` to let several sections
 be open, and `level` (3) to the heading level of the titles.
 
 ```tsx
@@ -300,8 +298,6 @@ export function Questions() {
 ```
 
 ## Table and Pagination
-
-Both need version 0.8.0 or later.
 
 - Table: `size` (`sm`, `md`) and `striped`. Name it with a TableCaption or `aria-label`. It scrolls sideways
   on its own.
@@ -366,8 +362,6 @@ export function Invoices({ rows, total, page, onPage }: InvoicesProps) {
 
 ## Item and ItemList
 
-Both need version 0.8.0 or later.
-
 - Item: `title`, `description`, `media` (an icon or an `img`), `action` (any control), `variant` (`plain`,
   `outline`)
 - `href`, or `render={<Link to="/team" />}`, makes the whole item a link. The action stays separate.
@@ -395,7 +389,7 @@ export function Team() {
 
 ## ScrollArea
 
-Needs version 0.8.0 or later. Give it a height or width in `className`, and a name. `orientation` is
+Give it a height or width in `className`, and a name. `orientation` is
 `vertical`, `horizontal` or `both`, and `scrollbars` is `always` or `hover`. For your own element that
 already scrolls, the class `scrollbar-theme` colours the browser's scrollbar.
 
@@ -415,7 +409,7 @@ export function Log({ lines }: { lines: string[] }) {
 
 ## Popover
 
-Needs version 0.8.0 or later. Name it with a PopoverTitle, or `aria-label` on PopoverContent.
+Name it with a PopoverTitle, or `aria-label` on PopoverContent.
 PopoverContent takes `side` (`bottom`) and `align` (`center`). Control it with `open` and `onOpenChange`.
 
 ```tsx
@@ -593,10 +587,11 @@ export function AddTask() {
 }
 ```
 
-## IconProvider
+## Icons the components draw
 
-Replaces the icons that components draw themselves: `check`, `minus`, `close`, `alert`, `chevronDown` and `calendar`.
-Put it around the app. What you leave out stays the same.
+Components draw `check`, `minus`, `close`, `alert`, `chevronDown` and `calendar` themselves. To change one in the
+whole app, edit `components/ui/icon/icons.tsx`. To use others in one part, put an `IconProvider` around it.
+What you leave out stays the same.
 
 ```tsx
 import type { ReactNode } from "react";

@@ -178,14 +178,20 @@ it("copies the CSS and takes the loadout to the documentation", async () => {
   await expect
     .element(screen.getByRole("region", { name: "npm command" }))
     .toHaveTextContent(`npx loadoutui@latest apply ${encodeLoadout(retro)}`);
+  await expect
+    .element(screen.getByRole("region", { name: "npm starter command" }))
+    .toHaveTextContent(`npm create loadoutui@latest my-app -- --loadout ${encodeLoadout(retro)}`);
   await screen.getByText("Set it up by hand").click();
   await screen.getByRole("button", { name: "Copy the CSS" }).click();
   await expect.element(screen.getByText("CSS copied")).toBeVisible();
   expect(writeText).toHaveBeenCalledExactlyOnceWith(cssOf(retro, encodeLoadout(retro)));
   writeText.mockRestore();
 
-  await screen.getByRole("link", { name: "Icons page" }).click();
-  await expect.element(screen.getByRole("heading", { level: 1, name: "Icons" })).toBeVisible();
+  await screen.getByRole("button", { name: "Close" }).click();
+  await screen.getByRole("link", { name: "Docs", exact: true }).first().click();
+  await expect
+    .element(screen.getByRole("heading", { level: 1, name: "Getting started" }))
+    .toBeVisible();
   expect(root.dataset.theme).toBe("retro");
   expect(root.style.getPropertyValue("font-size")).toBe(`${retro.textSize}%`);
 });

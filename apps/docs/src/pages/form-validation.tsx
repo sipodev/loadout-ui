@@ -1,5 +1,5 @@
 import { Example } from "../components/example";
-import { CodeBlock } from "../components/code-block";
+import { Commands } from "../components/commands";
 import { InlineCode, Page, Section, Text } from "../components/prose";
 import { type PropDoc, PropsTable } from "../components/props-table";
 import RowsExample from "../examples/form-validation/rows";
@@ -33,17 +33,15 @@ export function FormValidationPage() {
   return (
     <Page
       title="Form validation"
+      equip="hook-form"
       intro="For forms with their own rules and messages. React Hook Form handles the values, and Zod describes what is valid."
     >
-      <Section title="Install">
+      <Section title="Describe what is valid">
         <Text>
-          These parts come from <InlineCode>loadoutui/hook-form</InlineCode>, so apps that don't use
-          them don't need the extra packages.
+          The command above also adds React Hook Form. Add Zod to describe the rules, as these
+          examples do.
         </Text>
-        <CodeBlock
-          label="Install command"
-          code="pnpm add react-hook-form zod @hookform/resolvers"
-        />
+        <Commands label="install command" start="add" rest="zod @hookform/resolvers" />
       </Section>
       <Example
         title="Sign-up"

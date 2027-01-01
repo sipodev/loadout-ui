@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { clsx } from "clsx";
-import { IconButton, Input, Tooltip } from "loadoutui";
+import { IconButton } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Tooltip } from "@/components/ui/tooltip";
 import { Pencil } from "lucide-react";
 
 import { Gem } from "../site/logo";

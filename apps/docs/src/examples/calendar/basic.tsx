@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Calendar } from "loadoutui";
+import { Calendar } from "@/components/ui/calendar";
 
 export default function BasicExample() {
   const [date, setDate] = useState<string | null>(null);

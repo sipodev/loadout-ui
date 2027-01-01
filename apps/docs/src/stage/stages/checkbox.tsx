@@ -1,4 +1,4 @@
-import { Checkbox } from "loadoutui";
+import { Checkbox } from "@/components/ui/checkbox";
 
 import { offOn } from "../on-off";
 import { defineStage, file, tag, importOf } from "../stage";

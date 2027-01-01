@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Checkbox } from "loadoutui";
+import { Checkbox } from "@/components/ui/checkbox";
 
 const files = ["Budget", "Schedule", "Contract"];
 

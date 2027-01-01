@@ -1,4 +1,4 @@
-import { Tab, Tabs, TabsList, TabsPanel } from "loadoutui";
+import { Tab, Tabs, TabsList, TabsPanel } from "@/components/ui/tabs";
 import { Bell, CircleUser, Palette } from "lucide-react";
 
 export default function IconsExample() {

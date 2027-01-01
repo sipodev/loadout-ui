@@ -1,4 +1,4 @@
-import { Badge } from "loadoutui";
+import { Badge } from "@/components/ui/badge";
 
 import { Ico } from "../../customizer/icons";
 import { defineStage, file, iconImport, iconTag, tag, importOf } from "../stage";

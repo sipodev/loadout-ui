@@ -1,12 +1,12 @@
+import { Button } from "@/components/ui/button";
 import {
-  Button,
   Card,
   CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
-} from "loadoutui";
+} from "@/components/ui/card";
 
 import { offOn } from "../on-off";
 import { TextSketch } from "../sketches";

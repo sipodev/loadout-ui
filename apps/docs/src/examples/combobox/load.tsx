@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Combobox, Field } from "loadoutui";
+import { Combobox } from "@/components/ui/combobox";
+import { Field } from "@/components/ui/field";
 
 /** Stands in for a request to your server. */
 async function findPeople(text: string) {

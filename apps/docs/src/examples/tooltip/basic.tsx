@@ -1,4 +1,5 @@
-import { Button, Tooltip } from "loadoutui";
+import { Button } from "@/components/ui/button";
+import { Tooltip } from "@/components/ui/tooltip";
 
 export default function BasicExample() {
   return (

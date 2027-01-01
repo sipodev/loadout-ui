@@ -1,4 +1,4 @@
-import { ScrollArea } from "loadoutui";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 const versions = Array.from({ length: 24 }, (_, index) => `Version 1.${24 - index}`);
 

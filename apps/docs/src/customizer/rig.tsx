@@ -1,15 +1,11 @@
 import type { ReactElement } from "react";
-import {
-  Badge,
-  Button,
-  Card,
-  CardContent,
-  Heading,
-  IconButton,
-  Input,
-  Progress,
-  showToast,
-} from "loadoutui";
+import { Badge } from "@/components/ui/badge";
+import { Button, IconButton } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Heading } from "@/components/ui/heading";
+import { Input } from "@/components/ui/input";
+import { Progress } from "@/components/ui/progress";
+import { showToast } from "@/components/ui/toast";
 import type { ThemeId } from "loadoutui/themes";
 
 import { Ico, type IconName } from "./icons";

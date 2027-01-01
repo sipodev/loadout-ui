@@ -1,4 +1,5 @@
-import { Item, Switch } from "loadoutui";
+import { Item } from "@/components/ui/item";
+import { Switch } from "@/components/ui/switch";
 import { Bell } from "lucide-react";
 
 export default function SettingExample() {

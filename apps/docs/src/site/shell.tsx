@@ -1,5 +1,7 @@
 import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ButtonLink, IconProvider, Toaster } from "loadoutui";
+import { ButtonLink } from "@/components/ui/button";
+import { IconProvider } from "@/components/ui/icon";
+import { Toaster } from "@/components/ui/toast";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 
 import "../customizer/fonts";

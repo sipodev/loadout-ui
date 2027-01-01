@@ -1,4 +1,4 @@
-import { Progress } from "loadoutui";
+import { Progress } from "@/components/ui/progress";
 
 import { defineStage, file, tag, importOf } from "../stage";
 

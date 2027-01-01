@@ -1,4 +1,4 @@
-import { Item, ItemList } from "loadoutui";
+import { Item, ItemList } from "@/components/ui/item";
 import { Box, ChevronRight, Palette } from "lucide-react";
 import { Link } from "react-router";
 

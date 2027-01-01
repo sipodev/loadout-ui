@@ -1,11 +1,14 @@
 import { type ReactElement, useMemo, useRef, useState } from "react";
 import { clsx } from "clsx";
-import { ButtonLink, Heading, IconProvider, showToast } from "loadoutui";
+import { ButtonLink } from "@/components/ui/button";
+import { Heading } from "@/components/ui/heading";
+import { IconProvider } from "@/components/ui/icon";
+import { showToast } from "@/components/ui/toast";
 import type { Loadout } from "loadoutui/loadout";
 import { type ThemeId, themes } from "loadoutui/themes";
 import { Link } from "react-router";
 
-import { CodeBlock } from "../components/code-block";
+import { Commands } from "../components/commands";
 import { BasicSampler } from "../customizer/blocks/basic";
 import { RetroSampler } from "../customizer/blocks/retro";
 import { TerminalSampler } from "../customizer/blocks/terminal";
@@ -89,7 +92,8 @@ export function Home() {
               Accessible React components that change their whole look with one attribute.
             </p>
             <p className="text-muted-foreground">
-              It comes in three themes, Basic, Retro game and Terminal, and is built on Base UI and
+              Equip only the components you need. Each one becomes a file in your project, so you
+              can change anything about it. It comes in three themes and is built on Base UI and
               Tailwind CSS.
             </p>
             <div className="mt-1 flex flex-wrap gap-3">
@@ -98,7 +102,7 @@ export function Home() {
                 Open the customizer
               </ButtonLink>
             </div>
-            <CodeBlock label="Install command" code="npm install loadoutui" />
+            <Commands label="starter command" start="create" rest="my-app" />
             <p className="text-sm text-muted-foreground">
               Loadout UI is an open demo until 1.0.0. Names, props and styles can still change.
             </p>
@@ -220,7 +224,7 @@ export function Home() {
             </Heading>
             <p>
               Every component, in the loadout you have equipped. Open one to try its options and
-              copy its code.
+              equip it.
             </p>
           </div>
           <Armory />

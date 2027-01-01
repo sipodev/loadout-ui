@@ -55,14 +55,16 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
         path: "/docs",
         title: "Getting started",
         description:
-          "Install the package, add the styles, and use your first component. It takes a few minutes.",
+          "Start a new app, or equip the one you have. Components become files in your project, so you can change them.",
         keywords:
-          "install setup npm styles fonts command cli apply code ai skill claude cursor codex agent",
+          "install setup npm styles fonts command cli create starter init add update diff apply code migrate ai skill claude cursor codex agent",
         headings: [
-          "What you need",
-          "Add the styles",
+          "Start a new app",
+          "Equip an app you have",
           "Use a component",
+          "Change and update components",
           "Start from a loadout",
+          "Move from 0.8",
           "Work with AI tools",
         ],
         element: <GettingStartedPage />,
@@ -76,7 +78,6 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
           "Choose a theme and palette",
           "All looks",
           "Let people pick a look",
-          "Ship only the themes you use",
           "Use the theme in your own code",
           "Make your own theme",
         ],
@@ -336,7 +337,7 @@ export const sections: readonly { title: string; pages: readonly DocsPage[] }[] 
           "For forms with their own rules and messages. React Hook Form handles the values, and Zod describes what is valid.",
         keywords: "react hook form zod schema rules errors",
         headings: [
-          "Install",
+          "Describe what is valid",
           "Sign-up",
           "Rows people can add",
           "Several steps",

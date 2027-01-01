@@ -1,37 +1,67 @@
-import { fonts, type Loadout } from "./options";
-import { fontsOf, loadoutVariables } from "./variables";
+import type { ThemeId } from "../themes";
+import { customPalette } from "./custom-palette";
+import { defaultLoadout, type FontId, fonts, type Loadout } from "./options";
+import { fontAndShapeVariables, fontsOf } from "./variables";
+
+const rule = (selector: string, variables: Record<string, string>) =>
+  `${selector} {
+${Object.entries(variables)
+  .map(([name, value]) => `  ${name}: ${value};`)
+  .join("\n")}
+}
+`;
 
 /**
- * A style sheet with the theme, the fonts and everything the loadout changes. Import it right after
- * Tailwind.
+ * A style sheet with the themes, the fonts and everything the loadout changes. Import it right after
+ * Tailwind. It has only the loadout's own theme, unless the app lets visitors pick from more.
  */
-export function loadoutStyleSheet(loadout: Loadout): string {
+export function loadoutStyleSheet(
+  loadout: Loadout,
+  themes: readonly ThemeId[] = [loadout.theme],
+): string {
   const { theme, textSize } = loadout;
-  const fontImports = fontsOf(loadout).flatMap((id) =>
+  const themeImports = themes.map((id) => `@import "loadoutui/themes/${id}.css";`);
+  const fontImports = fontsOfThemes(loadout, themes).flatMap((id) =>
     fonts[id].weights.map((weight) => `@import "${fonts[id].package}/${weight}.css";`),
   );
-  const variables = Object.entries(loadoutVariables(loadout)).map(
-    ([name, value]) => `  ${name}: ${value};`,
-  );
+  // The colours of a custom palette depend on the mode, and make way for a palette someone picks.
+  const { color } = loadout;
+  const ownColours =
+    loadout.palette === "custom" && color !== undefined
+      ? (["light", "dark"] as const)
+          .map((mode) =>
+            rule(
+              `:root[data-theme="${theme}"][data-mode="${mode}"]:not([data-palette])`,
+              customPalette(theme, mode, color).variables,
+            ),
+          )
+          .join("\n")
+      : "";
   return `@import "loadoutui/core.css";
-@import "loadoutui/themes/${theme}.css";
+${themeImports.join("\n")}
 ${fontImports.join("\n")}
 
-:root[data-theme="${theme}"] {
+${rule(`:root[data-theme="${theme}"]`, fontAndShapeVariables(loadout))}${ownColours && `\n${ownColours}`}
+:root[data-theme] {
   font-size: ${textSize}%;
-${variables.join("\n")}
 
   /* New Next.js projects, among others, take the page's colours from these two. */
   --background: var(--ui-background);
   --foreground: var(--ui-foreground);
 }
 
-:root[data-theme="${theme}"] body {
+:root[data-theme] body {
   background-color: var(--ui-background);
   color: var(--ui-foreground);
   font-family: var(--ui-font-body);
 }
 `;
+}
+
+/** The fonts of the loadout, and the ones the other themes come with. */
+export function fontsOfThemes(loadout: Loadout, themes: readonly ThemeId[]): FontId[] {
+  const others = themes.filter((id) => id !== loadout.theme).map((id) => defaultLoadout(id));
+  return [...new Set([loadout, ...others].flatMap(fontsOf))];
 }
 
 /** The attributes for the html element. */

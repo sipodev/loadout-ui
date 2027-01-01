@@ -81,7 +81,7 @@ export function CalendarPage() {
         <PropsTable props={props} />
         <Text>
           {
-            "The calendar is built on React DayPicker, which comes with the package. For a date in a form, use a Date picker."
+            "The calendar is built on React DayPicker, which the add command installs. For a date in a form, use a Date picker. In Next.js with Cache Components, put <Suspense> around a Calendar, because it reads the current date."
           }
         </Text>
       </Section>

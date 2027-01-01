@@ -1,4 +1,4 @@
-import { Calendar } from "loadoutui";
+import { Calendar } from "@/components/ui/calendar";
 
 export default function LanguageExample() {
   return (

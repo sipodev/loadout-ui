@@ -38,6 +38,7 @@
     "@fontsource/vt323": "^6.0.2",
     "@hookform/resolvers": "^7.0.34",
     "clsx": "^2.1.1",
+    "components": "workspace:*",
     "loadoutui": "workspace:*",
     "lucide-react": "^1.96.0",
     "pixelarticons": "^2.4.2",

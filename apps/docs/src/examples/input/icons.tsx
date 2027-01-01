@@ -1,4 +1,5 @@
-import { Field, Input } from "loadoutui";
+import { Field } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 import { Link, Mail } from "lucide-react";
 
 export default function IconsExample() {

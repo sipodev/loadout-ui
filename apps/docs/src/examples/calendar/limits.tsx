@@ -1,4 +1,4 @@
-import { Calendar } from "loadoutui";
+import { Calendar } from "@/components/ui/calendar";
 
 /** Saturday and Sunday. The time keeps the day the same in every time zone. */
 const isWeekend = (date: string) => [0, 6].includes(new Date(`${date}T00:00`).getDay());

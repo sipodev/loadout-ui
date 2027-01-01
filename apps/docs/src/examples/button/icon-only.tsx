@@ -1,4 +1,4 @@
-import { IconButton } from "loadoutui";
+import { IconButton } from "@/components/ui/button";
 import { Pencil, Plus, Settings, Trash2 } from "lucide-react";
 
 export default function IconOnlyExample() {

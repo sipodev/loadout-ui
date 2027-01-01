@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pagination } from "loadoutui";
+import { Pagination } from "@/components/ui/pagination";
 
 export default function BasicExample() {
   const [page, setPage] = useState(1);

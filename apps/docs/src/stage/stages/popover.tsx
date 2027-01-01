@@ -1,12 +1,12 @@
+import { Button } from "@/components/ui/button";
 import {
-  Button,
   Popover,
   PopoverClose,
   PopoverContent,
   PopoverDescription,
   PopoverTitle,
   PopoverTrigger,
-} from "loadoutui";
+} from "@/components/ui/popover";
 
 import { offOn } from "../on-off";
 import { DialogSketch, PlacementSketch } from "../sketches";

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { clsx } from "clsx";
-import { Field, Input } from "loadoutui";
+import { Field } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 import { customPalette, type Loadout } from "loadoutui/loadout";
 import { Check } from "lucide-react";
 

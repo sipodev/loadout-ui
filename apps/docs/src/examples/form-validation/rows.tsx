@@ -1,7 +1,10 @@
 import { useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button, FormActions, FormSubmit, Input, Select } from "loadoutui";
-import { HookForm, HookFormField, selectProps } from "loadoutui/hook-form";
+import { Button } from "@/components/ui/button";
+import { FormActions, FormSubmit } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
+import { HookForm, HookFormField, selectProps } from "@/components/ui/hook-form";
 import { useFieldArray, useForm } from "react-hook-form";
 import { z } from "zod";
 

@@ -6,7 +6,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "loadoutui";
+} from "@/components/ui/table";
 
 import { offOn } from "../on-off";
 import { defineStage, file, importOf, tag } from "../stage";

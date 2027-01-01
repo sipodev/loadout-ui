@@ -1,4 +1,4 @@
-import { Select } from "loadoutui";
+import { Select } from "@/components/ui/select";
 
 import { Ico } from "../../customizer/icons";
 import { offOn } from "../on-off";

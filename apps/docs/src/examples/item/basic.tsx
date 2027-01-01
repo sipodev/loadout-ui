@@ -1,4 +1,5 @@
-import { Button, Item, ItemList } from "loadoutui";
+import { Button } from "@/components/ui/button";
+import { Item, ItemList } from "@/components/ui/item";
 import { FileText, Image, Music } from "lucide-react";
 
 export default function BasicExample() {

@@ -13,14 +13,28 @@ export default defineConfig({
   test: {
     testTimeout: 5000,
     expect: { poll: { timeout: 1000 } },
-    include: ["src/**/*.test.{ts,tsx}", "test/**/*.test.{ts,tsx}"],
-    setupFiles: ["./test/setup.ts"],
-    browser: {
-      enabled: true,
-      headless: true,
-      provider: playwright(),
-      screenshotFailures: false,
-      instances: [{ browser: "chromium" }],
-    },
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: "browser",
+          include: ["src/**/*.test.{ts,tsx}", "test/**/*.test.{ts,tsx}"],
+          exclude: ["src/cli/**"],
+          setupFiles: ["./test/setup.ts"],
+          browser: {
+            enabled: true,
+            headless: true,
+            provider: playwright(),
+            screenshotFailures: false,
+            instances: [{ browser: "chromium" }],
+          },
+        },
+      },
+      {
+        // The command reads and writes files.
+        extends: true,
+        test: { name: "node", include: ["src/cli/**/*.test.ts"], environment: "node" },
+      },
+    ],
   },
 });

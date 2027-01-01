@@ -175,6 +175,10 @@ it("copies the CSS and takes the loadout to the documentation", async () => {
   const screen = await open(`?custom=${encodeLoadout(retro)}`);
   await expect.poll(() => root.dataset.theme).toBe("retro");
   await screen.getByRole("button", { name: "Get the code" }).click();
+  await expect
+    .element(screen.getByRole("region", { name: "npm command" }))
+    .toHaveTextContent(`npx loadoutui@latest apply ${encodeLoadout(retro)}`);
+  await screen.getByText("Set it up by hand").click();
   await screen.getByRole("button", { name: "Copy the CSS" }).click();
   await expect.element(screen.getByText("CSS copied")).toBeVisible();
   expect(writeText).toHaveBeenCalledExactlyOnceWith(cssOf(retro, encodeLoadout(retro)));

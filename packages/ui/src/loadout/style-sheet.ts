@@ -1,4 +1,4 @@
-import type { ThemeId } from "../themes";
+import { type ThemeId, themes as allThemes } from "../themes";
 import { customPalette } from "./custom-palette";
 import { defaultLoadout, type FontId, fonts, type Loadout } from "./options";
 import { fontAndShapeVariables, fontsOf } from "./variables";
@@ -20,7 +20,11 @@ export function loadoutStyleSheet(
   themes: readonly ThemeId[] = [loadout.theme],
 ): string {
   const { theme, textSize } = loadout;
-  const themeImports = themes.map((id) => `@import "loadoutui/themes/${id}.css";`);
+  // Always in the package's order. Basic also styles pages without a theme, so after another theme it
+  // would win over that one.
+  const themeImports = allThemes
+    .filter(({ id }) => themes.includes(id))
+    .map(({ id }) => `@import "loadoutui/themes/${id}.css";`);
   const fontImports = fontsOfThemes(loadout, themes).flatMap((id) =>
     fonts[id].weights.map((weight) => `@import "${fonts[id].package}/${weight}.css";`),
   );

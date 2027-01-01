@@ -165,12 +165,39 @@ importers:
 
   examples/game-backlog:
     dependencies:
+      '@base-ui/react':
+        specifier: ^1.10.0
+        version: 1.10.0(@date-fns/tz@1.5.0)(@types/react@19.3.4)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@daypicker/react':
+        specifier: ^10.0.3
+        version: 10.0.3(@types/react@19.3.4)(react@19.3.1)
+      '@fontsource/figtree':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/ibm-plex-mono':
+        specifier: ^6.0.1
+        version: 6.0.1
+      '@fontsource/jersey-10':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/pixelify-sans':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/space-grotesk':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@hookform/resolvers':
         specifier: ^7.0.34
         version: 7.0.34(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)
+      class-variance-authority:
+        specifier: ^0.7.1
+        version: 0.7.1
+      clsx:
+        specifier: ^2.1.1
+        version: 2.1.1
       loadoutui:
-        specifier: 0.6.0
-        version: 0.6.0(@date-fns/tz@1.5.0)(@types/react@19.3.4)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
+        specifier: 0.9.0
+        version: 0.9.0(tailwindcss@4.3.5)
       lucide-react:
         specifier: ^1.96.0
         version: 1.96.0(@types/react@19.3.4)(react@19.3.1)
@@ -183,6 +210,9 @@ importers:
       react-hook-form:
         specifier: ^7.94.0
         version: 7.94.0(@types/react@19.3.4)(react@19.3.1)
+      tailwind-merge:
+        specifier: ^3.7.3
+        version: 3.7.3
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -1371,16 +1401,11 @@ packages:
     resolution: {integrity: sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==}
     engines: {node: '>= 12.0.0'}
 
-  loadoutui@0.6.0:
-    resolution: {integrity: sha512-jnLapBRx4pN41FeuTREpaIYCnuYSIIRjh/5N/aDHzyNXKuQKWRScLLdbh8tNKQ0VqK/g2bgxUSOI3GazeG/tKQ==}
+  loadoutui@0.9.0:
+    resolution: {integrity: sha512-2gjnCOtCoUNDxx6pp3e/Wt5h3AJ9hpmpilEGNCAxYwjMWM3DmutPBuXenhf4XtGR0eH6FtU2L9gprhWBBa9ECQ==}
+    hasBin: true
     peerDependencies:
-      react: ^19.0.0
-      react-dom: ^19.0.0
-      react-hook-form: ^7.55.0
       tailwindcss: ^4.0.0
-    peerDependenciesMeta:
-      react-hook-form:
-        optional: true
 
   loose-envify@1.4.0:
     resolution: {integrity: sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==}
@@ -2423,26 +2448,9 @@ snapshots:
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
 
-  loadoutui@0.6.0(@date-fns/tz@1.5.0)(@types/react@19.3.4)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5):
+  loadoutui@0.9.0(tailwindcss@4.3.5):
     dependencies:
-      '@base-ui/react': 1.10.0(@date-fns/tz@1.5.0)(@types/react@19.3.4)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@fontsource/figtree': 6.0.0
-      '@fontsource/ibm-plex-mono': 6.0.1
-      '@fontsource/jersey-10': 6.0.0
-      '@fontsource/pixelify-sans': 6.0.0
-      '@fontsource/space-grotesk': 6.0.1
-      class-variance-authority: 0.7.1
-      clsx: 2.1.1
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-      tailwind-merge: 3.7.3
       tailwindcss: 4.3.5
-    optionalDependencies:
-      react-hook-form: 7.94.0(@types/react@19.3.4)(react@19.3.1)
-    transitivePeerDependencies:
-      - '@date-fns/tz'
-      - '@types/react'
-      - date-fns
 
   loose-envify@1.4.0:
     dependencies:

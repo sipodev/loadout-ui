@@ -55,6 +55,14 @@ function ChevronDownIcon(props: ComponentProps<"svg">) {
   );
 }
 
+function CalendarIcon(props: ComponentProps<"svg">) {
+  return (
+    <Icon {...props}>
+      <path d="M2.5 3.5h11v10h-11zM2.5 7h11M5.5 1.5v3m5-3v3" />
+    </Icon>
+  );
+}
+
 /** The icons components use unless an IconProvider brings others. */
 export const defaultIcons: IconSet = {
   check: CheckIcon,
@@ -62,4 +70,5 @@ export const defaultIcons: IconSet = {
   close: CloseIcon,
   alert: AlertIcon,
   chevronDown: ChevronDownIcon,
+  calendar: CalendarIcon,
 };

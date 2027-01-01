@@ -10,8 +10,10 @@ export interface IconSet {
   close: IconComponent;
   /** An error message. */
   alert: IconComponent;
-  /** The arrow on a Select. */
+  /** Every arrow, such as the one on a Select. It's turned where it points another way. */
   chevronDown: IconComponent;
+  /** The button of a DatePicker. */
+  calendar: IconComponent;
 }
 
 export type IconComponent = ComponentType<{

@@ -59,7 +59,8 @@ shows messages.
 - **Change the element with `render`, not `asChild`:**
   `<DialogTrigger render={<Button />}>Open</DialogTrigger>`. For a link that looks like a button, use
   `ButtonLink`, with `render={<Link to="/settings" />}` for a router's link.
-- **Select and RadioGroup take an `items` array** of `{ value, label }`. They have no option components.
+- **Select, Combobox and RadioGroup take an `items` array** of `{ value, label }`. They have no option components.
+- **Dates are text** such as `"2027-01-31"` in Calendar and DatePicker, not `Date` objects.
 - **Bring your own icons.** The package includes none for you to use. Use the app's icon package and pass
   icons as children, or as `start` and `end` on an Input. They get the right size by themselves.
 - **Use one primary button per view.** Use `secondary` or `ghost` for the rest, and `destructive` for

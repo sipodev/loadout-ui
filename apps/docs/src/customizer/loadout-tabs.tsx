@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { clsx } from "clsx";
 import { IconButton, Input, Tooltip } from "loadoutui";
 import { Pencil } from "lucide-react";
 
@@ -11,18 +12,21 @@ export function LoadoutTabs({
   state: { active, saved },
   onSwitch,
   onRename,
+  stacked = false,
 }: {
   state: State;
   onSwitch: (index: number) => void;
   /** Leave it out where names can't be changed. */
   onRename?: (index: number, name: string) => void;
+  /** One under the other, for a narrow menu. */
+  stacked?: boolean;
 }) {
   const [renaming, setRenaming] = useState<number>();
 
   return (
     <fieldset
       aria-label="Saved loadouts"
-      className="flex min-w-0 items-center gap-1 max-lg:order-last max-lg:w-full lg:mr-auto"
+      className={clsx("flex min-w-0 gap-1", stacked ? "flex-col" : "items-center")}
     >
       {saved.map(({ name, present }, index) =>
         index === renaming ? (
@@ -32,7 +36,7 @@ export function LoadoutTabs({
             defaultValue={name}
             maxLength={nameLength}
             autoComplete="off"
-            className="h-9 min-w-0 max-lg:grow lg:w-40"
+            className={clsx("h-9 min-w-0", stacked ? "w-full" : "max-w-40 flex-1")}
             ref={(input) => input?.focus()}
             onFocus={(event) => event.target.select()}
             onBlur={(event) => {
@@ -55,7 +59,10 @@ export function LoadoutTabs({
             onDoubleClick={() => onRename && setRenaming(index)}
             className={frame(
               index === active,
-              "h-9 min-w-0 flex-1 gap-1.5 px-1.5 text-sm focus-ring lg:w-40 lg:flex-none lg:px-2.5",
+              clsx(
+                "h-9 min-w-0 shrink gap-1.5 text-sm focus-ring",
+                stacked ? "w-full px-2.5" : "w-40 px-1.5 xl:px-2.5",
+              ),
             )}
           >
             <InLoadout loadout={present} className="shrink-0">

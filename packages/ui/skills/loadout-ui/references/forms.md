@@ -88,6 +88,8 @@ npm install react-hook-form zod @hookform/resolvers
 | Input and Textarea | `<Input {...field} />`                       |
 | Select             | `<Select {...selectProps(field)} />`         |
 | Checkbox           | `<Checkbox {...checkboxProps(field)}>`       |
+| Combobox           | `<Combobox {...comboboxProps(field)} />`     |
+| DatePicker         | `<DatePicker {...datePickerProps(field)} />` |
 | RadioGroup         | `<RadioGroup {...radioGroupProps(field)} />` |
 | Switch             | `<Switch {...switchProps(field)}>`           |
 

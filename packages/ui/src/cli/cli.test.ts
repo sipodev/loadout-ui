@@ -188,7 +188,7 @@ it("finds tags with their own styles", () => {
 it.each(iconPackages)("imports icons that $label has", async ({ id }) => {
   const file = iconsFile(id, { code: "abc", typescript: true, next: false });
   const names = [...file.matchAll(/^ {2}\w+: (\w+),$/gm)].map(([, name]) => name);
-  expect(names).toHaveLength(5);
+  expect(names).toHaveLength(6);
   for (const name of names)
     expect(file).toMatch(new RegExp(`import \\{[^}]*\\b${name}\\b[^}]*\\}`));
 });

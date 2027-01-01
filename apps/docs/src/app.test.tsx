@@ -53,7 +53,7 @@ it("wears the active loadout on every page, and remembers it", async () => {
   });
 
   await screen.getByRole("link", { name: "Components" }).click();
-  await expect.element(screen.getByRole("heading", { level: 1, name: "Badge" })).toBeVisible();
+  await expect.element(screen.getByRole("heading", { level: 1, name: "Accordion" })).toBeVisible();
   expect(root.dataset).toMatchObject({ theme: "retro", mode: "light" });
 
   await screen.unmount();
@@ -84,6 +84,17 @@ it("has short names for the form pages in the menu", async () => {
   await browser.viewport(414, 896);
 });
 
+it("keeps everything from the header in the menu on a phone", async () => {
+  const screen = await open("/docs");
+  await expect.element(screen.getByRole("switch", { name: "Lamp" })).not.toBeInTheDocument();
+  await screen.getByRole("button", { name: "Menu" }).click();
+  const menu = screen.getByRole("dialog", { name: "Menu" });
+  await expect.element(menu.getByRole("link", { name: "Customizer" })).toBeVisible();
+  await menu.getByRole("button", { name: "Loadout 2" }).click();
+  await expect.poll(() => document.documentElement.dataset.theme).toBe("retro");
+  await expect.element(menu.getByRole("switch", { name: "Lamp" })).toBeVisible();
+});
+
 it("closes the menu on a phone after picking a page", async () => {
   const screen = await open("/");
   await screen.getByRole("button", { name: "Menu" }).click();
@@ -96,7 +107,7 @@ it("closes the menu on a phone after picking a page", async () => {
 it.each([
   ["/theming", "Theming"],
   ["/icons", "Icons"],
-  ["/components", "Badge"],
+  ["/components", "Accordion"],
 ])("sends the old address %s to %s", async (path, name) => {
   const screen = await open(path);
   await expect.element(screen.getByRole("heading", { level: 1, name })).toBeVisible();

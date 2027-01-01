@@ -4,11 +4,14 @@ import { iconSize } from "./icon-size";
 export const fade =
   "transition-opacity duration-(--ui-motion-duration) data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none";
 
-/** The box shared by popups that hold a list: Menu and the Select options. */
-export const listPopup = [
-  "max-h-(--available-height) overflow-y-auto border-theme border-solid rounded-theme border-border bg-surface p-1 font-body text-surface-foreground shadow-theme outline-hidden",
+/** The box shared by everything that opens beside its trigger. */
+export const popupBox = [
+  "max-h-(--available-height) max-w-(--available-width) overflow-y-auto scrollbar-theme border-theme border-solid rounded-theme border-border bg-surface font-body text-surface-foreground shadow-theme outline-hidden",
   fade,
 ];
+
+/** That box for a list: Menu, and the options of Select and Combobox. */
+export const listPopup = [popupBox, "p-1"];
 
 /** One row in that list. */
 export const listPopupItem = [

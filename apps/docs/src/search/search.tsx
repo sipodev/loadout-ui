@@ -48,11 +48,11 @@ export function Search() {
       <DialogTrigger
         aria-label="Search"
         aria-keyshortcuts="Control+K Meta+K"
-        className="flex size-9 cursor-pointer items-center justify-center gap-2 rounded-theme border-theme border-solid border-input bg-input-background text-sm text-muted-foreground focus-ring lg:w-56 lg:justify-start lg:px-3"
+        className="flex size-9 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-theme border-theme border-solid border-input bg-input-background text-sm text-muted-foreground focus-ring xl:w-52 xl:shrink xl:justify-start xl:px-3"
       >
         <SearchIcon className="size-4 shrink-0" />
-        <span className="hidden lg:inline">Search</span>
-        <kbd className="ml-auto hidden font-body text-xs lg:inline">{isMac ? "⌘ K" : "Ctrl K"}</kbd>
+        <span className="hidden xl:inline">Search</span>
+        <kbd className="ml-auto hidden font-body text-xs xl:inline">{isMac ? "⌘ K" : "Ctrl K"}</kbd>
       </DialogTrigger>
       <DialogContent
         closeLabel="Close search"

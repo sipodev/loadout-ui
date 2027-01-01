@@ -1,3 +1,13 @@
+export {
+  Accordion,
+  AccordionItem,
+  type AccordionItemProps,
+  AccordionPanel,
+  type AccordionPanelProps,
+  type AccordionProps,
+  AccordionTrigger,
+  type AccordionTriggerProps,
+} from "./components/accordion/accordion";
 export { Badge, type BadgeProps } from "./components/badge/badge";
 export {
   Button,
@@ -7,6 +17,7 @@ export {
   IconButton,
   type IconButtonProps,
 } from "./components/button/button";
+export { Calendar, type CalendarLabels, type CalendarProps } from "./components/calendar/calendar";
 export {
   Card,
   CardContent,
@@ -18,6 +29,12 @@ export {
   type CardTitleProps,
 } from "./components/card/card";
 export { Checkbox, type CheckboxProps } from "./components/checkbox/checkbox";
+export { Combobox, type ComboboxItem, type ComboboxProps } from "./components/combobox/combobox";
+export {
+  DatePicker,
+  type DatePickerLabels,
+  type DatePickerProps,
+} from "./components/date-picker/date-picker";
 export {
   Dialog,
   DialogClose,
@@ -43,6 +60,7 @@ export { Heading, type HeadingProps } from "./components/heading/heading";
 export { IconProvider, type IconProviderProps } from "./components/icon/icon";
 export type { IconComponent, IconSet } from "./lib/icon-set";
 export { Input, type InputProps } from "./components/input/input";
+export { Item, ItemList, type ItemListProps, type ItemProps } from "./components/item/item";
 export { Label, type LabelProps } from "./components/label/label";
 export {
   Menu,
@@ -60,14 +78,42 @@ export {
   MenuSeparator,
   MenuTrigger,
 } from "./components/menu/menu";
+export { Pagination, type PaginationProps } from "./components/pagination/pagination";
+export {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  type PopoverContentProps,
+  PopoverDescription,
+  type PopoverDescriptionProps,
+  type PopoverProps,
+  PopoverTitle,
+  type PopoverTitleProps,
+  PopoverTrigger,
+} from "./components/popover/popover";
 export { Progress, type ProgressProps } from "./components/progress/progress";
 export {
   RadioGroup,
   type RadioGroupItem,
   type RadioGroupProps,
 } from "./components/radio-group/radio-group";
+export { ScrollArea, type ScrollAreaProps } from "./components/scroll-area/scroll-area";
 export { Select, type SelectItem, type SelectProps } from "./components/select/select";
 export { Switch, type SwitchProps } from "./components/switch/switch";
+export {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  type TableCellProps,
+  TableFooter,
+  TableHead,
+  type TableHeadProps,
+  TableHeader,
+  type TableProps,
+  TableRow,
+  type TableRowProps,
+} from "./components/table/table";
 export {
   Tab,
   type TabProps,
